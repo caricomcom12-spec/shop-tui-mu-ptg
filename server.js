@@ -22,27 +22,8 @@ function createUID() {
 
 
 // ==================================================
-// SINH ACC DEMO GIỐNG ACC THẬT (DETERMINISTIC)
+// HÀM SINH TÊN ACC GIỐNG THẬT
 // ==================================================
-
-function hashString(str) {
-    let h = 2166136261;
-    for (let i = 0; i < str.length; i++) {
-        h ^= str.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-    }
-    return h >>> 0;
-}
-
-function mulberry32(seed) {
-    return function () {
-        seed |= 0;
-        seed = seed + 0x6D2B79F5 | 0;
-        let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
-        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-        return ((t ^ t >>> 14) >>> 0) / 4294967296;
-    };
-}
 
 const NAME_POOL = [
     "msiuwe", "gpt", "linhnguyen", "qweasd", "hoangnam", "minhtu",
@@ -51,11 +32,6 @@ const NAME_POOL = [
     "huonggiang", "minhquan", "ngocha", "tienphat", "kimngan", "ductri",
     "baovy", "anhnhat", "thuylinh", "hoangphuc", "ngocdiep", "vankhanh"
 ];
-
-const SPECIAL_CHARS = "@#$%&*!?";
-const LOWER = "abcdefghijklmnopqrstuvwxyz";
-const UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-const DIGITS = "0123456789";
 
 const INFO_POOL = [
     "Nhiều skin, có pet hiếm",
@@ -75,82 +51,192 @@ const INFO_POOL = [
     "Acc cày ổn, item đầy đủ"
 ];
 
-function generateAccount(product, index) {
-    const rng = mulberry32(hashString(product + ":" + index));
-    const pick = (arr) => arr[Math.floor(rng() * arr.length)];
-    const randInt = (min, max) => min + Math.floor(rng() * (max - min + 1));
+function randInt(min, max) {
+    return min + Math.floor(Math.random() * (max - min + 1));
+}
 
-    const name = pick(NAME_POOL);
-    const digits = String(randInt(100000, 999999));
-    const username = name + digits;
+function pick(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function makeUsername() {
+    return pick(NAME_POOL) + randInt(100000, 999999);
+}
+
+function makePassword() {
+    const upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const lower = "abcdefghijklmnopqrstuvwxyz";
+    const digits = "0123456789";
+    const special = "@#$%&*!?";
+    const all = upper + lower + digits + special;
+
+    let pass = "";
+    pass += pick(upper.split(""));
+    pass += pick(lower.split(""));
+    pass += pick(special.split(""));
+    pass += pick(digits.split(""));
 
     const len = randInt(8, 11);
-    let password = "";
-    password += pick(UPPER.split(""));
-    password += pick(LOWER.split(""));
-    password += pick(SPECIAL_CHARS.split(""));
-    password += pick(DIGITS.split(""));
-    const all = UPPER + LOWER + DIGITS + SPECIAL_CHARS;
     for (let i = 4; i < len; i++) {
-        password += all[Math.floor(rng() * all.length)];
-    }
-    password = password.split("").sort(() => rng() - 0.5).join("");
-
-    let level, rarity;
-    if (product === "bag5k") {
-        level = randInt(10, 60);
-        rarity = pick(["Thường", "Hiếm", "Hiếm", "Siêu hiếm", "Cực hiếm"]);
-    } else if (product === "tanbinh") {
-        level = randInt(10, 45);
-        rarity = pick(["Thường", "Hiếm", "Siêu hiếm"]);
-    } else if (product === "premium") {
-        level = randInt(35, 65);
-        rarity = pick(["Hiếm", "Siêu hiếm", "Cực hiếm"]);
-    } else if (product === "legendary") {
-        level = randInt(50, 90);
-        rarity = pick(["Siêu hiếm", "Cực hiếm", "Huyền thoại"]);
-    } else if (product === "lucky") {
-        level = randInt(80, 120);
-        rarity = pick(["Cực hiếm", "Huyền thoại", "Cực phẩm"]);
-    } else if (product === "acc1") {
-        level = randInt(50, 70);
-        rarity = pick(["Hiếm", "Cực hiếm", "Huyền thoại"]);
-    } else if (product === "acc2") {
-        level = randInt(20, 75);
-        rarity = pick(["Thường", "Hiếm", "Siêu hiếm", "Cực hiếm"]);
-    } else if (product === "acc3") {
-        level = randInt(10, 60);
-        rarity = pick(["Thường", "Hiếm", "Siêu hiếm", "Cực hiếm", "Huyền thoại"]);
-    } else {
-        level = randInt(10, 50);
-        rarity = "Hiếm";
+        pass += all[Math.floor(Math.random() * all.length)];
     }
 
-    const info = pick(INFO_POOL);
-
-    return { username, password, level, rarity, info };
+    return pass.split("").sort(() => Math.random() - 0.5).join("");
 }
 
-// Số lượng acc mỗi product
-const STOCK_COUNTS = {
-    bag5k: 28,
-    tanbinh: 5,
-    premium: 5,
-    legendary: 5,
-    lucky: 4,
-    acc1: 3,
-    acc2: 12,
-    acc3: 48
+function makeInfo() {
+    return pick(INFO_POOL);
+}
+
+
+// ==================================================
+// KHO ACC DEMO (TÊN GIỐNG THẬT)
+// ==================================================
+
+const stock = {
+    bag5k: [],
+    tanbinh: [],
+    premium: [],
+    legendary: [],
+    lucky: [],
+    acc1: [],
+    acc2: [],
+    acc3: []
 };
 
-// Sinh kho demo
-const stock = {};
-for (const [product, count] of Object.entries(STOCK_COUNTS)) {
-    stock[product] = [];
-    for (let i = 0; i < count; i++) {
-        stock[product].push(generateAccount(product, i));
-    }
+// Tân Binh - 5 acc
+for (let i = 0; i < 5; i++) {
+    stock.tanbinh.push({
+        username: makeUsername(),
+        password: makePassword(),
+        level: [10, 20, 27, 35, 45][i],
+        rarity: ["Thường", "Hiếm", "Hiếm", "Siêu hiếm", "Cực hiếm"][i],
+        info: makeInfo()
+    });
 }
+
+// Premium - 5 acc
+for (let i = 0; i < 5; i++) {
+    stock.premium.push({
+        username: makeUsername(),
+        password: makePassword(),
+        level: [35, 42, 50, 58, 65][i],
+        rarity: ["Hiếm", "Hiếm", "Siêu hiếm", "Siêu hiếm", "Cực hiếm"][i],
+        info: makeInfo()
+    });
+}
+
+// Legendary - 5 acc
+for (let i = 0; i < 5; i++) {
+    stock.legendary.push({
+        username: makeUsername(),
+        password: makePassword(),
+        level: [50, 60, 70, 80, 90][i],
+        rarity: ["Hiếm", "Siêu hiếm", "Siêu hiếm", "Cực hiếm", "Huyền thoại"][i],
+        info: makeInfo()
+    });
+}
+
+// Lucky - 4 acc
+for (let i = 0; i < 4; i++) {
+    stock.lucky.push({
+        username: makeUsername(),
+        password: makePassword(),
+        level: [80, 90, 100, 120][i],
+        rarity: ["Cực hiếm", "Huyền thoại", "Huyền thoại", "Cực phẩm"][i],
+        info: makeInfo()
+    });
+}
+
+// Acc Cần Cơ Khí - 3 acc
+for (let i = 0; i < 3; i++) {
+    stock.acc1.push({
+        username: makeUsername(),
+        password: makePassword(),
+        level: [50, 60, 70][i],
+        rarity: ["Hiếm", "Cực hiếm", "Huyền thoại"][i],
+        info: makeInfo()
+    });
+}
+
+// Acc Clone 8XX-1XXKC - 12 acc
+for (let i = 0; i < 12; i++) {
+    stock.acc2.push({
+        username: makeUsername(),
+        password: makePassword(),
+        level: [20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75][i],
+        rarity: ["Thường", "Thường", "Hiếm", "Hiếm", "Hiếm", "Hiếm",
+                 "Siêu hiếm", "Siêu hiếm", "Siêu hiếm", "Cực hiếm", "Cực hiếm", "Cực hiếm"][i],
+        info: makeInfo()
+    });
+}
+
+
+// ==================================================
+// TÚI 5K - 28 ACC
+// ==================================================
+
+const bag5kLevels = [
+    12,18,25,31,40,14,16,19,21,23,26,28,30,32,
+    34,36,38,40,42,44,46,48,50,52,54,56,58,60
+];
+
+const bag5kRarities = [
+    "Thường","Hiếm","Hiếm","Siêu hiếm","Cực hiếm","Thường","Thường",
+    "Hiếm","Hiếm","Hiếm","Hiếm","Siêu hiếm","Siêu hiếm","Siêu hiếm",
+    "Siêu hiếm","Cực hiếm","Cực hiếm","Cực hiếm","Cực hiếm","Cực hiếm",
+    "Cực hiếm","Cực hiếm","Huyền thoại","Huyền thoại","Huyền thoại",
+    "Huyền thoại","Cực hiếm","Cực hiếm"
+];
+
+for (let i = 0; i < 28; i++) {
+    stock.bag5k.push({
+        username: makeUsername(),
+        password: makePassword(),
+        level: bag5kLevels[i],
+        rarity: bag5kRarities[i],
+        info: makeInfo()
+    });
+}
+
+
+// ==================================================
+// ACC REG QUA GAME - 48 ACC
+// ==================================================
+
+const regRarities = [
+    ...Array(10).fill("Thường"),
+    ...Array(14).fill("Hiếm"),
+    ...Array(12).fill("Siêu hiếm"),
+    ...Array(10).fill("Cực hiếm"),
+    ...Array(2).fill("Huyền thoại")
+];
+
+for (let i = 1; i <= 48; i++) {
+    stock.acc3.push({
+        username: makeUsername(),
+        password: makePassword(),
+        level: i + 9,
+        rarity: regRarities[i - 1],
+        info: makeInfo()
+    });
+}
+
+
+// ==================================================
+// LƯỢT BÁN DEMO
+// ==================================================
+
+const demoSold = {
+    bag5k:7,
+    tanbinh:3,
+    premium:2,
+    legendary:0,
+    lucky:0,
+    acc1:5,
+    acc2:0,
+    acc3:22
+};
 
 
 // ==================================================
@@ -158,24 +244,24 @@ for (const [product, count] of Object.entries(STOCK_COUNTS)) {
 // ==================================================
 
 const validPrices = {
-    bag5k: 5000,
-    tanbinh: 20000,
-    premium: 50000,
-    legendary: 100000,
-    lucky: 500000,
-    acc1: 40000,
-    acc2: 13000,
-    acc3: 4000,
+    bag5k:5000,
+    tanbinh:20000,
+    premium:50000,
+    legendary:100000,
+    lucky:500000,
+    acc1:40000,
+    acc2:13000,
+    acc3:4000,
     // Key Hack Play Together
-    keyhack_1d: 15000,
-    keyhack_7d: 80000,
-    keyhack_30d: 150000,
-    keyhack_1y: 300000,
+    keyhack_1d:15000,
+    keyhack_7d:80000,
+    keyhack_30d:150000,
+    keyhack_1y:300000,
     // Máy Ảo Gen Play
-    mayao_1d: 17000,
-    mayao_7d: 100000,
-    mayao_30d: 170000,
-    mayao_1y: 340000
+    mayao_1d:17000,
+    mayao_7d:100000,
+    mayao_30d:170000,
+    mayao_1y:340000
 };
 
 // Sản phẩm KEY (sinh on-demand, không giới hạn kho)
@@ -266,14 +352,13 @@ async function initDatabase() {
         ON purchase_history(uid, created_at DESC)
     `);
 
-    // Xoá acc demo cũ chưa bán (từ code cũ)
+    // Xoá acc demo cũ chưa bán (từ code cũ trước khi đổi tên)
     await pool.query(`
         DELETE FROM stock
         WHERE sold = FALSE
         AND (username LIKE 'PTG_DEMO_%' OR username LIKE 'DEMO_%')
     `);
 
-    // Seed acc mới
     for (const [product, accounts] of Object.entries(stock)) {
         for (const account of accounts) {
             await pool.query(
@@ -293,7 +378,7 @@ async function initDatabase() {
         }
     }
 
-    console.log("Supabase connected; stock seeded.");
+    console.log("Supabase connected; demo stock checked.");
 }
 
 
@@ -666,7 +751,7 @@ app.get("/api/status", async (req, res) => {
             users: userCount.rows[0].total,
             stock: stockCount,
             sold: soldCount,
-            demoSold: soldCount, // backward compat với index.html cũ
+            demoSold: soldCount,
             prices: validPrices,
             labels: productLabels,
             keyProducts: Array.from(KEY_PRODUCTS)
