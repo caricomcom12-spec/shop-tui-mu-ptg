@@ -22,145 +22,135 @@ function createUID() {
 
 
 // ==================================================
-// KHO ACC DEMO
+// SINH ACC DEMO GIỐNG ACC THẬT (DETERMINISTIC)
 // ==================================================
 
-const stock = {
-    bag5k: [],
-    tanbinh: [
-        {username:"PTG_DEMO_TB_01",password:"tb111",level:10,rarity:"Thường",info:"Acc Tân Binh mẫu"},
-        {username:"PTG_DEMO_TB_02",password:"tb222",level:20,rarity:"Hiếm",info:"Acc Tân Binh mẫu"},
-        {username:"PTG_DEMO_TB_03",password:"tb333",level:27,rarity:"Hiếm",info:"Acc Tân Binh mẫu"},
-        {username:"PTG_DEMO_TB_04",password:"tb444",level:35,rarity:"Siêu hiếm",info:"Acc Tân Binh mẫu"},
-        {username:"PTG_DEMO_TB_05",password:"tb555",level:45,rarity:"Cực hiếm",info:"Acc Tân Binh mẫu đặc biệt"}
-    ],
-    premium: [
-        {username:"PTG_DEMO_PRE_01",password:"pre111",level:35,rarity:"Hiếm",info:"Acc Premium mẫu"},
-        {username:"PTG_DEMO_PRE_02",password:"pre222",level:42,rarity:"Hiếm",info:"Acc Premium mẫu"},
-        {username:"PTG_DEMO_PRE_03",password:"pre333",level:50,rarity:"Siêu hiếm",info:"Acc Premium mẫu"},
-        {username:"PTG_DEMO_PRE_04",password:"pre444",level:58,rarity:"Siêu hiếm",info:"Acc Premium mẫu"},
-        {username:"PTG_DEMO_PRE_05",password:"pre555",level:65,rarity:"Cực hiếm",info:"Acc Premium mẫu đặc biệt"}
-    ],
-    legendary: [
-        {username:"PTG_DEMO_LEG_01",password:"leg111",level:50,rarity:"Hiếm",info:"Acc Legendary mẫu"},
-        {username:"PTG_DEMO_LEG_02",password:"leg222",level:60,rarity:"Siêu hiếm",info:"Acc Legendary mẫu"},
-        {username:"PTG_DEMO_LEG_03",password:"leg333",level:70,rarity:"Siêu hiếm",info:"Acc Legendary mẫu"},
-        {username:"PTG_DEMO_LEG_04",password:"leg444",level:80,rarity:"Cực hiếm",info:"Acc Legendary mẫu"},
-        {username:"PTG_DEMO_LEG_05",password:"leg555",level:90,rarity:"Huyền thoại",info:"Acc Legendary mẫu đặc biệt"}
-    ],
-    lucky: [
-        {username:"PTG_DEMO_LUCKY_01",password:"luck111",level:80,rarity:"Cực hiếm",info:"Acc Lucky mẫu"},
-        {username:"PTG_DEMO_LUCKY_02",password:"luck222",level:90,rarity:"Huyền thoại",info:"Acc Lucky mẫu"},
-        {username:"PTG_DEMO_LUCKY_03",password:"luck333",level:100,rarity:"Huyền thoại",info:"Acc Lucky mẫu"},
-        {username:"PTG_DEMO_LUCKY_04",password:"luck444",level:120,rarity:"Cực phẩm",info:"Acc Lucky mẫu"}
-    ],
-    acc1: [
-        {username:"DEMO_COKHI_01",password:"demo_cokhi_001",level:50,rarity:"Hiếm",info:"Acc Cần Cơ Khí demo 01"},
-        {username:"DEMO_COKHI_02",password:"demo_cokhi_002",level:60,rarity:"Cực hiếm",info:"Acc Cần Cơ Khí demo 02"},
-        {username:"DEMO_COKHI_03",password:"demo_cokhi_003",level:70,rarity:"Huyền thoại",info:"Acc Cần Cơ Khí demo 03"}
-    ],
-    acc2: [
-        {username:"DEMO_CLONE_01",password:"clone_demo_001",level:20,rarity:"Thường",info:"Acc Clone 8XX-1XXKC demo 01"},
-        {username:"DEMO_CLONE_02",password:"clone_demo_002",level:25,rarity:"Thường",info:"Acc Clone 8XX-1XXKC demo 02"},
-        {username:"DEMO_CLONE_03",password:"clone_demo_003",level:30,rarity:"Hiếm",info:"Acc Clone 8XX-1XXKC demo 03"},
-        {username:"DEMO_CLONE_04",password:"clone_demo_004",level:35,rarity:"Hiếm",info:"Acc Clone 8XX-1XXKC demo 04"},
-        {username:"DEMO_CLONE_05",password:"clone_demo_005",level:40,rarity:"Hiếm",info:"Acc Clone 8XX-1XXKC demo 05"},
-        {username:"DEMO_CLONE_06",password:"clone_demo_006",level:45,rarity:"Hiếm",info:"Acc Clone 8XX-1XXKC demo 06"},
-        {username:"DEMO_CLONE_07",password:"clone_demo_007",level:50,rarity:"Siêu hiếm",info:"Acc Clone 8XX-1XXKC demo 07"},
-        {username:"DEMO_CLONE_08",password:"clone_demo_008",level:55,rarity:"Siêu hiếm",info:"Acc Clone 8XX-1XXKC demo 08"},
-        {username:"DEMO_CLONE_09",password:"clone_demo_009",level:60,rarity:"Siêu hiếm",info:"Acc Clone 8XX-1XXKC demo 09"},
-        {username:"DEMO_CLONE_10",password:"clone_demo_010",level:65,rarity:"Cực hiếm",info:"Acc Clone 8XX-1XXKC demo 10"},
-        {username:"DEMO_CLONE_11",password:"clone_demo_011",level:70,rarity:"Cực hiếm",info:"Acc Clone 8XX-1XXKC demo 11"},
-        {username:"DEMO_CLONE_12",password:"clone_demo_012",level:75,rarity:"Cực hiếm",info:"Acc Clone 8XX-1XXKC demo 12"}
-    ],
-    acc3: []
-};
-
-
-// ==================================================
-// TÚI 5K - 28 ACC MẪU
-// ==================================================
-
-const bag5kLevels = [
-    12,18,25,31,40,14,16,19,21,23,26,28,30,32,
-    34,36,38,40,42,44,46,48,50,52,54,56,58,60
-];
-
-const bag5kRarities = [
-    "Thường","Hiếm","Hiếm","Siêu hiếm","Cực hiếm","Thường","Thường",
-    "Hiếm","Hiếm","Hiếm","Hiếm","Siêu hiếm","Siêu hiếm","Siêu hiếm",
-    "Siêu hiếm","Cực hiếm","Cực hiếm","Cực hiếm","Cực hiếm","Cực hiếm",
-    "Cực hiếm","Cực hiếm","Huyền thoại","Huyền thoại","Huyền thoại",
-    "Huyền thoại","Cực hiếm","Cực hiếm"
-];
-
-const bag5kInfo = [
-    "nhân vật cơ bản","có một số vật phẩm","nhiều trang phục","nhiều vật phẩm",
-    "acc mẫu đặc biệt","tài khoản mẫu","tài khoản mẫu","có vật phẩm",
-    "có vật phẩm","tài khoản mẫu","nhiều vật phẩm","tài khoản mẫu",
-    "nhiều trang phục","tài khoản mẫu","nhiều vật phẩm","tài khoản mẫu",
-    "nhiều trang phục","nhiều vật phẩm","nhiều vật phẩm","nhiều vật phẩm",
-    "nhiều vật phẩm","tài khoản mẫu","tài khoản mẫu đặc biệt","nhiều vật phẩm",
-    "tài khoản mẫu đặc biệt","nhiều trang phục","tài khoản mẫu",
-    "tài khoản mẫu đặc biệt"
-];
-
-for (let i = 0; i < 28; i++) {
-    const n = String(i + 1).padStart(2, "0");
-
-    const pass = [
-        "demo123","demo456","demo789","demo999","demo000"
-    ][i] || "demo" + String(i + 1).padStart(3, "0");
-
-    stock.bag5k.push({
-        username: "PTG_DEMO_5K_" + n,
-        password: pass,
-        level: bag5kLevels[i],
-        rarity: bag5kRarities[i],
-        info: "Acc demo 5K - " + bag5kInfo[i]
-    });
+function hashString(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
 }
 
-
-// ==================================================
-// ACC REG QUA GAME - 48 ACC MẪU
-// ==================================================
-
-const regRarities = [
-    ...Array(10).fill("Thường"),
-    ...Array(14).fill("Hiếm"),
-    ...Array(12).fill("Siêu hiếm"),
-    ...Array(10).fill("Cực hiếm"),
-    ...Array(2).fill("Huyền thoại")
-];
-
-for (let i = 1; i <= 48; i++) {
-    const n = String(i).padStart(2, "0");
-
-    stock.acc3.push({
-        username: "DEMO_REG_" + n,
-        password: "reg_demo_" + String(i).padStart(3, "0"),
-        level: i + 9,
-        rarity: regRarities[i - 1],
-        info: "Acc Reg Qua Game demo " + n
-    });
+function mulberry32(seed) {
+    return function () {
+        seed |= 0;
+        seed = seed + 0x6D2B79F5 | 0;
+        let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
 }
 
+const NAME_POOL = [
+    "msiuwe", "gpt", "linhnguyen", "qweasd", "hoangnam", "minhtu",
+    "tuananh", "phuonglinh", "quanghuy", "thaovy", "ducanh", "maikhoi",
+    "nhattan", "baongoc", "khanhvy", "trongnghia", "thanhtruc", "vietdung",
+    "huonggiang", "minhquan", "ngocha", "tienphat", "kimngan", "ductri",
+    "baovy", "anhnhat", "thuylinh", "hoangphuc", "ngocdiep", "vankhanh"
+];
 
-// ==================================================
-// LƯỢT BÁN DEMO
-// ==================================================
+const SPECIAL_CHARS = "@#$%&*!?";
+const LOWER = "abcdefghijklmnopqrstuvwxyz";
+const UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const DIGITS = "0123456789";
 
-const demoSold = {
-    bag5k:7,
-    tanbinh:3,
-    premium:2,
-    legendary:0,
-    lucky:0,
-    acc1:5,
-    acc2:0,
-    acc3:22
+const INFO_POOL = [
+    "Nhiều skin, có pet hiếm",
+    "Acc cày lâu, item phong phú",
+    "Có vài skin event cũ",
+    "Nhiều vật phẩm, level cao",
+    "Acc sạch, chưa từng bị ban",
+    "Có pet hiếm, nhiều outfit",
+    "Nhiều trang phục, nhà đẹp",
+    "Acc cày chăm, item đa dạng",
+    "Có skin giới hạn, pet quý",
+    "Nhiều item, đang cày level",
+    "Acc lâu năm, kho đồ khủng",
+    "Có nhiều skin, item event",
+    "Acc đẹp, nhiều pet hiếm",
+    "Nhiều vật phẩm, sạch sẽ",
+    "Acc cày ổn, item đầy đủ"
+];
+
+function generateAccount(product, index) {
+    const rng = mulberry32(hashString(product + ":" + index));
+    const pick = (arr) => arr[Math.floor(rng() * arr.length)];
+    const randInt = (min, max) => min + Math.floor(rng() * (max - min + 1));
+
+    const name = pick(NAME_POOL);
+    const digits = String(randInt(100000, 999999));
+    const username = name + digits;
+
+    const len = randInt(8, 11);
+    let password = "";
+    password += pick(UPPER.split(""));
+    password += pick(LOWER.split(""));
+    password += pick(SPECIAL_CHARS.split(""));
+    password += pick(DIGITS.split(""));
+    const all = UPPER + LOWER + DIGITS + SPECIAL_CHARS;
+    for (let i = 4; i < len; i++) {
+        password += all[Math.floor(rng() * all.length)];
+    }
+    password = password.split("").sort(() => rng() - 0.5).join("");
+
+    let level, rarity;
+    if (product === "bag5k") {
+        level = randInt(10, 60);
+        rarity = pick(["Thường", "Hiếm", "Hiếm", "Siêu hiếm", "Cực hiếm"]);
+    } else if (product === "tanbinh") {
+        level = randInt(10, 45);
+        rarity = pick(["Thường", "Hiếm", "Siêu hiếm"]);
+    } else if (product === "premium") {
+        level = randInt(35, 65);
+        rarity = pick(["Hiếm", "Siêu hiếm", "Cực hiếm"]);
+    } else if (product === "legendary") {
+        level = randInt(50, 90);
+        rarity = pick(["Siêu hiếm", "Cực hiếm", "Huyền thoại"]);
+    } else if (product === "lucky") {
+        level = randInt(80, 120);
+        rarity = pick(["Cực hiếm", "Huyền thoại", "Cực phẩm"]);
+    } else if (product === "acc1") {
+        level = randInt(50, 70);
+        rarity = pick(["Hiếm", "Cực hiếm", "Huyền thoại"]);
+    } else if (product === "acc2") {
+        level = randInt(20, 75);
+        rarity = pick(["Thường", "Hiếm", "Siêu hiếm", "Cực hiếm"]);
+    } else if (product === "acc3") {
+        level = randInt(10, 60);
+        rarity = pick(["Thường", "Hiếm", "Siêu hiếm", "Cực hiếm", "Huyền thoại"]);
+    } else {
+        level = randInt(10, 50);
+        rarity = "Hiếm";
+    }
+
+    const info = pick(INFO_POOL);
+
+    return { username, password, level, rarity, info };
+}
+
+// Số lượng acc mỗi product
+const STOCK_COUNTS = {
+    bag5k: 28,
+    tanbinh: 5,
+    premium: 5,
+    legendary: 5,
+    lucky: 4,
+    acc1: 3,
+    acc2: 12,
+    acc3: 48
 };
+
+// Sinh kho demo
+const stock = {};
+for (const [product, count] of Object.entries(STOCK_COUNTS)) {
+    stock[product] = [];
+    for (let i = 0; i < count; i++) {
+        stock[product].push(generateAccount(product, i));
+    }
+}
 
 
 // ==================================================
@@ -168,15 +158,58 @@ const demoSold = {
 // ==================================================
 
 const validPrices = {
-    bag5k:5000,
-    tanbinh:20000,
-    premium:50000,
-    legendary:100000,
-    lucky:500000,
-    acc1:40000,
-    acc2:13000,
-    acc3:4000
+    bag5k: 5000,
+    tanbinh: 20000,
+    premium: 50000,
+    legendary: 100000,
+    lucky: 500000,
+    acc1: 40000,
+    acc2: 13000,
+    acc3: 4000,
+    // Key Hack Play Together
+    keyhack_1d: 15000,
+    keyhack_7d: 80000,
+    keyhack_30d: 150000,
+    keyhack_1y: 300000,
+    // Máy Ảo Gen Play
+    mayao_1d: 17000,
+    mayao_7d: 100000,
+    mayao_30d: 170000,
+    mayao_1y: 340000
 };
+
+// Sản phẩm KEY (sinh on-demand, không giới hạn kho)
+const KEY_PRODUCTS = new Set([
+    "keyhack_1d", "keyhack_7d", "keyhack_30d", "keyhack_1y",
+    "mayao_1d", "mayao_7d", "mayao_30d", "mayao_1y"
+]);
+
+// Nhãn hiển thị
+const productLabels = {
+    bag5k: "Túi 5K",
+    tanbinh: "Acc Tân Binh",
+    premium: "Acc Premium",
+    legendary: "Acc Legendary",
+    lucky: "Acc Lucky",
+    acc1: "Acc Cần Cơ Khí",
+    acc2: "Acc Clone 8XX-1XXKC",
+    acc3: "Acc Reg Qua Game",
+    keyhack_1d: "Key Hack Play Together 1 ngày",
+    keyhack_7d: "Key Hack Play Together 7 ngày",
+    keyhack_30d: "Key Hack Play Together 30 ngày",
+    keyhack_1y: "Key Hack Play Together 1 năm",
+    mayao_1d: "Máy Ảo Gen Play 1 ngày",
+    mayao_7d: "Máy Ảo Gen Play 7 ngày",
+    mayao_30d: "Máy Ảo Gen Play 30 ngày",
+    mayao_1y: "Máy Ảo Gen Play 1 năm"
+};
+
+// Sinh key ngẫu nhiên
+function createKey(product) {
+    const prefix = product.startsWith("keyhack") ? "KH" : "MV";
+    const part = () => crypto.randomBytes(2).toString("hex").toUpperCase();
+    return `${prefix}-${part()}-${part()}-${part()}`;
+}
 
 
 // ==================================================
@@ -233,6 +266,14 @@ async function initDatabase() {
         ON purchase_history(uid, created_at DESC)
     `);
 
+    // Xoá acc demo cũ chưa bán (từ code cũ)
+    await pool.query(`
+        DELETE FROM stock
+        WHERE sold = FALSE
+        AND (username LIKE 'PTG_DEMO_%' OR username LIKE 'DEMO_%')
+    `);
+
+    // Seed acc mới
     for (const [product, accounts] of Object.entries(stock)) {
         for (const account of accounts) {
             await pool.query(
@@ -252,7 +293,7 @@ async function initDatabase() {
         }
     }
 
-    console.log("Supabase connected; demo stock checked.");
+    console.log("Supabase connected; stock seeded.");
 }
 
 
@@ -273,7 +314,6 @@ app.post("/api/login", async (req, res) => {
             });
         }
 
-        // Chỉ tạo tài khoản mới nếu Gmail chưa tồn tại
         await pool.query(
             `INSERT INTO users (gmail, uid, balance)
              VALUES ($1, $2, 0)
@@ -281,7 +321,6 @@ app.post("/api/login", async (req, res) => {
             [gmail, createUID()]
         );
 
-        // Lấy UID và số dư đã lưu
         const result = await pool.query(
             `SELECT gmail, uid, balance
              FROM users
@@ -356,23 +395,34 @@ app.get("/api/user/:uid", async (req, res) => {
 
 
 // ==================================================
-// MUA SẢN PHẨM - KHÓA KHO, CHỐNG BÁN TRÙNG
+// MUA SẢN PHẨM - HỖ TRỢ SỐ LƯỢNG + KEY
 // ==================================================
 
 app.post("/api/buy", async (req, res) => {
     const uid = String(req.body.uid || "").trim();
     const product = String(req.body.product || "").trim();
     const price = Number(req.body.price);
+    const quantity = Math.floor(Number(req.body.quantity || 1));
 
     if (
         !Object.prototype.hasOwnProperty.call(validPrices, product) ||
         validPrices[product] !== price
     ) {
         return res.json({
-            success:false,
-            message:"Sản phẩm không hợp lệ."
+            success: false,
+            message: "Sản phẩm không hợp lệ."
         });
     }
+
+    if (!Number.isSafeInteger(quantity) || quantity < 1 || quantity > 100) {
+        return res.json({
+            success: false,
+            message: "Số lượng phải từ 1 đến 100."
+        });
+    }
+
+    const totalPrice = price * quantity;
+    const isKey = KEY_PRODUCTS.has(product);
 
     let client;
 
@@ -393,60 +443,74 @@ app.post("/api/buy", async (req, res) => {
             await client.query("ROLLBACK");
 
             return res.json({
-                success:false,
-                message:"Phiên đăng nhập không hợp lệ."
+                success: false,
+                message: "Phiên đăng nhập không hợp lệ."
             });
         }
 
         const balance = Number(userResult.rows[0].balance);
 
-        if (balance < price) {
+        if (balance < totalPrice) {
             await client.query("ROLLBACK");
 
             return res.json({
-                success:false,
-                code:"NOT_ENOUGH",
-                balance:balance,
-                message:"Số dư không đủ."
+                success: false,
+                code: "NOT_ENOUGH",
+                balance: balance,
+                totalPrice: totalPrice,
+                message: "Số dư không đủ."
             });
         }
 
-        const stockResult = await client.query(
-            `SELECT id, username, password, level, rarity, info
-             FROM stock
-             WHERE product = $1 AND sold = FALSE
-             ORDER BY id
-             LIMIT 1
-             FOR UPDATE SKIP LOCKED`,
-            [product]
-        );
+        let items = [];
 
-        if (stockResult.rowCount === 0) {
-            await client.query("ROLLBACK");
+        if (isKey) {
+            for (let i = 0; i < quantity; i++) {
+                items.push({
+                    key: createKey(product),
+                    product: product,
+                    label: productLabels[product]
+                });
+            }
+        } else {
+            const stockResult = await client.query(
+                `SELECT id, username, password, level, rarity, info
+                 FROM stock
+                 WHERE product = $1 AND sold = FALSE
+                 ORDER BY id
+                 LIMIT $2
+                 FOR UPDATE SKIP LOCKED`,
+                [product, quantity]
+            );
 
-            return res.json({
-                success:false,
-                code:"OUT_OF_STOCK",
-                message:"Sản phẩm này hiện đã hết acc."
-            });
+            if (stockResult.rowCount < quantity) {
+                await client.query("ROLLBACK");
+
+                return res.json({
+                    success: false,
+                    code: "OUT_OF_STOCK",
+                    available: stockResult.rowCount,
+                    message: `Chỉ còn ${stockResult.rowCount} acc, không đủ ${quantity}.`
+                });
+            }
+
+            const ids = stockResult.rows.map(r => r.id);
+
+            await client.query(
+                `UPDATE stock SET sold = TRUE WHERE id = ANY($1::bigint[])`,
+                [ids]
+            );
+
+            items = stockResult.rows.map(r => ({
+                username: r.username,
+                password: r.password,
+                level: r.level,
+                rarity: r.rarity,
+                info: r.info
+            }));
         }
 
-        const row = stockResult.rows[0];
-
-        const account = {
-            username:row.username,
-            password:row.password,
-            level:row.level,
-            rarity:row.rarity,
-            info:row.info
-        };
-
-        await client.query(
-            "UPDATE stock SET sold = TRUE WHERE id = $1",
-            [row.id]
-        );
-
-        const newBalance = balance - price;
+        const newBalance = balance - totalPrice;
 
         await client.query(
             "UPDATE users SET balance = $1 WHERE uid = $2",
@@ -458,22 +522,35 @@ app.post("/api/buy", async (req, res) => {
              (uid, product, price, account)
              VALUES ($1, $2, $3, $4)
              RETURNING created_at`,
-            [uid, product, price, JSON.stringify(account)]
+            [uid, product, totalPrice, JSON.stringify({ quantity, items })]
         );
 
         await client.query("COMMIT");
 
-        res.json({
-            success:true,
-            account:account,
-            balance:newBalance,
-            history:{
-                product:product,
-                price:price,
-                account:account,
-                time:historyResult.rows[0].created_at
+        const response = {
+            success: true,
+            product: product,
+            label: productLabels[product],
+            type: isKey ? "key" : "account",
+            quantity: quantity,
+            unitPrice: price,
+            totalPrice: totalPrice,
+            items: items,
+            balance: newBalance,
+            history: {
+                product: product,
+                price: totalPrice,
+                account: { quantity, items },
+                time: historyResult.rows[0].created_at
             }
-        });
+        };
+
+        // Backward compat: mua 1 acc thì trả thêm field account
+        if (!isKey && quantity === 1) {
+            response.account = items[0];
+        }
+
+        res.json(response);
 
     } catch (error) {
         if (client) {
@@ -485,8 +562,8 @@ app.post("/api/buy", async (req, res) => {
         console.error("BUY ERROR:", error);
 
         res.status(500).json({
-            success:false,
-            message:"Có lỗi khi mua sản phẩm."
+            success: false,
+            message: "Có lỗi khi mua sản phẩm."
         });
 
     } finally {
@@ -512,8 +589,8 @@ app.get("/api/history", async (req, res) => {
 
         if (user.rowCount === 0) {
             return res.json({
-                success:false,
-                message:"Không tìm thấy UID."
+                success: false,
+                message: "Không tìm thấy UID."
             });
         }
 
@@ -526,18 +603,18 @@ app.get("/api/history", async (req, res) => {
         );
 
         res.json({
-            success:true,
-            uid:user.rows[0].uid,
-            gmail:user.rows[0].gmail,
-            history:history.rows
+            success: true,
+            uid: user.rows[0].uid,
+            gmail: user.rows[0].gmail,
+            history: history.rows
         });
 
     } catch (error) {
         console.error("HISTORY ERROR:", error);
 
         res.status(500).json({
-            success:false,
-            message:"Không tải được lịch sử."
+            success: false,
+            message: "Không tải được lịch sử."
         });
     }
 });
@@ -559,31 +636,48 @@ app.get("/api/status", async (req, res) => {
         const stockCount = {};
 
         for (const product of Object.keys(validPrices)) {
-            stockCount[product] = 0;
+            stockCount[product] = KEY_PRODUCTS.has(product) ? -1 : 0;
         }
 
         for (const row of result.rows) {
-            stockCount[row.product] = row.total;
+            if (!KEY_PRODUCTS.has(row.product)) {
+                stockCount[row.product] = row.total;
+            }
         }
+
+        const soldResult = await pool.query(
+            `SELECT product, COUNT(*)::int AS total
+             FROM stock
+             WHERE sold = TRUE
+             GROUP BY product`
+        );
+
+        const soldCount = {};
+        for (const p of Object.keys(validPrices)) soldCount[p] = 0;
+        for (const r of soldResult.rows) soldCount[r.product] = r.total;
 
         const userCount = await pool.query(
             "SELECT COUNT(*)::int AS total FROM users"
         );
 
         res.json({
-            success:true,
-            message:"PT BAG SHOP đang hoạt động.",
-            users:userCount.rows[0].total,
-            stock:stockCount,
-            demoSold:demoSold
+            success: true,
+            message: "PT BAG SHOP đang hoạt động.",
+            users: userCount.rows[0].total,
+            stock: stockCount,
+            sold: soldCount,
+            demoSold: soldCount, // backward compat với index.html cũ
+            prices: validPrices,
+            labels: productLabels,
+            keyProducts: Array.from(KEY_PRODUCTS)
         });
 
     } catch (error) {
         console.error("STATUS ERROR:", error);
 
         res.status(500).json({
-            success:false,
-            message:"Không tải được trạng thái shop."
+            success: false,
+            message: "Không tải được trạng thái shop."
         });
     }
 });
@@ -604,8 +698,8 @@ const ADMIN_TOKEN = process.env.ADMIN_TOKEN;
 app.post("/api/admin/login", (req, res) => {
     if (!ADMIN_PASSWORD || !ADMIN_TOKEN) {
         return res.status(503).json({
-            success:false,
-            message:"Admin chưa được cấu hình trên Render."
+            success: false,
+            message: "Admin chưa được cấu hình trên Render."
         });
     }
 
@@ -613,14 +707,14 @@ app.post("/api/admin/login", (req, res) => {
 
     if (password !== ADMIN_PASSWORD) {
         return res.json({
-            success:false,
-            message:"Sai mật khẩu Admin."
+            success: false,
+            message: "Sai mật khẩu Admin."
         });
     }
 
     res.json({
-        success:true,
-        token:ADMIN_TOKEN
+        success: true,
+        token: ADMIN_TOKEN
     });
 });
 
@@ -634,8 +728,8 @@ function checkAdmin(req, res, next) {
 
     if (!ADMIN_TOKEN || token !== ADMIN_TOKEN) {
         return res.status(401).json({
-            success:false,
-            message:"Bạn không có quyền Admin."
+            success: false,
+            message: "Bạn không có quyền Admin."
         });
     }
 
@@ -660,19 +754,19 @@ app.get("/api/admin/user", checkAdmin, async (req, res) => {
 
         if (result.rowCount === 0) {
             return res.json({
-                success:false,
-                message:"Không tìm thấy UID."
+                success: false,
+                message: "Không tìm thấy UID."
             });
         }
 
         const user = result.rows[0];
 
         res.json({
-            success:true,
-            user:{
-                gmail:user.gmail,
-                uid:user.uid,
-                balance:Number(user.balance)
+            success: true,
+            user: {
+                gmail: user.gmail,
+                uid: user.uid,
+                balance: Number(user.balance)
             }
         });
 
@@ -680,8 +774,8 @@ app.get("/api/admin/user", checkAdmin, async (req, res) => {
         console.error("ADMIN USER ERROR:", error);
 
         res.status(500).json({
-            success:false,
-            message:"Lỗi máy chủ."
+            success: false,
+            message: "Lỗi máy chủ."
         });
     }
 });
@@ -702,8 +796,8 @@ app.post("/api/admin/add-money", checkAdmin, async (req, res) => {
             amount > 100000000
         ) {
             return res.json({
-                success:false,
-                message:"Số tiền không hợp lệ."
+                success: false,
+                message: "Số tiền không hợp lệ."
             });
         }
 
@@ -717,22 +811,22 @@ app.post("/api/admin/add-money", checkAdmin, async (req, res) => {
 
         if (result.rowCount === 0) {
             return res.json({
-                success:false,
-                message:"Không tìm thấy UID."
+                success: false,
+                message: "Không tìm thấy UID."
             });
         }
 
         res.json({
-            success:true,
-            balance:Number(result.rows[0].balance)
+            success: true,
+            balance: Number(result.rows[0].balance)
         });
 
     } catch (error) {
         console.error("ADMIN ADD MONEY ERROR:", error);
 
         res.status(500).json({
-            success:false,
-            message:"Không thể cộng tiền."
+            success: false,
+            message: "Không thể cộng tiền."
         });
     }
 });
@@ -753,8 +847,8 @@ app.get("/api/admin/history", checkAdmin, async (req, res) => {
 
         if (user.rowCount === 0) {
             return res.json({
-                success:false,
-                message:"Không tìm thấy UID."
+                success: false,
+                message: "Không tìm thấy UID."
             });
         }
 
@@ -767,18 +861,18 @@ app.get("/api/admin/history", checkAdmin, async (req, res) => {
         );
 
         res.json({
-            success:true,
-            gmail:user.rows[0].gmail,
-            uid:user.rows[0].uid,
-            history:history.rows
+            success: true,
+            gmail: user.rows[0].gmail,
+            uid: user.rows[0].uid,
+            history: history.rows
         });
 
     } catch (error) {
         console.error("ADMIN HISTORY ERROR:", error);
 
         res.status(500).json({
-            success:false,
-            message:"Không tải được lịch sử Admin."
+            success: false,
+            message: "Không tải được lịch sử Admin."
         });
     }
 });
