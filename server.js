@@ -104,7 +104,6 @@ const stock = {
     acc3: []
 };
 
-// Tân Binh - 5 acc
 for (let i = 0; i < 5; i++) {
     stock.tanbinh.push({
         username: makeUsername(),
@@ -115,7 +114,6 @@ for (let i = 0; i < 5; i++) {
     });
 }
 
-// Premium - 5 acc
 for (let i = 0; i < 5; i++) {
     stock.premium.push({
         username: makeUsername(),
@@ -126,7 +124,6 @@ for (let i = 0; i < 5; i++) {
     });
 }
 
-// Legendary - 5 acc
 for (let i = 0; i < 5; i++) {
     stock.legendary.push({
         username: makeUsername(),
@@ -137,7 +134,6 @@ for (let i = 0; i < 5; i++) {
     });
 }
 
-// Lucky - 4 acc
 for (let i = 0; i < 4; i++) {
     stock.lucky.push({
         username: makeUsername(),
@@ -148,7 +144,6 @@ for (let i = 0; i < 4; i++) {
     });
 }
 
-// Acc Cần Cơ Khí - 3 acc
 for (let i = 0; i < 3; i++) {
     stock.acc1.push({
         username: makeUsername(),
@@ -159,7 +154,6 @@ for (let i = 0; i < 3; i++) {
     });
 }
 
-// Acc Clone 8XX-1XXKC - 12 acc
 for (let i = 0; i < 12; i++) {
     stock.acc2.push({
         username: makeUsername(),
@@ -261,13 +255,22 @@ const validPrices = {
     mayao_1d:17000,
     mayao_7d:100000,
     mayao_30d:170000,
-    mayao_1y:340000
+    mayao_1y:340000,
+    // Dịch vụ TikTok Buff Follow (giá per 1000 follow)
+    tiktok_follow_tay:25000,
+    tiktok_follow_viet:27000,
+    tiktok_follow_trung:39000
 };
 
 // Sản phẩm KEY (sinh on-demand, không giới hạn kho)
 const KEY_PRODUCTS = new Set([
     "keyhack_1d", "keyhack_7d", "keyhack_30d", "keyhack_1y",
     "mayao_1d", "mayao_7d", "mayao_30d", "mayao_1y"
+]);
+
+// Sản phẩm DỊCH VỤ (nhập link + số lượng, tự tính tiền)
+const SERVICE_PRODUCTS = new Set([
+    "tiktok_follow_tay", "tiktok_follow_viet", "tiktok_follow_trung"
 ]);
 
 // Nhãn hiển thị
@@ -287,7 +290,10 @@ const productLabels = {
     mayao_1d: "Máy Ảo Gen Play 1 ngày",
     mayao_7d: "Máy Ảo Gen Play 7 ngày",
     mayao_30d: "Máy Ảo Gen Play 30 ngày",
-    mayao_1y: "Máy Ảo Gen Play 1 năm"
+    mayao_1y: "Máy Ảo Gen Play 1 năm",
+    tiktok_follow_tay: "TikTok Buff Follow Tây",
+    tiktok_follow_viet: "TikTok Buff Follow Việt",
+    tiktok_follow_trung: "TikTok Buff Follow Trung"
 };
 
 // Sinh key ngẫu nhiên
@@ -352,7 +358,6 @@ async function initDatabase() {
         ON purchase_history(uid, created_at DESC)
     `);
 
-    // Xoá acc demo cũ chưa bán (từ code cũ trước khi đổi tên)
     await pool.query(`
         DELETE FROM stock
         WHERE sold = FALSE
@@ -380,10 +385,8 @@ async function initDatabase() {
 
     console.log("Supabase connected; demo stock checked.");
 }
-
-
 // ==================================================
-// ĐĂNG NHẬP GMAIL - GIỮ UID VÀ SỐ DƯ CŨ
+// ĐĂNG NHẬP GMAIL
 // ==================================================
 
 app.post("/api/login", async (req, res) => {
@@ -426,7 +429,6 @@ app.post("/api/login", async (req, res) => {
 
     } catch (error) {
         console.error("LOGIN ERROR:", error);
-
         res.status(500).json({
             success: false,
             message: "Không thể đăng nhập."
@@ -470,7 +472,6 @@ app.get("/api/user/:uid", async (req, res) => {
 
     } catch (error) {
         console.error("GET USER ERROR:", error);
-
         res.status(500).json({
             success: false,
             message: "Không thể lấy thông tin tài khoản."
@@ -480,14 +481,15 @@ app.get("/api/user/:uid", async (req, res) => {
 
 
 // ==================================================
-// MUA SẢN PHẨM - HỖ TRỢ SỐ LƯỢNG + KEY
+// MUA SẢN PHẨM - HỖ TRỢ ACC / KEY / DỊCH VỤ
 // ==================================================
 
 app.post("/api/buy", async (req, res) => {
     const uid = String(req.body.uid || "").trim();
     const product = String(req.body.product || "").trim();
     const price = Number(req.body.price);
-    const quantity = Math.floor(Number(req.body.quantity || 1));
+    const isKey = KEY_PRODUCTS.has(product);
+    const isService = SERVICE_PRODUCTS.has(product);
 
     if (
         !Object.prototype.hasOwnProperty.call(validPrices, product) ||
@@ -499,21 +501,49 @@ app.post("/api/buy", async (req, res) => {
         });
     }
 
-    if (!Number.isSafeInteger(quantity) || quantity < 1 || quantity > 100) {
-        return res.json({
-            success: false,
-            message: "Số lượng phải từ 1 đến 100."
-        });
-    }
+    let quantity;
+    let link = null;
+    let totalPrice;
 
-    const totalPrice = price * quantity;
-    const isKey = KEY_PRODUCTS.has(product);
+    if (isService) {
+        // Dịch vụ: quantity = số follow muốn, link = link video/hồ sơ
+        quantity = Math.floor(Number(req.body.quantity || 0));
+        link = String(req.body.link || "").trim();
+
+        if (!Number.isSafeInteger(quantity) || quantity < 100 || quantity > 1000000) {
+            return res.json({
+                success: false,
+                message: "Số lượng follow phải từ 100 đến 1.000.000."
+            });
+        }
+
+        if (!link || !/^https?:\/\//i.test(link)) {
+            return res.json({
+                success: false,
+                message: "Link không hợp lệ. Phải bắt đầu bằng http:// hoặc https://"
+            });
+        }
+
+        // Giá per 1000 follow → tính theo tỷ lệ
+        totalPrice = Math.round(quantity * price / 1000);
+    } else {
+        // Acc / Key: quantity = số gói
+        quantity = Math.floor(Number(req.body.quantity || 1));
+
+        if (!Number.isSafeInteger(quantity) || quantity < 1 || quantity > 100) {
+            return res.json({
+                success: false,
+                message: "Số lượng phải từ 1 đến 100."
+            });
+        }
+
+        totalPrice = price * quantity;
+    }
 
     let client;
 
     try {
         client = await pool.connect();
-
         await client.query("BEGIN");
 
         const userResult = await client.query(
@@ -526,7 +556,6 @@ app.post("/api/buy", async (req, res) => {
 
         if (userResult.rowCount === 0) {
             await client.query("ROLLBACK");
-
             return res.json({
                 success: false,
                 message: "Phiên đăng nhập không hợp lệ."
@@ -537,7 +566,6 @@ app.post("/api/buy", async (req, res) => {
 
         if (balance < totalPrice) {
             await client.query("ROLLBACK");
-
             return res.json({
                 success: false,
                 code: "NOT_ENOUGH",
@@ -549,7 +577,18 @@ app.post("/api/buy", async (req, res) => {
 
         let items = [];
 
-        if (isKey) {
+        if (isService) {
+            // Tạo order dịch vụ
+            items = [{
+                service: true,
+                product: product,
+                label: productLabels[product],
+                link: link,
+                quantity: quantity,
+                unitPrice: price,
+                totalPrice: totalPrice
+            }];
+        } else if (isKey) {
             for (let i = 0; i < quantity; i++) {
                 items.push({
                     key: createKey(product),
@@ -570,7 +609,6 @@ app.post("/api/buy", async (req, res) => {
 
             if (stockResult.rowCount < quantity) {
                 await client.query("ROLLBACK");
-
                 return res.json({
                     success: false,
                     code: "OUT_OF_STOCK",
@@ -607,7 +645,7 @@ app.post("/api/buy", async (req, res) => {
              (uid, product, price, account)
              VALUES ($1, $2, $3, $4)
              RETURNING created_at`,
-            [uid, product, totalPrice, JSON.stringify({ quantity, items })]
+            [uid, product, totalPrice, JSON.stringify({ quantity, items, link })]
         );
 
         await client.query("COMMIT");
@@ -616,7 +654,7 @@ app.post("/api/buy", async (req, res) => {
             success: true,
             product: product,
             label: productLabels[product],
-            type: isKey ? "key" : "account",
+            type: isService ? "service" : (isKey ? "key" : "account"),
             quantity: quantity,
             unitPrice: price,
             totalPrice: totalPrice,
@@ -625,13 +663,16 @@ app.post("/api/buy", async (req, res) => {
             history: {
                 product: product,
                 price: totalPrice,
-                account: { quantity, items },
+                account: { quantity, items, link },
                 time: historyResult.rows[0].created_at
             }
         };
 
-        // Backward compat: mua 1 acc thì trả thêm field account
-        if (!isKey && quantity === 1) {
+        if (isService) {
+            response.link = link;
+        }
+
+        if (!isKey && !isService && quantity === 1) {
             response.account = items[0];
         }
 
@@ -696,7 +737,6 @@ app.get("/api/history", async (req, res) => {
 
     } catch (error) {
         console.error("HISTORY ERROR:", error);
-
         res.status(500).json({
             success: false,
             message: "Không tải được lịch sử."
@@ -721,11 +761,11 @@ app.get("/api/status", async (req, res) => {
         const stockCount = {};
 
         for (const product of Object.keys(validPrices)) {
-            stockCount[product] = KEY_PRODUCTS.has(product) ? -1 : 0;
+            stockCount[product] = (KEY_PRODUCTS.has(product) || SERVICE_PRODUCTS.has(product)) ? -1 : 0;
         }
 
         for (const row of result.rows) {
-            if (!KEY_PRODUCTS.has(row.product)) {
+            if (!KEY_PRODUCTS.has(row.product) && !SERVICE_PRODUCTS.has(row.product)) {
                 stockCount[row.product] = row.total;
             }
         }
@@ -754,12 +794,12 @@ app.get("/api/status", async (req, res) => {
             demoSold: soldCount,
             prices: validPrices,
             labels: productLabels,
-            keyProducts: Array.from(KEY_PRODUCTS)
+            keyProducts: Array.from(KEY_PRODUCTS),
+            serviceProducts: Array.from(SERVICE_PRODUCTS)
         });
 
     } catch (error) {
         console.error("STATUS ERROR:", error);
-
         res.status(500).json({
             success: false,
             message: "Không tải được trạng thái shop."
@@ -769,16 +809,12 @@ app.get("/api/status", async (req, res) => {
 
 
 // ==================================================
-// ADMIN - DÙNG BIẾN MÔI TRƯỜNG RENDER
+// ADMIN
 // ==================================================
 
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
 const ADMIN_TOKEN = process.env.ADMIN_TOKEN;
 
-
-// ==================================================
-// ADMIN LOGIN
-// ==================================================
 
 app.post("/api/admin/login", (req, res) => {
     if (!ADMIN_PASSWORD || !ADMIN_TOKEN) {
@@ -804,10 +840,6 @@ app.post("/api/admin/login", (req, res) => {
 });
 
 
-// ==================================================
-// KIỂM TRA ADMIN
-// ==================================================
-
 function checkAdmin(req, res, next) {
     const token = req.headers["x-admin-token"];
 
@@ -821,10 +853,6 @@ function checkAdmin(req, res, next) {
     next();
 }
 
-
-// ==================================================
-// ADMIN XEM USER
-// ==================================================
 
 app.get("/api/admin/user", checkAdmin, async (req, res) => {
     try {
@@ -857,7 +885,6 @@ app.get("/api/admin/user", checkAdmin, async (req, res) => {
 
     } catch (error) {
         console.error("ADMIN USER ERROR:", error);
-
         res.status(500).json({
             success: false,
             message: "Lỗi máy chủ."
@@ -865,10 +892,6 @@ app.get("/api/admin/user", checkAdmin, async (req, res) => {
     }
 });
 
-
-// ==================================================
-// ADMIN CỘNG TIỀN
-// ==================================================
 
 app.post("/api/admin/add-money", checkAdmin, async (req, res) => {
     try {
@@ -908,7 +931,6 @@ app.post("/api/admin/add-money", checkAdmin, async (req, res) => {
 
     } catch (error) {
         console.error("ADMIN ADD MONEY ERROR:", error);
-
         res.status(500).json({
             success: false,
             message: "Không thể cộng tiền."
@@ -916,10 +938,6 @@ app.post("/api/admin/add-money", checkAdmin, async (req, res) => {
     }
 });
 
-
-// ==================================================
-// ADMIN XEM LỊCH SỬ
-// ==================================================
 
 app.get("/api/admin/history", checkAdmin, async (req, res) => {
     try {
@@ -954,7 +972,6 @@ app.get("/api/admin/history", checkAdmin, async (req, res) => {
 
     } catch (error) {
         console.error("ADMIN HISTORY ERROR:", error);
-
         res.status(500).json({
             success: false,
             message: "Không tải được lịch sử Admin."
@@ -964,17 +981,12 @@ app.get("/api/admin/history", checkAdmin, async (req, res) => {
 
 
 // ==================================================
-// TRANG ADMIN
+// TRANG ADMIN + TRANG CHỦ
 // ==================================================
 
 app.get("/admin", (req, res) => {
     res.sendFile(__dirname + "/public/admin.html");
 });
-
-
-// ==================================================
-// TRANG CHỦ
-// ==================================================
 
 app.get("/", (req, res) => {
     res.sendFile(__dirname + "/public/index.html");
