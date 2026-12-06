@@ -957,129 +957,10 @@ footer{
     .card.acc-card img { height: 110px; }
     .key-item img { width: 70px; height: 70px; }
 }
-
-/* ===== GALAXY TET 2027 THEME OVERRIDE ===== */
-:root{
-  --galaxy-bg:#05051b;
-  --galaxy-panel:rgba(15,18,58,.82);
-  --galaxy-border:rgba(160,125,255,.38);
-  --galaxy-purple:#a78bfa;
-  --galaxy-blue:#67e8f9;
-  --tet-red:#ff405b;
-  --tet-gold:#ffd76a;
-}
-html{background:#05051b;scroll-behavior:smooth}
-body{
-  color:#f7f4ff!important;
-  background:
-    radial-gradient(ellipse at 15% 8%,rgba(114,55,220,.34),transparent 34%),
-    radial-gradient(ellipse at 88% 18%,rgba(15,150,220,.22),transparent 30%),
-    radial-gradient(ellipse at 50% 75%,rgba(130,40,180,.18),transparent 42%),
-    linear-gradient(145deg,#05051b 0%,#0a1030 48%,#08051c 100%)!important;
-  background-attachment:fixed!important;
-}
-body:before{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.36;
-  background-image:
-    radial-gradient(2px 2px at 12% 18%,#fff 98%,transparent),
-    radial-gradient(1px 1px at 72% 13%,#b9eaff 98%,transparent),
-    radial-gradient(2px 2px at 88% 62%,#fff 98%,transparent),
-    radial-gradient(1px 1px at 32% 77%,#f7d6ff 98%,transparent),
-    radial-gradient(2px 2px at 55% 42%,#fff 98%,transparent),
-    radial-gradient(1px 1px at 8% 88%,#fff 98%,transparent);
-  background-size:260px 240px,310px 280px,370px 330px,290px 260px,420px 380px,340px 300px;
-}
-header,.header,.topbar,.navbar{
-  background:rgba(5,7,30,.84)!important;
-  border-color:rgba(167,139,250,.32)!important;
-  box-shadow:0 8px 30px rgba(0,0,0,.28),0 1px 20px rgba(115,90,255,.12)!important;
-  backdrop-filter:blur(18px);
-}
-.logo,.hero h1,.hero-title,.brand,.section-title,h1{
-  text-shadow:0 0 18px rgba(167,139,250,.48);
-}
-.hero,.banner,.hero-banner,.welcome-banner{
-  border:1px solid rgba(167,139,250,.48)!important;
-  background:
-    radial-gradient(circle at 82% 20%,rgba(255,215,106,.18),transparent 23%),
-    radial-gradient(circle at 18% 85%,rgba(103,232,249,.18),transparent 28%),
-    linear-gradient(125deg,rgba(24,18,76,.94),rgba(12,22,65,.92) 52%,rgba(61,17,68,.86))!important;
-  box-shadow:0 0 35px rgba(123,92,255,.2),inset 0 0 35px rgba(103,232,249,.06)!important;
-  position:relative;overflow:hidden;
-}
-.hero:after,.banner:after,.hero-banner:after,.welcome-banner:after{
-  content:"🧧  ✦  🌸  ✧  🏮  ✦  🌼";position:absolute;right:12px;bottom:8px;
-  color:#ffd76a;font-size:clamp(15px,3vw,24px);letter-spacing:7px;
-  opacity:.88;pointer-events:none;filter:drop-shadow(0 0 8px rgba(255,190,80,.7));
-}
-.hero h1,.hero-title,h1{
-  background:linear-gradient(90deg,#fff3c4,#c4b5fd 38%,#67e8f9 70%,#ffb4c2);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.card,.product-card,.product,.item-card,.account-card{
-  background:linear-gradient(150deg,rgba(23,25,72,.94),rgba(9,14,43,.96))!important;
-  border:1px solid rgba(167,139,250,.38)!important;
-  border-radius:18px!important;
-  box-shadow:0 10px 28px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.07)!important;
-  overflow:hidden;
-}
-.card:hover,.product-card:hover,.product:hover,.item-card:hover,.account-card:hover{
-  border-color:rgba(103,232,249,.8)!important;
-  box-shadow:0 0 24px rgba(103,232,249,.17),0 12px 32px rgba(0,0,0,.38)!important;
-  transform:translateY(-3px);
-}
-.price,.product-price,.amount{
-  color:#ffe08a!important;text-shadow:0 0 12px rgba(255,215,106,.28);
-}
-button,.btn,.buy-btn,.purchase-btn,.login-btn{
-  border:1px solid rgba(255,215,106,.5)!important;
-  background:linear-gradient(110deg,#7435bb,#394fc1 55%,#b52d67)!important;
-  color:#fff!important;border-radius:12px!important;
-  box-shadow:0 5px 18px rgba(101,65,210,.24),inset 0 1px rgba(255,255,255,.16)!important;
-}
-button:hover,.btn:hover,.buy-btn:hover,.purchase-btn:hover,.login-btn:hover{
-  filter:brightness(1.16);box-shadow:0 0 20px rgba(167,139,250,.42)!important;
-}
-input,select,textarea{
-  background:rgba(5,8,34,.82)!important;color:#fff!important;
-  border:1px solid rgba(167,139,250,.42)!important;border-radius:10px!important;
-}
-.modal,.modal-content,.popup,.notice,.sidebar,.account-panel,.login-panel{
-  background:linear-gradient(145deg,rgba(17,19,61,.98),rgba(7,10,35,.98))!important;
-  border:1px solid rgba(167,139,250,.45)!important;
-  box-shadow:0 0 35px rgba(111,76,220,.2)!important;
-}
-footer,.footer,.bottom-nav{
-  background:rgba(5,7,28,.9)!important;border-color:rgba(167,139,250,.25)!important;
-}
-.section-title:before{color:#ffd76a}
-@media(max-width:700px){
-  body{background-attachment:scroll!important}
-  .container{width:min(100% - 22px,600px)!important;padding-top:16px!important}
-  .products{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
-  .card,.product-card,.product,.item-card,.account-card{padding:12px!important;border-radius:15px!important}
-  .card h2,.product-card h2{font-size:14px!important}
-  .price,.product-price{font-size:18px!important}
-  header,.header,.topbar{padding-left:12px!important;padding-right:12px!important}
-  .hero,.banner,.hero-banner,.welcome-banner{border-radius:18px!important}
-}
-@media(max-width:380px){
-  .products{gap:8px!important}
-  .card,.product-card,.product,.item-card{padding:9px!important}
-}
-
 </style>
 </head>
 
 <body>
-<!-- GALAXY TET 2027 BADGE -->
-<div style="position:relative;z-index:2;text-align:center;padding:7px 10px;
-background:linear-gradient(90deg,rgba(95,35,140,.72),rgba(12,35,85,.8),rgba(140,35,65,.68));
-color:#ffe8a3;font-weight:800;font-size:12px;letter-spacing:1px;
-border-bottom:1px solid rgba(255,215,106,.28)">
-✦ GALAXY TẾT 2027 ✦  🧧 CHÚC MỪNG NĂM MỚI  🌸
-</div>
-
 
 <header>
     <div class="logo-box">
@@ -1338,8 +1219,8 @@ border-bottom:1px solid rgba(255,215,106,.28)">
         <input id="gmailInput" type="email" placeholder="Nhập Gmail...">
         <button class="modal-btn primary" onclick="login()">ĐĂNG NHẬP</button>
         <button class="modal-btn close" onclick="closeModal('loginOverlay')">ĐÓNG</button>
-    </div></
-div>
+    </div>
+</div>
 
 <div class="overlay" id="accountOverlay">
     <div class="modal">
@@ -1411,8 +1292,8 @@ div>
         </div>
 
         <button class="modal-btn close" onclick="closeModal('successOverlay')">ĐÓNG</button>
-    </div></
-div>
+    </div>
+</div>
 
 <script>
     const SHOP_CONFIG = {
@@ -1911,7 +1792,7 @@ div>
             document.getElementById("successQty").textContent = qty;
             document.getElementById("successPrice").textContent = formatMoney(totalPrice);
             document.getElementById("successBalance").textContent = formatMoney(data.balance);
-            document.getElementById("successIntro").textContent = "Chúc mừng! Bạn đã đặt dịch vụ thành công:";
+            document.getElementById("successIntro").textContent = "Đơn dịch vụ đã được ghi nhận. Shop sẽ xử lý theo thông tin bạn gửi:";
 
             renderSuccessItems(lastItems, false, true);
 
@@ -1938,13 +1819,15 @@ div>
                     <div class="item-header">#${idx+1} DỊCH VỤ</div>
                     <div class="item-row"><span>📦 Loại</span><span>${item.label || "---"}</span></div>
                     <div class="item-row"><span>🔗 Link</span><span class="text-green" style="word-break: break-all; text-align:right;">${item.link || "---"}</span></div>
-                    <div class="item-row"><span>🔢 Số lượng</span><span>${item.quantity || "---"}</span></div>
+                    <div class="item-row"><span>🔢 Số lượng</span><span>${Number(item.quantity || 0).toLocaleString("vi-VN")}</span></div>
+                    <div class="item-row"><span>📌 Trạng thái</span><span class="text-gold">Đã ghi nhận đơn, chờ xử lý</span></div>
                 `;
             } else if(isKey || item.key){
                 div.innerHTML = `
                     <div class="item-header">#${idx+1} KEY</div>
-                    <div class="item-row"><span>🔑 Key</span><span class="text-green">${item.key || "---"}</span></div>
-                    <div class="item-row"><span>📦 Loại</span><span>${item.label || "---"}</span></div>
+                    <div class="item-row"><span>🔑 Mã key</span><span class="text-green" style="word-break:break-all;">${item.key || "---"}</span></div>
+                    <div class="item-row"><span>📦 Gói</span><span>${item.label || "---"}</span></div>
+                    <div class="item-row"><span>⏳ Thời hạn sử dụng</span><span class="text-gold">${item.duration || "Chưa có thông tin"}</span></div>
                 `;
             } else {
                 div.innerHTML = `
@@ -1973,6 +1856,7 @@ div>
             } else if(item.key){
                 lines.push(`Key: ${item.key}`);
                 lines.push(`Loại: ${item.label || ""}`);
+                lines.push(`Thời hạn sử dụng: ${item.duration || "Chưa có thông tin"}`);
             } else {
                 lines.push(`Username: ${item.username || ""}`);
                 lines.push(`Password: ${item.password || ""}`);
@@ -2035,7 +1919,9 @@ div>
                         }
                         if(it.key){
                             return `<div style="margin-top:6px; padding-top:6px; border-top:1px dashed rgba(255,255,255,0.08);">
-                                <b style="color:var(--red);">#${i+1} KEY:</b> <span class="text-green">${it.key}</span>
+                                <b style="color:var(--red);">#${i+1} KEY:</b> <span class="text-green" style="word-break:break-all;">${it.key}</span><br>
+                                📦 Gói: ${it.label || name}<br>
+                                ⏳ Thời hạn sử dụng: <span class="text-gold">${it.duration || "Chưa có thông tin"}</span>
                             </div>`;
                         }
                         return `<div style="margin-top:6px; padding-top:6px; border-top:1px dashed rgba(255,255,255,0.08);">
