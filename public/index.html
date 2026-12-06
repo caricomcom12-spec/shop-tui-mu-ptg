@@ -1219,8 +1219,8 @@ footer{
         <input id="gmailInput" type="email" placeholder="Nhập Gmail...">
         <button class="modal-btn primary" onclick="login()">ĐĂNG NHẬP</button>
         <button class="modal-btn close" onclick="closeModal('loginOverlay')">ĐÓNG</button>
-    </div></
-div>
+    </div>
+</div>
 
 <div class="overlay" id="accountOverlay">
     <div class="modal">
@@ -1292,8 +1292,8 @@ div>
         </div>
 
         <button class="modal-btn close" onclick="closeModal('successOverlay')">ĐÓNG</button>
-    </div></
-div>
+    </div>
+</div>
 
 <script>
     const SHOP_CONFIG = {
@@ -1792,7 +1792,7 @@ div>
             document.getElementById("successQty").textContent = qty;
             document.getElementById("successPrice").textContent = formatMoney(totalPrice);
             document.getElementById("successBalance").textContent = formatMoney(data.balance);
-            document.getElementById("successIntro").textContent = "Chúc mừng! Bạn đã đặt dịch vụ thành công:";
+            document.getElementById("successIntro").textContent = "Đơn dịch vụ đã được ghi nhận. Shop sẽ xử lý theo thông tin bạn gửi:";
 
             renderSuccessItems(lastItems, false, true);
 
@@ -1819,13 +1819,15 @@ div>
                     <div class="item-header">#${idx+1} DỊCH VỤ</div>
                     <div class="item-row"><span>📦 Loại</span><span>${item.label || "---"}</span></div>
                     <div class="item-row"><span>🔗 Link</span><span class="text-green" style="word-break: break-all; text-align:right;">${item.link || "---"}</span></div>
-                    <div class="item-row"><span>🔢 Số lượng</span><span>${item.quantity || "---"}</span></div>
+                    <div class="item-row"><span>🔢 Số lượng</span><span>${Number(item.quantity || 0).toLocaleString("vi-VN")}</span></div>
+                    <div class="item-row"><span>📌 Trạng thái</span><span class="text-gold">Đã ghi nhận đơn, chờ xử lý</span></div>
                 `;
             } else if(isKey || item.key){
                 div.innerHTML = `
                     <div class="item-header">#${idx+1} KEY</div>
-                    <div class="item-row"><span>🔑 Key</span><span class="text-green">${item.key || "---"}</span></div>
-                    <div class="item-row"><span>📦 Loại</span><span>${item.label || "---"}</span></div>
+                    <div class="item-row"><span>🔑 Mã key</span><span class="text-green" style="word-break:break-all;">${item.key || "---"}</span></div>
+                    <div class="item-row"><span>📦 Gói</span><span>${item.label || "---"}</span></div>
+                    <div class="item-row"><span>⏳ Thời hạn sử dụng</span><span class="text-gold">${item.duration || "Chưa có thông tin"}</span></div>
                 `;
             } else {
                 div.innerHTML = `
@@ -1854,6 +1856,7 @@ div>
             } else if(item.key){
                 lines.push(`Key: ${item.key}`);
                 lines.push(`Loại: ${item.label || ""}`);
+                lines.push(`Thời hạn sử dụng: ${item.duration || "Chưa có thông tin"}`);
             } else {
                 lines.push(`Username: ${item.username || ""}`);
                 lines.push(`Password: ${item.password || ""}`);
@@ -1916,7 +1919,9 @@ div>
                         }
                         if(it.key){
                             return `<div style="margin-top:6px; padding-top:6px; border-top:1px dashed rgba(255,255,255,0.08);">
-                                <b style="color:var(--red);">#${i+1} KEY:</b> <span class="text-green">${it.key}</span>
+                                <b style="color:var(--red);">#${i+1} KEY:</b> <span class="text-green" style="word-break:break-all;">${it.key}</span><br>
+                                📦 Gói: ${it.label || name}<br>
+                                ⏳ Thời hạn sử dụng: <span class="text-gold">${it.duration || "Chưa có thông tin"}</span>
                             </div>`;
                         }
                         return `<div style="margin-top:6px; padding-top:6px; border-top:1px dashed rgba(255,255,255,0.08);">
