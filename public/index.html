@@ -756,7 +756,16 @@ footer{
 }
 .collapse-section.open .collapse-arrow{ transform: rotate(180deg); }
 .collapse-body{ max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; }
-.collapse-section.open .collapse-body{ max-height: 3000px; }
+.collapse-section.open .collapse-body{ max-height: 6000px; }
+.collapse-close{border:0;background:#fff;color:#b00020;border-radius:6px;padding:5px 9px;font-weight:900;margin-left:10px;}
+.image-url-field{width:100%;padding:9px;border:1px solid #bbb;border-radius:7px;background:#fff;color:#111;margin:6px 0;}
+.category-image-preview{display:block;width:100%;max-height:110px;object-fit:contain;border-radius:8px;margin:6px 0;background:#eee;}
+.game-service-card{background:#fff;color:#171717;border:1px solid #ddd;border-radius:10px;padding:12px;margin:8px 0;}
+.game-service-card h4{color:#111;margin-bottom:8px;}
+.game-service-card input,.game-service-card select{width:100%;padding:9px;border:1px solid #bbb;border-radius:7px;background:#fff;color:#111;margin:5px 0;}
+.game-service-card button{background:#b40020;color:#fff;border:0;border-radius:7px;padding:10px 14px;font-weight:700;width:100%;margin-top:7px;}
+.category-image-tools{margin-top:8px;padding:8px;border:1px dashed rgba(255,255,255,.25);border-radius:8px;}
+
 .collapse-body-inner{
     padding: 0 15px 15px;
     display: grid;
@@ -868,6 +877,9 @@ footer{
 }
 
 /* Form TikTok Follow */
+#section-tiktok .key-item{background:#fff;color:#171717;border-color:#ddd;}
+#section-tiktok .key-item h4{color:#171717;text-shadow:none;}
+#section-tiktok .key-item .service-status{color:#333;}
 .tiktok-form{
     width: 100%;
     display: flex;
@@ -880,12 +892,13 @@ footer{
     padding: 8px 10px;
     border-radius: 6px;
     border: 1px solid var(--border);
-    background: #000;
-    color: var(--white);
+    background: #fff;
+    color: #171717;
     font-size: 12px;
     outline: none;
     transition: 0.3s;
 }
+.tiktok-form input::placeholder{color:#666;}
 .tiktok-form input:focus, .tiktok-form select:focus{
     border-color: var(--red);
     box-shadow: 0 0 10px rgba(255, 26, 60, 0.3);
@@ -1043,58 +1056,56 @@ input[type="url"]{
         </div>
     </div>
 
-    <!-- DỊCH VỤ MXXH -->
+    <!-- DANH MỤC DỊCH VỤ -->
     <div class="section-title" style="margin-top:30px;">
-        <h3>🌐 DỊCH VỤ MXXH</h3>
+        <h3>🌐 DANH MỤC DỊCH VỤ</h3>
     </div>
     <div class="service-grid">
-        <div class="service-card">
-            <div class="service-icon">🤖</div>
-            <h4>Facebook</h4>
-            <div class="service-status coming">Sắp có - Đang nghiên cứu</div>
-        </div>
-        <div class="service-card">
-            <div class="service-icon">▶️</div>
-            <h4>YouTube</h4>
-            <div class="service-status coming">Sắp có - Đang nghiên cứu</div>
-        </div>
-        <div class="service-card" onclick="toggleSection('section-napau')" style="cursor:pointer;">
-            <div class="service-icon">💳</div>
-            <h4>Nạp Lậu</h4>
-            <div class="service-status coming">Sắp có - Đang nghiên cứu</div>
-        </div>
-        <div class="service-card" onclick="toggleSection('section-tiktok')" style="cursor:pointer;">
-            <div class="service-icon">👾</div>
-            <h4>TikTok</h4>
-            <div class="service-status active">Đang hoạt động</div>
-        </div>
+        <div class="service-card" onclick="toggleSection('section-game')" style="cursor:pointer;"><div class="service-icon">🎮</div><h4>Game</h4><div class="service-status active">Play Together</div></div>
+        <div class="service-card" onclick="toggleSection('section-tiktok')" style="cursor:pointer;"><div class="service-icon">🎵</div><h4>TikTok</h4><div class="service-status active">Dịch vụ hiện có</div></div>
+        <div class="service-card" onclick="toggleSection('section-facebook')" style="cursor:pointer;"><div class="service-icon">📘</div><h4>Facebook</h4><div class="service-status coming">Sắp cấu hình</div></div>
+        <div class="service-card" onclick="toggleSection('section-youtube')" style="cursor:pointer;"><div class="service-icon">▶️</div><h4>YouTube</h4><div class="service-status coming">Sắp cấu hình</div></div>
     </div>
 
-    <!-- Collapsible Nạp Lậu -->
-    <div class="collapse-section" id="section-napau">
-        <div class="collapse-header" onclick="toggleSection('section-napau')">
-            <h3>💳 CHI TIẾT NẠP LẬU</h3>
-            <span class="collapse-arrow">▼</span>
-        </div>
-        <div class="collapse-body">
-            <div class="collapse-body-inner" style="grid-template-columns: repeat(2, 1fr);">
-                <div class="key-item"><h4>QH</h4><div class="service-status coming">Sắp có</div></div>
-                <div class="key-item"><h4>KC</h4><div class="service-status coming">Sắp có</div></div>
-                <div class="key-item"><h4>FFF</h4><div class="service-status coming">Sắp có</div></div>
-                <div class="key-item"><h4>Thỏi Vàng</h4><div class="service-status coming">Sắp có</div></div>
-                <div class="key-item"><h4>Play Together</h4><div class="service-status coming">Sắp có</div></div>
+    <div class="collapse-section" id="section-game">
+        <div class="collapse-header" onclick="toggleSection('section-game')"><h3>🎮 NẠP GAME</h3><span class="collapse-arrow">▼</span></div>
+        <div class="collapse-body"><div class="collapse-body-inner" style="grid-template-columns:1fr;">
+            <div class="game-service-card">
+                <h4>🎮 HÌNH ẢNH DANH MỤC GAME</h4><label>Ảnh minh họa Game (URL PNG/JPG)</label><input class="image-url-field" id="imgurl-game" placeholder="Dán URL ảnh danh mục Game" oninput="previewCategoryImage('game')"><img id="preview-game" class="category-image-preview" alt="Ảnh danh mục Game" hidden>
             </div>
-        </div>
+            <div class="game-service-card">
+                <h4>🟡 PLAY TOGETHER</h4>
+                <label>Ảnh minh họa (URL PNG/JPG)</label><input class="image-url-field" id="imgurl-ptg" placeholder="Dán URL ảnh Play Together" oninput="previewCategoryImage('ptg')"><img id="preview-ptg" class="category-image-preview" alt="Ảnh Play Together" hidden>
+                <label>UID game Play Together</label><input id="ptg-game-id" placeholder="Nhập UID Play Together">
+                <label>Chọn gói thỏi vàng</label><select id="ptg-gold-package"><option value="ptg_gold_54">54 thỏi vàng - 40.000đ</option><option value="ptg_gold_132">132 thỏi vàng - 60.000đ</option><option value="ptg_gold_164">164 thỏi vàng - 80.000đ</option></select>
+                <button onclick="buyGameTopup('gold')">MUA GÓI THỎI VÀNG</button>
+                <hr style="margin:12px 0;border:0;border-top:1px solid #ddd">
+                <label>Số lượng kim cương (1 KC = 15đ = 0,015K)</label><input id="ptg-diamond-qty" type="number" min="1" step="1" value="100" oninput="updatePtgDiamondTotal()">
+                <div id="ptg-diamond-total"><b>Tổng: 1.500đ</b></div><button onclick="buyGameTopup('diamond')">MUA KIM CƯƠNG</button>
+            </div>
+            <div class="game-service-card">
+                <h4>🔥 FREE FIRE</h4><label>Ảnh minh họa (URL PNG/JPG)</label><input class="image-url-field" id="imgurl-ff" placeholder="Dán URL ảnh Free Fire" oninput="previewCategoryImage('ff')"><img id="preview-ff" class="category-image-preview" alt="Ảnh Free Fire" hidden>
+                <label>ID game Free Fire</label><input id="ff-game-id" placeholder="Nhập ID Free Fire"><p>Giá nạp sẽ được mở khi có bảng giá từ nhà cung cấp được ủy quyền.</p>
+            </div>
+            <div class="game-service-card">
+                <h4>⚔️ LIÊN QUÂN MOBILE</h4><label>Ảnh minh họa (URL PNG/JPG)</label><input class="image-url-field" id="imgurl-lq" placeholder="Dán URL ảnh Liên Quân" oninput="previewCategoryImage('lq')"><img id="preview-lq" class="category-image-preview" alt="Ảnh Liên Quân" hidden>
+                <label>ID game Liên Quân</label><input id="lq-game-id" placeholder="Nhập ID Liên Quân"><p>Giá nạp sẽ được mở khi có bảng giá từ nhà cung cấp được ủy quyền.</p>
+            </div>
+        </div></div>
     </div>
+
+    <div class="collapse-section" id="section-facebook"><div class="collapse-header" onclick="toggleSection('section-facebook')"><h3>📘 FACEBOOK</h3><span class="collapse-arrow">▼</span></div><div class="collapse-body"><div class="collapse-body-inner" style="grid-template-columns:1fr;"><label>Ảnh minh họa danh mục (URL PNG/JPG)</label><input class="image-url-field" id="imgurl-facebook" placeholder="Dán URL ảnh Facebook" oninput="previewCategoryImage('facebook')"><img id="preview-facebook" class="category-image-preview" alt="Ảnh Facebook" hidden><p>Dịch vụ sẽ được bổ sung sau.</p></div></div></div>
+    <div class="collapse-section" id="section-youtube"><div class="collapse-header" onclick="toggleSection('section-youtube')"><h3>▶️ YOUTUBE</h3><span class="collapse-arrow">▼</span></div><div class="collapse-body"><div class="collapse-body-inner" style="grid-template-columns:1fr;"><label>Ảnh minh họa danh mục (URL PNG/JPG)</label><input class="image-url-field" id="imgurl-youtube" placeholder="Dán URL ảnh YouTube" oninput="previewCategoryImage('youtube')"><img id="preview-youtube" class="category-image-preview" alt="Ảnh YouTube" hidden><p>Dịch vụ sẽ được bổ sung sau.</p></div></div></div>
 
     <!-- Collapsible TikTok -->
     <div class="collapse-section" id="section-tiktok">
         <div class="collapse-header" onclick="toggleSection('section-tiktok')">
             <h3>🎵 CHI TIẾT TIKTOK</h3>
-            <span class="collapse-arrow">▼</span>
+            <span style="display:flex;align-items:center;"><span class="collapse-arrow">▼</span><button class="collapse-close" onclick="event.stopPropagation();document.getElementById('section-tiktok').classList.remove('open')">X</button></span>
         </div>
         <div class="collapse-body">
             <div class="collapse-body-inner" style="grid-template-columns: 1fr;">
+                <div class="game-service-card"><h4>🎵 HÌNH ẢNH DANH MỤC TIKTOK</h4><label>Ảnh minh họa TikTok (URL PNG/JPG)</label><input class="image-url-field" id="imgurl-tiktok" placeholder="Dán URL ảnh TikTok" oninput="previewCategoryImage('tiktok')"><img id="preview-tiktok" class="category-image-preview" alt="Ảnh TikTok" hidden></div>
                 <div style="display:flex; gap:10px; margin-bottom:10px;">
                     <div class="key-item" style="flex:1;"><h4>Buff Tim Video</h4><div class="service-status active">Đang hoạt động</div></div>
                     <div class="key-item" style="flex:1;"><h4>Buff Yêu Thích</h4><div class="service-status coming">Sắp có</div></div>
@@ -1117,7 +1128,7 @@ input[type="url"]{
                             <option value="tiktok_like_832">832 - Tăng tim video TikTok (đang lên ổn) - 9.488đ / 1K tim</option>
                         </select>
                         <input type="url" id="tiktok-like-link" placeholder="Dán link video TikTok cần tăng tim..." autocomplete="url" inputmode="url">
-                        <input type="number" id="tiktok-like-qty" placeholder="Số lượng tim (bội số 1.000)" min="1000" max="100000000" step="1000" value="1000" inputmode="numeric" oninput="updateTiktokLikePrice()">
+                        <input type="number" id="tiktok-like-qty" placeholder="Số lượng tim (tùy chọn)" min="1" max="100000000" step="1" value="1000" inputmode="numeric" oninput="updateTiktokLikePrice()">
                         <div class="price-preview" id="tiktok-like-price-preview">Tổng: 1.273đ</div>
                         <div class="service-status coming" style="white-space:normal;line-height:1.5;">Giá tính theo mỗi 1.000 tim. Đơn được ghi nhận trên shop; cần cấu hình nhà cung cấp riêng để tự động thực hiện.</div>
                         <button class="buy-btn" onclick="buyTiktokLike()">❤️ ĐẶT BUFF TIM</button>
@@ -1133,7 +1144,7 @@ input[type="url"]{
                             <option value="tiktok_follow_trung">Follow Trung (39.000đ / 1000 fl)</option>
                         </select>
                         <input type="text" id="tiktok-link" placeholder="Nhập link video/hồ sơ TikTok...">
-                        <input type="number" id="tiktok-qty" placeholder="Số lượng follow (VD: 1000)" min="100" step="100" value="1000" oninput="updateTiktokPrice()">
+                        <input type="number" id="tiktok-qty" placeholder="Số lượng follow (VD: 1000)" min="1" step="1" value="1000" oninput="updateTiktokPrice()">
                         <div class="price-preview" id="tiktok-price-preview">Tổng: 25.000đ</div>
                         <button class="buy-btn" onclick="buyTiktokFollow()">🛒 MUA FOLLOW</button>
                     </div>
@@ -1412,7 +1423,11 @@ input[type="url"]{
             tiktok_like_796:"+796 - Tăng tim Việt",
             tiktok_like_6797:"6797 - Tăng tim Tây 1K-10K/ngày",
             tiktok_like_799:"799 - Tăng tim Tây 1K-10K/ngày lên nhanh",
-            tiktok_like_832:"832 - Tăng tim video TikTok"
+            tiktok_like_832:"832 - Tăng tim video TikTok",
+            ptg_gold_54:"Play Together - 54 thỏi vàng",
+            ptg_gold_132:"Play Together - 132 thỏi vàng",
+            ptg_gold_164:"Play Together - 164 thỏi vàng",
+            ptg_diamond:"Play Together - Kim cương"
         },
         prices:{
             bag5k:5000, tanbinh:20000, premium:50000,
@@ -1424,7 +1439,8 @@ input[type="url"]{
             tiktok_like_446:1273, tiktok_like_643:15001, tiktok_like_330:9991,
             tiktok_like_mr810_sv3:7951, tiktok_like_ad653:13998, tiktok_like_681sv91:7951,
             tiktok_like_782:55652, tiktok_like_796:9000, tiktok_like_6797:10460,
-            tiktok_like_799:16484, tiktok_like_832:9488
+            tiktok_like_799:16484, tiktok_like_832:9488,
+            ptg_gold_54:40000, ptg_gold_132:60000, ptg_gold_164:80000, ptg_diamond:15
         },
         images: {
             bag5k: "https://cdn2.fptshop.com.vn/unsafe/1920x0/filters:format(webp):quality(75)/game_xe_tui_mu_d5b1982e75.jpg",
@@ -1456,7 +1472,8 @@ input[type="url"]{
         "tiktok_like_446", "tiktok_like_643", "tiktok_like_330",
         "tiktok_like_mr810_sv3", "tiktok_like_ad653", "tiktok_like_681sv91",
         "tiktok_like_782", "tiktok_like_796", "tiktok_like_6797",
-        "tiktok_like_799", "tiktok_like_832"
+        "tiktok_like_799", "tiktok_like_832",
+        "ptg_gold_54", "ptg_gold_132", "ptg_gold_164", "ptg_diamond"
     ]);
 
     let currentUser=null;
@@ -1471,6 +1488,7 @@ input[type="url"]{
     document.getElementById("footerText").textContent = SHOP_CONFIG.footer;
     document.getElementById("noticeText").textContent = SHOP_CONFIG.notice;
     document.getElementById("zaloNumber").textContent = SHOP_CONFIG.zalo;
+    restoreCategoryImages();
 
     const productOrder=["bag5k","tanbinh","premium","legendary","lucky"];
     const accOrder=["acc1","acc2","acc3"];
@@ -1801,6 +1819,55 @@ input[type="url"]{
         }
     }
 
+    function previewCategoryImage(key){
+        const input=document.getElementById("imgurl-"+key);
+        const img=document.getElementById("preview-"+key);
+        if(!input||!img)return;
+        const value=input.value.trim();
+        try{localStorage.setItem("shop-category-image-"+key,value);}catch(_){}
+        if(value && /^https?:\/\//i.test(value)){img.src=value;img.hidden=false;}else{img.removeAttribute("src");img.hidden=true;}
+    }
+
+    function restoreCategoryImages(){
+        ["game","ptg","ff","lq","tiktok","facebook","youtube"].forEach(key=>{
+            const input=document.getElementById("imgurl-"+key);
+            if(!input)return;
+            try{input.value=localStorage.getItem("shop-category-image-"+key)||"";}catch(_){}
+            if(input.value)previewCategoryImage(key);
+        });
+    }
+
+    function updatePtgDiamondTotal(){
+        const qty=Math.max(0,Math.floor(Number(document.getElementById("ptg-diamond-qty").value)||0));
+        document.getElementById("ptg-diamond-total").textContent="Tổng: "+formatMoney(qty*15);
+    }
+
+    async function buyGameTopup(kind){
+        if(!currentUser){openModal("loginOverlay");return;}
+        const gameId=document.getElementById("ptg-game-id").value.trim();
+        if(!gameId){alert("Vui lòng nhập UID Play Together.");return;}
+        const product=kind==="gold"?document.getElementById("ptg-gold-package").value:"ptg_diamond";
+        const quantity=kind==="gold"?1:Math.floor(Number(document.getElementById("ptg-diamond-qty").value)||0);
+        if(!Number.isSafeInteger(quantity)||quantity<1||quantity>10000000){alert("Số lượng kim cương không hợp lệ.");return;}
+        const price=Number(SHOP_CONFIG.prices[product]);
+        const total=kind==="gold"?price:quantity*price;
+        const label=kind==="gold"?({ptg_gold_54:"54 thỏi vàng",ptg_gold_132:"132 thỏi vàng",ptg_gold_164:"164 thỏi vàng"}[product]):quantity.toLocaleString("vi-VN")+" kim cương";
+        if(Number(currentUser.balance)<total){document.getElementById("balanceUID").textContent=currentUser.uid;document.getElementById("balanceCurrent").textContent=formatMoney(currentUser.balance);openModal("balanceOverlay");return;}
+        if(!confirm("Xác nhận mua nạp Play Together?\n\n"+label+"\nUID: "+gameId+"\nTổng: "+formatMoney(total)))return;
+        try{
+            const response=await fetch("/api/buy",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({uid:currentUser.uid,product,price,quantity,gameId})});
+            const data=await response.json();
+            if(!data.success){if(data.code==="NOT_ENOUGH"){currentUser.balance=data.balance??currentUser.balance;document.getElementById("balanceUID").textContent=currentUser.uid;document.getElementById("balanceCurrent").textContent=formatMoney(currentUser.balance);openModal("balanceOverlay");return;}alert(data.message||"Không thể tạo đơn nạp.");return;}
+            currentUser.balance=data.balance;lastItems=data.items||[];
+            document.getElementById("successProduct").textContent=label;
+            document.getElementById("successQty").textContent=label;
+            document.getElementById("successPrice").textContent=formatMoney(data.totalPrice);
+            document.getElementById("successBalance").textContent=formatMoney(data.balance);
+            document.getElementById("successIntro").textContent="Đã ghi nhận đơn Play Together. Shop sẽ xử lý theo UID bạn cung cấp:";
+            renderSuccessItems(lastItems,false,true);openModal("successOverlay");loadShop();updateAccountUI();
+        }catch(error){console.error(error);alert("Không thể kết nối server.");}
+    }
+
     function updateTiktokPrice() {
         const type = document.getElementById("tiktok-type").value;
         const qty = parseInt(document.getElementById("tiktok-qty").value) || 0;
@@ -1830,8 +1897,8 @@ input[type="url"]{
             alert("Vui lòng nhập link video TikTok hợp lệ.");
             return;
         }
-        if(!Number.isSafeInteger(qty) || qty < 1000 || qty > 100000000 || qty % 1000 !== 0) {
-            alert("Số lượng tim phải từ 1.000 đến 100.000.000 và là bội số của 1.000.");
+        if(!Number.isSafeInteger(qty) || qty < 1 || qty > 100000000) {
+            alert("Số lượng tim phải từ 1 đến 100.000.000.");
             return;
         }
 
@@ -1900,8 +1967,8 @@ input[type="url"]{
             alert("Vui lòng nhập link TikTok hợp lệ (bắt đầu bằng http:// hoặc https://).");
             return;
         }
-        if(qty < 100) {
-            alert("Số lượng follow tối thiểu là 100.");
+        if(!Number.isSafeInteger(qty) || qty < 1 || qty > 1000000) {
+            alert("Số lượng follow phải từ 1 đến 1.000.000.");
             return;
         }
 
