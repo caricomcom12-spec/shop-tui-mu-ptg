@@ -189,7 +189,19 @@ const validPrices = {
     // Dịch vụ TikTok Buff Follow (giá per 1000 follow)
     tiktok_follow_tay:25000,
     tiktok_follow_viet:27000,
-    tiktok_follow_trung:39000
+    tiktok_follow_trung:39000,
+    // TikTok buff tim video (giá cho mỗi 1.000 tim)
+    tiktok_like_446:1273,
+    tiktok_like_643:15001,
+    tiktok_like_330:9991,
+    tiktok_like_mr810_sv3:7951,
+    tiktok_like_ad653:13998,
+    tiktok_like_681sv91:7951,
+    tiktok_like_782:55652,
+    tiktok_like_796:9000,
+    tiktok_like_6797:10460,
+    tiktok_like_799:16484,
+    tiktok_like_832:9488
 };
 
 // Sản phẩm KEY (sinh on-demand, không giới hạn kho)
@@ -200,7 +212,11 @@ const KEY_PRODUCTS = new Set([
 
 // Sản phẩm DỊCH VỤ (nhập link + số lượng, tự tính tiền)
 const SERVICE_PRODUCTS = new Set([
-    "tiktok_follow_tay", "tiktok_follow_viet", "tiktok_follow_trung"
+    "tiktok_follow_tay", "tiktok_follow_viet", "tiktok_follow_trung",
+    "tiktok_like_446", "tiktok_like_643", "tiktok_like_330",
+    "tiktok_like_mr810_sv3", "tiktok_like_ad653", "tiktok_like_681sv91",
+    "tiktok_like_782", "tiktok_like_796", "tiktok_like_6797",
+    "tiktok_like_799", "tiktok_like_832"
 ]);
 
 // Nhãn hiển thị
@@ -223,7 +239,18 @@ const productLabels = {
     mayao_1y: "Máy Ảo Gen Play 1 năm",
     tiktok_follow_tay: "TikTok Buff Follow Tây",
     tiktok_follow_viet: "TikTok Buff Follow Việt",
-    tiktok_follow_trung: "TikTok Buff Follow Trung"
+    tiktok_follow_trung: "TikTok Buff Follow Trung",
+    tiktok_like_446: "446 - TikTok tăng thả tim Live Stream",
+    tiktok_like_643: "643 - Like TikTok Việt chất lượng khá",
+    tiktok_like_330: "330 - Tăng tim Việt",
+    tiktok_like_mr810_sv3: "Mr810-Sv3 - Tym Kwal Đa Quốc Gia",
+    tiktok_like_ad653: "Ad653 - Tăng TYM TikTok Việt siêu nhanh",
+    tiktok_like_681sv91: "681Sv91 - Tym TikTok Giá Rẻ [NEW]",
+    tiktok_like_782: "782 - Tăng tim Tây, tỉ lệ tụt thấp",
+    tiktok_like_796: "+796 - Tăng tim Việt",
+    tiktok_like_6797: "6797 - Tăng tim Tây 1K-10K/ngày",
+    tiktok_like_799: "799 - Tăng tim Tây 1K-10K/ngày lên nhanh",
+    tiktok_like_832: "832 - Tăng tim video TikTok"
 };
 
 // Thời hạn gói hiển thị trên biên nhận.
@@ -442,14 +469,21 @@ app.post("/api/buy", async (req, res) => {
     let totalPrice;
 
     if (isService) {
-        // Dịch vụ: quantity = số follow muốn, link = link video/hồ sơ
+        // Dịch vụ TikTok: follow hoặc tim; giá được tính trên mỗi 1.000 lượt.
         quantity = Math.floor(Number(req.body.quantity || 0));
         link = String(req.body.link || "").trim();
+        const isLikeService = product.startsWith("tiktok_like_");
 
-        if (!Number.isSafeInteger(quantity) || quantity < 100 || quantity > 1000000) {
+        const invalidQuantity = isLikeService
+            ? (!Number.isSafeInteger(quantity) || quantity < 1000 || quantity > 100000000 || quantity % 1000 !== 0)
+            : (!Number.isSafeInteger(quantity) || quantity < 100 || quantity > 1000000);
+
+        if (invalidQuantity) {
             return res.json({
                 success: false,
-                message: "Số lượng follow phải từ 100 đến 1.000.000."
+                message: isLikeService
+                    ? "Số lượng tim phải từ 1.000 đến 100.000.000 và là bội số của 1.000."
+                    : "Số lượng follow phải từ 100 đến 1.000.000."
             });
         }
 
