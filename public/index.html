@@ -1138,13 +1138,22 @@ input[type="url"]{
         </div>
         <div class="service-game-detail" id="gameDetail-pt">
             <div class="service-panel-top"><h3>🌈 NẠP PLAY TOGETHER</h3><button class="service-back-btn" onclick="backToGameChoices()">← Chọn game khác</button></div>
-            <div class="service-package-grid">
-                <div class="key-item"><h4>54 THỎI VÀNG</h4><div class="price">40.000đ</div><div class="stock">Play Together</div></div>
-                <div class="key-item"><h4>132 THỎI VÀNG</h4><div class="price">60.000đ</div><div class="stock">Play Together</div></div>
-                <div class="key-item"><h4>164 THỎI VÀNG</h4><div class="price">80.000đ</div><div class="stock">Play Together</div></div>
-                <div class="key-item"><h4>KIM CƯƠNG</h4><div class="price">15đ / 1 KC</div><div class="stock">Số lượng tùy chọn · 0,015K / KC</div></div>
+            <div class="key-item" style="align-items:stretch;gap:10px;">
+                <label for="ptg-game-id">UID game Play Together</label>
+                <input id="ptg-game-id" type="text" placeholder="Nhập UID Play Together" autocomplete="off">
+                <label for="ptg-gold-package">Chọn gói thỏi vàng</label>
+                <select id="ptg-gold-package">
+                    <option value="ptg_gold_54">54 thỏi vàng - 40.000đ</option>
+                    <option value="ptg_gold_132">132 thỏi vàng - 60.000đ</option>
+                    <option value="ptg_gold_164">164 thỏi vàng - 80.000đ</option>
+                </select>
+                <button class="buy-btn" type="button" onclick="buyGameTopup('gold')">MUA GÓI THỎI VÀNG</button>
+                <div style="border-top:1px solid #ddd;margin:8px 0;"></div>
+                <label for="ptg-diamond-qty">Số lượng kim cương (1 KC = 15đ)</label>
+                <input id="ptg-diamond-qty" type="number" min="1" step="1" value="100" oninput="updatePtgDiamondTotal()">
+                <div id="ptg-diamond-total"><b>Tổng: 1.500đ</b></div>
+                <button class="buy-btn" type="button" onclick="buyGameTopup('diamond')">MUA KIM CƯƠNG</button>
             </div>
-            <div class="service-empty-note">Đơn nạp chỉ có thể được thực hiện sau khi shop cấu hình nhà cung cấp/đầu mối nạp hợp lệ. Hiện phần này chỉ hiển thị gói và giá, chưa tự động cộng vật phẩm vào game.</div>
         </div>
         <div class="service-game-detail" id="gameDetail-lq">
             <div class="service-panel-top"><h3>⚔️ NẠP LIÊN QUÂN</h3><button class="service-back-btn" onclick="backToGameChoices()">← Chọn game khác</button></div>
@@ -1480,7 +1489,11 @@ input[type="url"]{
             tiktok_like_796:"+796 - Tăng tim Việt",
             tiktok_like_6797:"6797 - Tăng tim Tây 1K-10K/ngày",
             tiktok_like_799:"799 - Tăng tim Tây 1K-10K/ngày lên nhanh",
-            tiktok_like_832:"832 - Tăng tim video TikTok"
+            tiktok_like_832:"832 - Tăng tim video TikTok",
+            ptg_gold_54:"Play Together - 54 thỏi vàng",
+            ptg_gold_132:"Play Together - 132 thỏi vàng",
+            ptg_gold_164:"Play Together - 164 thỏi vàng",
+            ptg_diamond:"Play Together - Kim cương"
         },
         prices:{
             bag5k:5000, tanbinh:20000, premium:50000,
@@ -1492,7 +1505,8 @@ input[type="url"]{
             tiktok_like_446:1273, tiktok_like_643:15001, tiktok_like_330:9991,
             tiktok_like_mr810_sv3:7951, tiktok_like_ad653:13998, tiktok_like_681sv91:7951,
             tiktok_like_782:55652, tiktok_like_796:9000, tiktok_like_6797:10460,
-            tiktok_like_799:16484, tiktok_like_832:9488
+            tiktok_like_799:16484, tiktok_like_832:9488,
+            ptg_gold_54:40000, ptg_gold_132:60000, ptg_gold_164:80000, ptg_diamond:15
         },
         images: {
             bag5k: "https://cdn2.fptshop.com.vn/unsafe/1920x0/filters:format(webp):quality(75)/game_xe_tui_mu_d5b1982e75.jpg",
@@ -1907,6 +1921,37 @@ input[type="url"]{
             console.error(error);
             alert("Không thể kết nối tới server.");
         }
+    }
+
+    function updatePtgDiamondTotal(){
+        const qty=Math.max(0,Math.floor(Number(document.getElementById("ptg-diamond-qty").value)||0));
+        document.getElementById("ptg-diamond-total").textContent="Tổng: "+formatMoney(qty*15);
+    }
+
+    async function buyGameTopup(kind){
+        if(!currentUser){openModal("loginOverlay");return;}
+        const gameId=document.getElementById("ptg-game-id").value.trim();
+        if(!gameId){alert("Vui lòng nhập UID Play Together.");return;}
+        const product=kind==="gold"?document.getElementById("ptg-gold-package").value:"ptg_diamond";
+        const quantity=kind==="gold"?1:Math.floor(Number(document.getElementById("ptg-diamond-qty").value)||0);
+        if(!Number.isSafeInteger(quantity)||quantity<1||quantity>10000000){alert("Số lượng kim cương không hợp lệ.");return;}
+        const price=Number(SHOP_CONFIG.prices[product]);
+        const total=kind==="gold"?price:quantity*price;
+        const label=kind==="gold"?({ptg_gold_54:"54 thỏi vàng",ptg_gold_132:"132 thỏi vàng",ptg_gold_164:"164 thỏi vàng"}[product]):quantity.toLocaleString("vi-VN")+" kim cương";
+        if(Number(currentUser.balance)<total){document.getElementById("balanceUID").textContent=currentUser.uid;document.getElementById("balanceCurrent").textContent=formatMoney(currentUser.balance);openModal("balanceOverlay");return;}
+        if(!confirm("Xác nhận mua nạp Play Together?\n\n"+label+"\nUID: "+gameId+"\nTổng: "+formatMoney(total)))return;
+        try{
+            const response=await fetch("/api/buy",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({uid:currentUser.uid,product,price,quantity,gameId})});
+            const data=await response.json();
+            if(!data.success){if(data.code==="NOT_ENOUGH"){currentUser.balance=data.balance??currentUser.balance;document.getElementById("balanceUID").textContent=currentUser.uid;document.getElementById("balanceCurrent").textContent=formatMoney(currentUser.balance);openModal("balanceOverlay");return;}alert(data.message||"Không thể tạo đơn nạp.");return;}
+            currentUser.balance=data.balance;lastItems=data.items||[];
+            document.getElementById("successProduct").textContent=label;
+            document.getElementById("successQty").textContent=label;
+            document.getElementById("successPrice").textContent=formatMoney(data.totalPrice);
+            document.getElementById("successBalance").textContent=formatMoney(data.balance);
+            document.getElementById("successIntro").textContent="Đã ghi nhận đơn Play Together. Shop sẽ xử lý theo UID bạn cung cấp:";
+            renderSuccessItems(lastItems,false,true);openModal("successOverlay");loadShop();updateAccountUI();
+        }catch(error){console.error(error);alert("Không thể kết nối server.");}
     }
 
     function updateTiktokPrice() {
