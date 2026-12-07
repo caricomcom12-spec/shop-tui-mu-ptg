@@ -201,12 +201,7 @@ const validPrices = {
     tiktok_like_796:9000,
     tiktok_like_6797:10460,
     tiktok_like_799:16484,
-    tiktok_like_832:9488,
-    // Play Together: giá gói thỏi vàng và giá mỗi kim cương (15đ = 0,015K)
-    ptg_gold_54:40000,
-    ptg_gold_132:60000,
-    ptg_gold_164:80000,
-    ptg_diamond:15
+    tiktok_like_832:9488
 };
 
 // Sản phẩm KEY (sinh on-demand, không giới hạn kho)
@@ -221,8 +216,7 @@ const SERVICE_PRODUCTS = new Set([
     "tiktok_like_446", "tiktok_like_643", "tiktok_like_330",
     "tiktok_like_mr810_sv3", "tiktok_like_ad653", "tiktok_like_681sv91",
     "tiktok_like_782", "tiktok_like_796", "tiktok_like_6797",
-    "tiktok_like_799", "tiktok_like_832",
-    "ptg_gold_54", "ptg_gold_132", "ptg_gold_164", "ptg_diamond"
+    "tiktok_like_799", "tiktok_like_832"
 ]);
 
 // Nhãn hiển thị
@@ -256,11 +250,7 @@ const productLabels = {
     tiktok_like_796: "+796 - Tăng tim Việt",
     tiktok_like_6797: "6797 - Tăng tim Tây 1K-10K/ngày",
     tiktok_like_799: "799 - Tăng tim Tây 1K-10K/ngày lên nhanh",
-    tiktok_like_832: "832 - Tăng tim video TikTok",
-    ptg_gold_54: "Play Together - 54 thỏi vàng",
-    ptg_gold_132: "Play Together - 132 thỏi vàng",
-    ptg_gold_164: "Play Together - 164 thỏi vàng",
-    ptg_diamond: "Play Together - Kim cương"
+    tiktok_like_832: "832 - Tăng tim video TikTok"
 };
 
 // Thời hạn gói hiển thị trên biên nhận.
@@ -476,42 +466,36 @@ app.post("/api/buy", async (req, res) => {
 
     let quantity;
     let link = null;
-    let gameId = null;
     let totalPrice;
 
     if (isService) {
+        // Dịch vụ TikTok: follow hoặc tim; giá được tính trên mỗi 1.000 lượt.
         quantity = Math.floor(Number(req.body.quantity || 0));
-        const isGameTopup = product.startsWith("ptg_");
-        const isDiamond = product === "ptg_diamond";
-        const isGoldPack = ["ptg_gold_54", "ptg_gold_132", "ptg_gold_164"].includes(product);
+        link = String(req.body.link || "").trim();
         const isLikeService = product.startsWith("tiktok_like_");
 
-        if (isGameTopup) {
-            gameId = String(req.body.gameId || "").trim();
-            if (!gameId || gameId.length > 80) {
-                return res.json({ success:false, message:"Vui lòng nhập UID Play Together hợp lệ." });
-            }
-            if (!Number.isSafeInteger(quantity) || quantity < 1 || quantity > 10000000) {
-                return res.json({ success:false, message:"Số lượng không hợp lệ." });
-            }
-            if (isGoldPack && quantity !== 1) {
-                return res.json({ success:false, message:"Mỗi lần đặt chọn một gói thỏi vàng." });
-            }
-            totalPrice = isDiamond ? quantity * price : price;
-        } else {
-            link = String(req.body.link || "").trim();
-            const invalidQuantity = isLikeService
-                ? (!Number.isSafeInteger(quantity) || quantity < 1 || quantity > 100000000)
-                : (!Number.isSafeInteger(quantity) || quantity < 1 || quantity > 1000000);
-            if (invalidQuantity) {
-                return res.json({ success:false, message:"Số lượng phải là số nguyên dương trong giới hạn cho phép." });
-            }
-            if (!link || !/^https?:\/\//i.test(link)) {
-                return res.json({ success:false, message:"Link không hợp lệ. Phải bắt đầu bằng http:// hoặc https://" });
-            }
-            // Buff tính theo đơn giá mỗi 1.000 lượt; cho phép số lượng tùy chọn.
-            totalPrice = Math.round(quantity * price / 1000);
+        const invalidQuantity = isLikeService
+            ? (!Number.isSafeInteger(quantity) || quantity < 1 || quantity > 100000000)
+            : (!Number.isSafeInteger(quantity) || quantity < 1 || quantity > 1000000);
+
+        if (invalidQuantity) {
+            return res.json({
+                success: false,
+                message: isLikeService
+                    ? "Số lượng tim phải từ 1 đến 100.000.000."
+                    : "Số lượng follow phải từ 1 đến 1.000.000."
+            });
         }
+
+        if (!link || !/^https?:\/\//i.test(link)) {
+            return res.json({
+                success: false,
+                message: "Link không hợp lệ. Phải bắt đầu bằng http:// hoặc https://"
+            });
+        }
+
+        // Giá per 1000 follow → tính theo tỷ lệ
+        totalPrice = Math.round(quantity * price / 1000);
     } else {
         // Acc / Key: quantity = số gói
         quantity = Math.floor(Number(req.body.quantity || 1));
@@ -570,7 +554,6 @@ app.post("/api/buy", async (req, res) => {
                 product: product,
                 label: productLabels[product],
                 link: link,
-                gameId: gameId,
                 quantity: quantity,
                 unitPrice: price,
                 totalPrice: totalPrice
@@ -633,7 +616,7 @@ app.post("/api/buy", async (req, res) => {
              (uid, product, price, account)
              VALUES ($1, $2, $3, $4)
              RETURNING created_at`,
-            [uid, product, totalPrice, JSON.stringify({ quantity, items, link, gameId })]
+            [uid, product, totalPrice, JSON.stringify({ quantity, items, link })]
         );
 
         await client.query("COMMIT");
@@ -651,14 +634,13 @@ app.post("/api/buy", async (req, res) => {
             history: {
                 product: product,
                 price: totalPrice,
-                account: { quantity, items, link, gameId },
+                account: { quantity, items, link },
                 time: historyResult.rows[0].created_at
             }
         };
 
         if (isService) {
             response.link = link;
-            response.gameId = gameId;
         }
 
         if (!isKey && !isService && quantity === 1) {
