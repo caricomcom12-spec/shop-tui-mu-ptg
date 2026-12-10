@@ -837,11 +837,29 @@ footer{
 .service-panel .collapse-header{display:none;}
 .service-panel .collapse-body{max-height:none;overflow:visible;}
 .service-panel .collapse-body-inner{padding:0;}
+.ptg-uid-box,.ptg-package-box{background:#090611;border:1px solid #7135b8;border-radius:14px;padding:15px;margin:12px 0;color:#fff;box-shadow:0 0 18px rgba(145,70,255,.13)}
+.ptg-uid-box label,.ptg-package-box label{display:block;margin-bottom:8px;font-weight:800;color:#d8baff}
+.ptg-uid-box input,.ptg-package-box input{width:100%;padding:12px;border-radius:9px;background:#120d1c;color:#fff;border:1px solid #7544aa;outline:none}
+.ptg-service-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:14px 0}
+.ptg-neon-card{background:linear-gradient(145deg,#100b19,#050408)!important;border:1px solid #6734a0!important;box-shadow:0 0 14px rgba(133,63,222,.18),inset 0 0 18px rgba(117,47,194,.08)!important;border-radius:14px!important;padding:14px!important}
+.ptg-neon-card:hover{border-color:#bd83ff!important;box-shadow:0 0 22px rgba(166,91,255,.45)!important}
+.ptg-neon-card img{height:95px;width:100%;object-fit:contain;filter:drop-shadow(0 0 10px #9d55ff)!important}
+.ptg-neon-card h4{color:#ead8ff!important;text-shadow:0 0 10px #8d42d8}
+.ptg-neon-card .desc{color:#c3b2d6}
+.ptg-neon-card .buy-btn,.ptg-package{background:linear-gradient(100deg,#4c197e,#8c42d4)!important;border:1px solid #b77aff!important;color:#fff!important;box-shadow:0 0 12px rgba(151,77,226,.28)}
+.ptg-service-detail{display:none;background:#08050e;border:1px solid #6734a0;border-radius:14px;padding:14px;margin-top:12px;color:#fff;box-shadow:0 0 18px rgba(145,70,255,.12)}
+.ptg-service-detail.active{display:block}
+.ptg-package-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ptg-package{min-height:94px;border-radius:12px;padding:14px 10px;display:flex;flex-direction:column;gap:9px;align-items:center;justify-content:center;cursor:pointer;font-weight:800}
+.ptg-package b{font-size:14px}.ptg-package strong{font-size:17px;color:#f0d9ff}
+#ptg-diamond-total{padding:12px;color:#e5caff;font-weight:900;text-align:center}
 @media(max-width:480px){
  .service-category-card img{height:90px;}
  .service-panel-top{align-items:flex-start;}
  .service-panel-top h3{font-size:15px;}
  .service-package-grid{grid-template-columns:1fr;}
+ .ptg-service-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+ .ptg-package-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
 }
 
 /* ==========================================
@@ -1137,23 +1155,18 @@ input[type="url"]{
             <div class="service-empty-note">Danh mục Free Fire đang chờ cấu hình gói nạp và giá bán. Chưa nhận thanh toán khi chưa có giá chính xác.</div>
         </div>
         <div class="service-game-detail" id="gameDetail-pt">
-            <div class="service-panel-top"><h3> NẠP PLAY TOGETHER</h3><button class="service-back-btn" onclick="backToGameChoices()">← Chọn game khác</button></div>
-            <div class="key-item" style="align-items:stretch;gap:10px;">
-                <label for="ptg-game-id">UID game Play Together</label>
-                <input id="ptg-game-id" type="text" placeholder="Nhập UID Play Together" autocomplete="off">
-                <label for="ptg-gold-package">Chọn gói thỏi vàng</label>
-                <select id="ptg-gold-package">
-                    <option value="ptg_gold_54">54 thỏi vàng - 40.000đ</option>
-                    <option value="ptg_gold_132">132 thỏi vàng - 60.000đ</option>
-                    <option value="ptg_gold_164">164 thỏi vàng - 80.000đ</option>
-                </select>
-                <button class="buy-btn" type="button" onclick="buyGameTopup('gold')">MUA GÓI THỎI VÀNG</button>
-                <div style="border-top:1px solid #ddd;margin:8px 0;"></div>
-                <label for="ptg-diamond-qty">Số lượng kim cương (1 KC = 15đ)</label>
-                <input id="ptg-diamond-qty" type="number" min="1" step="1" value="100" oninput="updatePtgDiamondTotal()">
-                <div id="ptg-diamond-total"><b>Tổng: 1.500đ</b></div>
-                <button class="buy-btn" type="button" onclick="buyGameTopup('diamond')">MUA KIM CƯƠNG</button>
+            <div class="service-panel-top"><h3>🌌 DỊCH VỤ PLAY TOGETHER</h3><button class="service-back-btn" onclick="backToGameChoices()">← Chọn game khác</button></div>
+            <div class="ptg-uid-box"><label for="ptg-game-id">UID game Play Together</label><input id="ptg-game-id" type="text" placeholder="Nhập UID Play Together" autocomplete="off"></div>
+            <div class="products-grid ptg-service-grid" id="ptgServiceChoices">
+                <div class="card service-category-card ptg-neon-card" onclick="openPtgService('diamond')"><img src="https://cdn-icons-png.flaticon.com/512/ widget/diamond.png" alt="Kim cương"><h4>💎 KIM CƯƠNG</h4><div class="desc">Nạp kim cương theo số lượng</div><button class="buy-btn" type="button">XEM GÓI</button></div>
+                <div class="card service-category-card ptg-neon-card" onclick="openPtgService('gold')"><img src="https://cdn-icons-png.flaticon.com/512/272/272525.png" alt="Thỏi vàng"><h4>🪙 THỎI VÀNG</h4><div class="desc">Chọn gói thỏi vàng có sẵn</div><button class="buy-btn" type="button">XEM GÓI</button></div>
+                <div class="card service-category-card ptg-neon-card" onclick="openPtgService('heart')"><img src="https://cdn-icons-png.flaticon.com/512/833/833472.png" alt="Buff tim"><h4>❤️ BUFF TIM</h4><div class="desc">Các gói buff tim Play Together</div><button class="buy-btn" type="button">XEM GÓI</button></div>
+                <div class="card service-category-card ptg-neon-card" onclick="openPtgService('star')"><img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Buff sao"><h4>⭐ BUFF SAO</h4><div class="desc">Các gói buff sao Play Together</div><button class="buy-btn" type="button">XEM GÓI</button></div>
             </div>
+            <div class="ptg-service-detail" id="ptgDetail-diamond"><div class="service-panel-top"><h3>💎 NẠP KIM CƯƠNG</h3><button class="service-back-btn" onclick="backToPtgServices()">← Quay lại</button></div><div class="ptg-package-box"><label for="ptg-diamond-qty">Số lượng kim cương (1 KC = 15đ)</label><input id="ptg-diamond-qty" type="number" min="1" step="1" value="100" oninput="updatePtgDiamondTotal()"><div id="ptg-diamond-total">Tổng: 1.500đ</div><button class="buy-btn" type="button" onclick="buyGameTopup('diamond')">MUA KIM CƯƠNG</button></div></div>
+            <div class="ptg-service-detail" id="ptgDetail-gold"><div class="service-panel-top"><h3>🪙 GÓI THỎI VÀNG</h3><button class="service-back-btn" onclick="backToPtgServices()">← Quay lại</button></div><div class="ptg-package-grid"><button class="ptg-package" onclick="buyGameTopup('gold','ptg_gold_54')"><b>54 THỎI VÀNG</b><strong>40.000đ</strong></button><button class="ptg-package" onclick="buyGameTopup('gold','ptg_gold_132')"><b>132 THỎI VÀNG</b><strong>60.000đ</strong></button><button class="ptg-package" onclick="buyGameTopup('gold','ptg_gold_164')"><b>164 THỎI VÀNG</b><strong>80.000đ</strong></button></div></div>
+            <div class="ptg-service-detail" id="ptgDetail-heart"><div class="service-panel-top"><h3>❤️ BUFF TIM</h3><button class="service-back-btn" onclick="backToPtgServices()">← Quay lại</button></div><div class="ptg-package-grid"><button class="ptg-package" onclick="buyGameTopup('fixed','ptg_heart_5k')"><b>5K TIM</b><strong>10.000đ</strong></button><button class="ptg-package" onclick="buyGameTopup('fixed','ptg_heart_10k')"><b>10K TIM</b><strong>30.000đ</strong></button><button class="ptg-package" onclick="buyGameTopup('fixed','ptg_heart_50k')"><b>50K TIM</b><strong>55.000đ</strong></button><button class="ptg-package" onclick="buyGameTopup('fixed','ptg_heart_100k')"><b>100K TIM</b><strong>90.000đ</strong></button><button class="ptg-package" onclick="buyGameTopup('fixed','ptg_heart_200k')"><b>200K TIM</b><strong>200.000đ</strong></button><button class="ptg-package" onclick="buyGameTopup('fixed','ptg_heart_500k')"><b>500K TIM</b><strong>200.000đ</strong></button><button class="ptg-package" onclick="buyGameTopup('fixed','ptg_heart_1m')"><b>1 TRIỆU TIM</b><strong>300.000đ</strong></button></div></div>
+            <div class="ptg-service-detail" id="ptgDetail-star"><div class="service-panel-top"><h3>⭐ BUFF SAO</h3><button class="service-back-btn" onclick="backToPtgServices()">← Quay lại</button></div><div class="ptg-package-grid"><button class="ptg-package" onclick="buyGameTopup('fixed','ptg_star_10k')"><b>10K SAO</b><strong>30.000đ</strong></button><button class="ptg-package" onclick="buyGameTopup('fixed','ptg_star_50k')"><b>50K SAO</b><strong>60.000đ</strong></button><button class="ptg-package" onclick="buyGameTopup('fixed','ptg_star_100k')"><b>100K SAO</b><strong>80.000đ</strong></button><button class="ptg-package" onclick="buyGameTopup('fixed','ptg_star_500k')"><b>500K SAO</b><strong>250.000đ</strong></button><button class="ptg-package" onclick="buyGameTopup('fixed','ptg_star_1m')"><b>1 TRIỆU SAO</b><strong>450.000đ</strong></button></div></div>
         </div>
         <div class="service-game-detail" id="gameDetail-lq">
             <div class="service-panel-top"><h3>⚔️ NẠP LIÊN QUÂN</h3><button class="service-back-btn" onclick="backToGameChoices()">← Chọn game khác</button></div>
@@ -1493,7 +1506,9 @@ input[type="url"]{
             ptg_gold_54:"Play Together - 54 thỏi vàng",
             ptg_gold_132:"Play Together - 132 thỏi vàng",
             ptg_gold_164:"Play Together - 164 thỏi vàng",
-            ptg_diamond:"Play Together - Kim cương"
+            ptg_diamond:"Play Together - Kim cương",
+            ptg_heart_5k:"Play Together - Buff 5K tim", ptg_heart_10k:"Play Together - Buff 10K tim", ptg_heart_50k:"Play Together - Buff 50K tim", ptg_heart_100k:"Play Together - Buff 100K tim", ptg_heart_200k:"Play Together - Buff 200K tim", ptg_heart_500k:"Play Together - Buff 500K tim", ptg_heart_1m:"Play Together - Buff 1 triệu tim",
+            ptg_star_10k:"Play Together - Buff 10K sao", ptg_star_50k:"Play Together - Buff 50K sao", ptg_star_100k:"Play Together - Buff 100K sao", ptg_star_500k:"Play Together - Buff 500K sao", ptg_star_1m:"Play Together - Buff 1 triệu sao"
         },
         prices:{
             bag5k:5000, tanbinh:20000, premium:50000,
@@ -1506,7 +1521,9 @@ input[type="url"]{
             tiktok_like_mr810_sv3:7951, tiktok_like_ad653:13998, tiktok_like_681sv91:7951,
             tiktok_like_782:55652, tiktok_like_796:9000, tiktok_like_6797:10460,
             tiktok_like_799:16484, tiktok_like_832:9488,
-            ptg_gold_54:40000, ptg_gold_132:60000, ptg_gold_164:80000, ptg_diamond:15
+            ptg_gold_54:40000, ptg_gold_132:60000, ptg_gold_164:80000, ptg_diamond:15,
+            ptg_heart_5k:10000, ptg_heart_10k:30000, ptg_heart_50k:55000, ptg_heart_100k:90000, ptg_heart_200k:200000, ptg_heart_500k:200000, ptg_heart_1m:300000,
+            ptg_star_10k:30000, ptg_star_50k:60000, ptg_star_100k:80000, ptg_star_500k:250000, ptg_star_1m:450000
         },
         images: {
             bag5k: "https://cdn2.fptshop.com.vn/unsafe/1920x0/filters:format(webp):quality(75)/game_xe_tui_mu_d5b1982e75.jpg",
@@ -1538,7 +1555,10 @@ input[type="url"]{
         "tiktok_like_446", "tiktok_like_643", "tiktok_like_330",
         "tiktok_like_mr810_sv3", "tiktok_like_ad653", "tiktok_like_681sv91",
         "tiktok_like_782", "tiktok_like_796", "tiktok_like_6797",
-        "tiktok_like_799", "tiktok_like_832"
+        "tiktok_like_799", "tiktok_like_832",
+        "ptg_gold_54", "ptg_gold_132", "ptg_gold_164", "ptg_diamond",
+        "ptg_heart_5k", "ptg_heart_10k", "ptg_heart_50k", "ptg_heart_100k", "ptg_heart_200k", "ptg_heart_500k", "ptg_heart_1m",
+        "ptg_star_10k", "ptg_star_50k", "ptg_star_100k", "ptg_star_500k", "ptg_star_1m"
     ]);
 
     let currentUser=null;
@@ -1700,12 +1720,29 @@ input[type="url"]{
         document.querySelectorAll(".service-game-detail").forEach(el=>el.classList.remove("active"));
         const detail=document.getElementById("gameDetail-"+game);
         if(detail) detail.classList.add("active");
+        if(game==="pt"){
+            document.getElementById("ptgServiceChoices").style.display="grid";
+            document.querySelectorAll(".ptg-service-detail").forEach(el=>el.classList.remove("active"));
+        }
     }
 
     function backToGameChoices(){
         document.querySelectorAll(".service-game-detail").forEach(el=>el.classList.remove("active"));
+        document.querySelectorAll(".ptg-service-detail").forEach(el=>el.classList.remove("active"));
+        const ptgChoices=document.getElementById("ptgServiceChoices");
+        if(ptgChoices) ptgChoices.style.display="grid";
         const choices=document.getElementById("gameChoiceGrid");
         if(choices) choices.style.display="grid";
+    }
+
+    function openPtgService(name){
+        document.getElementById("ptgServiceChoices").style.display="none";
+        document.querySelectorAll(".ptg-service-detail").forEach(el=>el.classList.remove("active"));
+        document.getElementById("ptgDetail-"+name)?.classList.add("active");
+    }
+    function backToPtgServices(){
+        document.querySelectorAll(".ptg-service-detail").forEach(el=>el.classList.remove("active"));
+        document.getElementById("ptgServiceChoices").style.display="grid";
     }
 
     function toggleSection(id){
@@ -1928,18 +1965,20 @@ input[type="url"]{
         document.getElementById("ptg-diamond-total").textContent="Tổng: "+formatMoney(qty*15);
     }
 
-    async function buyGameTopup(kind){
+    async function buyGameTopup(kind, fixedProduct){
         if(!currentUser){openModal("loginOverlay");return;}
         const gameId=document.getElementById("ptg-game-id").value.trim();
         if(!gameId){alert("Vui lòng nhập UID Play Together.");return;}
-        const product=kind==="gold"?document.getElementById("ptg-gold-package").value:"ptg_diamond";
-        const quantity=kind==="gold"?1:Math.floor(Number(document.getElementById("ptg-diamond-qty").value)||0);
+        const product=kind==="gold"?(fixedProduct||document.getElementById("ptg-gold-package")?.value):kind==="diamond"?"ptg_diamond":fixedProduct;
+        const quantity=kind==="diamond"?Math.floor(Number(document.getElementById("ptg-diamond-qty").value)||0):1;
         if(!Number.isSafeInteger(quantity)||quantity<1||quantity>10000000){alert("Số lượng kim cương không hợp lệ.");return;}
         const price=Number(SHOP_CONFIG.prices[product]);
-        const total=kind==="gold"?price:quantity*price;
-        const label=kind==="gold"?({ptg_gold_54:"54 thỏi vàng",ptg_gold_132:"132 thỏi vàng",ptg_gold_164:"164 thỏi vàng"}[product]):quantity.toLocaleString("vi-VN")+" kim cương";
+        if(!product||!Number.isFinite(price)||price<=0){alert("Gói dịch vụ không hợp lệ.");return;}
+        const labels={ptg_gold_54:"54 thỏi vàng",ptg_gold_132:"132 thỏi vàng",ptg_gold_164:"164 thỏi vàng",ptg_heart_5k:"5K tim",ptg_heart_10k:"10K tim",ptg_heart_50k:"50K tim",ptg_heart_100k:"100K tim",ptg_heart_200k:"200K tim",ptg_heart_500k:"500K tim",ptg_heart_1m:"1 triệu tim",ptg_star_10k:"10K sao",ptg_star_50k:"50K sao",ptg_star_100k:"100K sao",ptg_star_500k:"500K sao",ptg_star_1m:"1 triệu sao"};
+        const total=kind==="diamond"?quantity*price:price;
+        const label=kind==="diamond"?quantity.toLocaleString("vi-VN")+" kim cương":(labels[product]||SHOP_CONFIG.names[product]||product);
         if(Number(currentUser.balance)<total){document.getElementById("balanceUID").textContent=currentUser.uid;document.getElementById("balanceCurrent").textContent=formatMoney(currentUser.balance);openModal("balanceOverlay");return;}
-        if(!confirm("Xác nhận mua nạp Play Together?\n\n"+label+"\nUID: "+gameId+"\nTổng: "+formatMoney(total)))return;
+        if(!confirm("Xác nhận mua dịch vụ Play Together?\n\n"+label+"\nUID: "+gameId+"\nTổng: "+formatMoney(total)))return;
         try{
             const response=await fetch("/api/buy",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({uid:currentUser.uid,product,price,quantity,gameId})});
             const data=await response.json();
