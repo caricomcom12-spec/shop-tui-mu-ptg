@@ -206,7 +206,9 @@ const validPrices = {
     ptg_gold_54:40000,
     ptg_gold_132:60000,
     ptg_gold_164:80000,
-    ptg_diamond:15
+    ptg_diamond:15,
+    ptg_heart_5k:10000, ptg_heart_10k:30000, ptg_heart_50k:55000, ptg_heart_100k:90000, ptg_heart_200k:200000, ptg_heart_500k:200000, ptg_heart_1m:300000,
+    ptg_star_10k:30000, ptg_star_50k:60000, ptg_star_100k:80000, ptg_star_500k:250000, ptg_star_1m:450000
 };
 
 // Sản phẩm KEY (sinh on-demand, không giới hạn kho)
@@ -222,7 +224,9 @@ const SERVICE_PRODUCTS = new Set([
     "tiktok_like_mr810_sv3", "tiktok_like_ad653", "tiktok_like_681sv91",
     "tiktok_like_782", "tiktok_like_796", "tiktok_like_6797",
     "tiktok_like_799", "tiktok_like_832",
-    "ptg_gold_54", "ptg_gold_132", "ptg_gold_164", "ptg_diamond"
+    "ptg_gold_54", "ptg_gold_132", "ptg_gold_164", "ptg_diamond",
+    "ptg_heart_5k", "ptg_heart_10k", "ptg_heart_50k", "ptg_heart_100k", "ptg_heart_200k", "ptg_heart_500k", "ptg_heart_1m",
+    "ptg_star_10k", "ptg_star_50k", "ptg_star_100k", "ptg_star_500k", "ptg_star_1m"
 ]);
 
 // Nhãn hiển thị
@@ -260,7 +264,9 @@ const productLabels = {
     ptg_gold_54: "Play Together - 54 thỏi vàng",
     ptg_gold_132: "Play Together - 132 thỏi vàng",
     ptg_gold_164: "Play Together - 164 thỏi vàng",
-    ptg_diamond: "Play Together - Kim cương"
+    ptg_diamond: "Play Together - Kim cương",
+    ptg_heart_5k:"Play Together - Buff 5K tim", ptg_heart_10k:"Play Together - Buff 10K tim", ptg_heart_50k:"Play Together - Buff 50K tim", ptg_heart_100k:"Play Together - Buff 100K tim", ptg_heart_200k:"Play Together - Buff 200K tim", ptg_heart_500k:"Play Together - Buff 500K tim", ptg_heart_1m:"Play Together - Buff 1 triệu tim",
+    ptg_star_10k:"Play Together - Buff 10K sao", ptg_star_50k:"Play Together - Buff 50K sao", ptg_star_100k:"Play Together - Buff 100K sao", ptg_star_500k:"Play Together - Buff 500K sao", ptg_star_1m:"Play Together - Buff 1 triệu sao"
 };
 
 // Thời hạn gói hiển thị trên biên nhận.
