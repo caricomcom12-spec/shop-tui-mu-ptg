@@ -862,6 +862,18 @@ footer{
  .ptg-package-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
 }
 
+
+.ff-service-detail{display:none;margin-top:12px;}
+.ff-service-detail.active{display:block;}
+.ff-account-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+.ff-account-card{background:#090611!important;border:1px solid #6734a0!important;color:#fff!important;box-shadow:0 0 14px rgba(133,63,222,.18)!important;}
+.ff-account-card img{width:100%;height:150px;object-fit:cover;border-radius:9px;margin-bottom:10px;}
+.ff-account-card h4{color:#ead8ff!important;}
+.ff-account-card .price{color:#d8baff;font-weight:900;}
+.service-panel .ff-service-detail .key-item{background:#fff;color:#222;border-color:#ddd;}
+.service-panel .ff-service-detail .key-item h4{color:#222;text-shadow:none;}
+@media(max-width:700px){.ff-account-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+
 /* ==========================================
    DỊCH VỤ MXXH
 ========================================== */
@@ -1151,8 +1163,39 @@ input[type="url"]{
             </div>
         </div>
         <div class="service-game-detail" id="gameDetail-ff">
-            <div class="service-panel-top"><h3>🔥 NẠP FREE FIRE</h3><button class="service-back-btn" onclick="backToGameChoices()">← Chọn game khác</button></div>
-            <div class="service-empty-note">Danh mục Free Fire đang chờ cấu hình gói nạp và giá bán. Chưa nhận thanh toán khi chưa có giá chính xác.</div>
+            <div class="service-panel-top"><h3>🔥 DỊCH VỤ FREE FIRE</h3><button class="service-back-btn" onclick="backToGameChoices()">← Chọn game khác</button></div>
+            <div class="products-grid ptg-service-grid ff-category-grid" id="ffServiceChoices">
+                <div class="card service-category-card ptg-neon-card" onclick="openFfService('accounts')"><img src="https://placehold.co/600x360/111827/FFFFFF?text=ACC+FREE+FIRE" alt="Acc Free Fire"><h4>🎮 ACC FREE FIRE</h4><div class="desc">4 lựa chọn tài khoản</div><button class="buy-btn" type="button">XEM ACC</button></div>
+                <div class="card service-category-card ptg-neon-card" onclick="openFfService('diamonds')"><img src="https://placehold.co/600x360/111827/FFFFFF?text=NAP+KIM+CUONG+FF" alt="Nạp kim cương Free Fire"><h4>💎 NẠP KIM CƯƠNG FF</h4><div class="desc">Chọn gói kim cương và nhập ID</div><button class="buy-btn" type="button">XEM GÓI</button></div>
+            </div>
+            <div class="ff-service-detail" id="ffDetail-accounts">
+                <div class="service-panel-top"><h3>🎮 ACC FREE FIRE</h3><button class="service-back-btn" onclick="backToFfServices()">← Quay lại</button></div>
+                <div class="products-grid ff-account-grid">
+                    <div class="card ff-account-card"><img src="https://placehold.co/600x360/111827/FFFFFF?text=ANH+ACC+FF+1" alt="Ảnh minh họa acc Free Fire 1"><h4>ACC FREE FIRE 1</h4><div class="price">300.000đ</div><div class="desc">Chỗ ảnh minh họa acc số 1</div><button class="buy-btn" onclick="buyFfAccount('ff_acc_1')">🛒 MUA ACC</button></div>
+                    <div class="card ff-account-card"><img src="https://placehold.co/600x360/111827/FFFFFF?text=ANH+ACC+FF+2" alt="Ảnh minh họa acc Free Fire 2"><h4>ACC FREE FIRE 2</h4><div class="price">250.000đ</div><div class="desc">Chỗ ảnh minh họa acc số 2</div><button class="buy-btn" onclick="buyFfAccount('ff_acc_2')">🛒 MUA ACC</button></div>
+                    <div class="card ff-account-card"><img src="https://placehold.co/600x360/111827/FFFFFF?text=ANH+ACC+FF+3" alt="Ảnh minh họa acc Free Fire 3"><h4>ACC FREE FIRE 3</h4><div class="price">670.000đ</div><div class="desc">Chỗ ảnh minh họa acc số 3</div><button class="buy-btn" onclick="buyFfAccount('ff_acc_3')">🛒 MUA ACC</button></div>
+                    <div class="card ff-account-card"><img src="https://placehold.co/600x360/111827/FFFFFF?text=ANH+ACC+FF+4" alt="Ảnh minh họa acc Free Fire 4"><h4>ACC FREE FIRE 4</h4><div class="price">1.100.000đ</div><div class="desc">Chỗ ảnh minh họa acc số 4</div><button class="buy-btn" onclick="buyFfAccount('ff_acc_4')">🛒 MUA ACC</button></div>
+                </div>
+                <div class="service-status coming" style="white-space:normal;line-height:1.5;margin-top:10px;">Ảnh đang để chỗ trống minh họa. Khi m gửi ảnh và thông tin từng acc, t sẽ thay vào đúng vị trí.</div>
+            </div>
+            <div class="ff-service-detail" id="ffDetail-diamonds">
+                <div class="service-panel-top"><h3>💎 NẠP KIM CƯƠNG FREE FIRE</h3><button class="service-back-btn" onclick="backToFfServices()">← Quay lại</button></div>
+                <div class="key-item" style="align-items:stretch;margin-bottom:12px;">
+                    <img src="https://placehold.co/600x360/111827/FFFFFF?text=FREE+FIRE+DIAMONDS" alt="Minh họa nạp kim cương Free Fire">
+                    <h4>💎 CHỌN GÓI KIM CƯƠNG</h4>
+                    <div class="tiktok-form">
+                        <input id="ff-player-id" type="text" placeholder="Nhập ID tài khoản Free Fire" autocomplete="off">
+                        <select id="ff-diamond-package" onchange="updateFfDiamondTotal()">
+                            <option value="ff_diamond_1000">1.000 KC - 50.000đ</option>
+                            <option value="ff_diamond_5000">5.000 KC - 150.000đ</option>
+                            <option value="ff_diamond_1m">1.000.000 KC - 300.000đ</option>
+                        </select>
+                        <input id="ff-diamond-qty" type="number" min="1" max="100" step="1" value="1" placeholder="Số lượng gói" oninput="updateFfDiamondTotal()">
+                        <div class="price-preview" id="ff-diamond-total">Tổng: 50.000đ</div>
+                        <button class="buy-btn" type="button" onclick="buyFreeFireDiamond()">💎 ĐẶT NẠP KIM CƯƠNG</button>
+                    </div>
+                </div>
+            </div>
         </div>
         <div class="service-game-detail" id="gameDetail-pt">
             <div class="service-panel-top"><h3>🌌 DỊCH VỤ PLAY TOGETHER</h3><button class="service-back-btn" onclick="backToGameChoices()">← Chọn game khác</button></div>
@@ -1163,8 +1206,8 @@ input[type="url"]{
                 <div class="card service-category-card ptg-neon-card" onclick="openPtgService('heart')"><img src="https://bedytogether.com/uploads/11-10-2024/886c8a4b-4f2b-4e54-b2a0-6169edeb04d0.gif" alt="Buff tim"><h4>❤️ BUFF TIM</h4><div class="desc">Các gói buff tim Play Together</div><button class="buy-btn" type="button">XEM GÓI</button></div>
                 <div class="card service-category-card ptg-neon-card" onclick="openPtgService('star')"><img src="https://bedytogether.com/uploads/11-10-2024/288db6ba-7e10-4650-8272-5584a5a7aad3.gif" alt="Buff sao"><h4>⭐ BUFF SAO</h4><div class="desc">Các gói buff sao Play Together</div><button class="buy-btn" type="button">XEM GÓI</button></div>
             </div>
-            <div class="ptg-service-detail" id="ptgDetail-diamond"><div class="service-panel-top"><h3>💎 NẠP KIM CƯƠNG</h3><button class="service-back-btn" onclick="backToPtgServices()">← Quay lại</button></div><div class="ptg-package-box"><label for="ptg-diamond-qty">Số lượng kim cương (1 KC = 15đ)</label><input id="ptg-diamond-qty" type="number" min="1" step="1" value="100" oninput="updatePtgDiamondTotal()"><div id="ptg-diamond-total">Tổng: 1.500đ</div><button class="buy-btn" type="button" onclick="buyGameTopup('diamond')">MUA KIM CƯƠNG</button></div></div>
-            <div class="ptg-service-detail" id="ptgDetail-gold"><div class="service-panel-top"><h3>🪙 GÓI THỎI VÀNG</h3><button class="service-back-btn" onclick="backToPtgServices()">← Quay lại</button></div><div class="ptg-package-grid"><button class="ptg-package" onclick="buyGameTopup('gold','ptg_gold_54')"><b>54 THỎI VÀNG</b><strong>40.000đ</strong></button><button class="ptg-package" onclick="buyGameTopup('gold','ptg_gold_132')"><b>132 THỎI VÀNG</b><strong>60.000đ</strong></button><button class="ptg-package" onclick="buyGameTopup('gold','ptg_gold_164')"><b>164 THỎI VÀNG</b><strong>80.000đ</strong></button></div></div>
+            <div class="ptg-service-detail" id="ptgDetail-diamond"><div class="service-panel-top"><h3>💎 NẠP KIM CƯƠNG</h3><button class="service-back-btn" onclick="backToPtgServices()">← Quay lại</button></div><div class="key-item" style="align-items:stretch;margin-bottom:12px;"><h4>💎 CHỌN GÓI KIM CƯƠNG</h4><div class="tiktok-form"><select id="ptg-diamond-package" onchange="updatePtgDiamondMode()"><option value="ptg_diamond_100">100 KC - 5.000đ</option><option value="ptg_diamond_1000">1.000 KC - 20.000đ</option><option value="ptg_diamond_10000">10.000 KC - 50.000đ</option><option value="custom">Tự nhập số KC (50đ/KC)</option></select><div id="ptg-diamond-custom-wrap" style="display:none;"><input id="ptg-diamond-qty" type="number" min="1" max="10000000" step="1" value="100" placeholder="Số lượng kim cương" oninput="updatePtgDiamondTotal()"></div><div id="ptg-diamond-package-qty-wrap"><input id="ptg-diamond-pack-count" type="number" min="1" max="100" step="1" value="1" placeholder="Số lượng gói" oninput="updatePtgDiamondTotal()"></div><div class="price-preview" id="ptg-diamond-total">Tổng: 5.000đ</div><button class="buy-btn" type="button" onclick="buyGameTopup('diamond')">💎 MUA KIM CƯƠNG</button></div></div></div>
+            <div class="ptg-service-detail" id="ptgDetail-gold"><div class="service-panel-top"><h3>🪙 GÓI THỎI VÀNG</h3><button class="service-back-btn" onclick="backToPtgServices()">← Quay lại</button></div><div class="key-item" style="align-items:stretch;margin-bottom:12px;"><h4>🪙 CHỌN GÓI THỎI VÀNG</h4><div class="tiktok-form"><select id="ptg-gold-package" onchange="updatePtgGoldTotal()"><option value="ptg_gold_54">54 thỏi vàng - 40.000đ</option><option value="ptg_gold_132">132 thỏi vàng - 60.000đ</option><option value="ptg_gold_164">164 thỏi vàng - 80.000đ</option></select><input id="ptg-gold-qty" type="number" min="1" max="100" step="1" value="1" placeholder="Số lượng gói" oninput="updatePtgGoldTotal()"><div class="price-preview" id="ptg-gold-total">Tổng: 40.000đ</div><button class="buy-btn" type="button" onclick="buyGameTopup('gold')">🪙 MUA THỎI VÀNG</button></div></div></div>
             <div class="ptg-service-detail" id="ptgDetail-heart"><div class="service-panel-top"><h3>❤️ BUFF TIM</h3><button class="service-back-btn" onclick="backToPtgServices()">← Quay lại</button></div><div class="ptg-package-grid"><button class="ptg-package" onclick="buyGameTopup('fixed','ptg_heart_5k')"><b>5K TIM</b><strong>10.000đ</strong></button><button class="ptg-package" onclick="buyGameTopup('fixed','ptg_heart_10k')"><b>10K TIM</b><strong>30.000đ</strong></button><button class="ptg-package" onclick="buyGameTopup('fixed','ptg_heart_50k')"><b>50K TIM</b><strong>55.000đ</strong></button><button class="ptg-package" onclick="buyGameTopup('fixed','ptg_heart_100k')"><b>100K TIM</b><strong>90.000đ</strong></button><button class="ptg-package" onclick="buyGameTopup('fixed','ptg_heart_200k')"><b>200K TIM</b><strong>200.000đ</strong></button><button class="ptg-package" onclick="buyGameTopup('fixed','ptg_heart_500k')"><b>500K TIM</b><strong>200.000đ</strong></button><button class="ptg-package" onclick="buyGameTopup('fixed','ptg_heart_1m')"><b>1 TRIỆU TIM</b><strong>300.000đ</strong></button></div></div>
             <div class="ptg-service-detail" id="ptgDetail-star"><div class="service-panel-top"><h3>⭐ BUFF SAO</h3><button class="service-back-btn" onclick="backToPtgServices()">← Quay lại</button></div><div class="ptg-package-grid"><button class="ptg-package" onclick="buyGameTopup('fixed','ptg_star_10k')"><b>10K SAO</b><strong>30.000đ</strong></button><button class="ptg-package" onclick="buyGameTopup('fixed','ptg_star_50k')"><b>50K SAO</b><strong>60.000đ</strong></button><button class="ptg-package" onclick="buyGameTopup('fixed','ptg_star_100k')"><b>100K SAO</b><strong>80.000đ</strong></button><button class="ptg-package" onclick="buyGameTopup('fixed','ptg_star_500k')"><b>500K SAO</b><strong>250.000đ</strong></button><button class="ptg-package" onclick="buyGameTopup('fixed','ptg_star_1m')"><b>1 TRIỆU SAO</b><strong>450.000đ</strong></button></div></div>
         </div>
@@ -1506,7 +1549,14 @@ input[type="url"]{
             ptg_gold_54:"Play Together - 54 thỏi vàng",
             ptg_gold_132:"Play Together - 132 thỏi vàng",
             ptg_gold_164:"Play Together - 164 thỏi vàng",
-            ptg_diamond:"Play Together - Kim cương",
+            ptg_diamond:"Play Together - Kim cương tự chọn",
+            ptg_diamond_100:"Play Together - 100 kim cương",
+            ptg_diamond_1000:"Play Together - 1.000 kim cương",
+            ptg_diamond_10000:"Play Together - 10.000 kim cương",
+            ff_diamond_1000:"Free Fire - 1.000 kim cương",
+            ff_diamond_5000:"Free Fire - 5.000 kim cương",
+            ff_diamond_1m:"Free Fire - 1.000.000 kim cương",
+            ff_acc_1:"Acc Free Fire 1", ff_acc_2:"Acc Free Fire 2", ff_acc_3:"Acc Free Fire 3", ff_acc_4:"Acc Free Fire 4",
             ptg_heart_5k:"Play Together - Buff 5K tim", ptg_heart_10k:"Play Together - Buff 10K tim", ptg_heart_50k:"Play Together - Buff 50K tim", ptg_heart_100k:"Play Together - Buff 100K tim", ptg_heart_200k:"Play Together - Buff 200K tim", ptg_heart_500k:"Play Together - Buff 500K tim", ptg_heart_1m:"Play Together - Buff 1 triệu tim",
             ptg_star_10k:"Play Together - Buff 10K sao", ptg_star_50k:"Play Together - Buff 50K sao", ptg_star_100k:"Play Together - Buff 100K sao", ptg_star_500k:"Play Together - Buff 500K sao", ptg_star_1m:"Play Together - Buff 1 triệu sao"
         },
@@ -1521,7 +1571,10 @@ input[type="url"]{
             tiktok_like_mr810_sv3:7951, tiktok_like_ad653:13998, tiktok_like_681sv91:7951,
             tiktok_like_782:55652, tiktok_like_796:9000, tiktok_like_6797:10460,
             tiktok_like_799:16484, tiktok_like_832:9488,
-            ptg_gold_54:40000, ptg_gold_132:60000, ptg_gold_164:80000, ptg_diamond:15,
+            ptg_gold_54:40000, ptg_gold_132:60000, ptg_gold_164:80000, ptg_diamond:50,
+            ptg_diamond_100:5000, ptg_diamond_1000:20000, ptg_diamond_10000:50000,
+            ff_diamond_1000:50000, ff_diamond_5000:150000, ff_diamond_1m:300000,
+            ff_acc_1:300000, ff_acc_2:250000, ff_acc_3:670000, ff_acc_4:1100000,
             ptg_heart_5k:10000, ptg_heart_10k:30000, ptg_heart_50k:55000, ptg_heart_100k:90000, ptg_heart_200k:200000, ptg_heart_500k:200000, ptg_heart_1m:300000,
             ptg_star_10k:30000, ptg_star_50k:60000, ptg_star_100k:80000, ptg_star_500k:250000, ptg_star_1m:450000
         },
@@ -1556,7 +1609,8 @@ input[type="url"]{
         "tiktok_like_mr810_sv3", "tiktok_like_ad653", "tiktok_like_681sv91",
         "tiktok_like_782", "tiktok_like_796", "tiktok_like_6797",
         "tiktok_like_799", "tiktok_like_832",
-        "ptg_gold_54", "ptg_gold_132", "ptg_gold_164", "ptg_diamond",
+        "ptg_gold_54", "ptg_gold_132", "ptg_gold_164", "ptg_diamond", "ptg_diamond_100", "ptg_diamond_1000", "ptg_diamond_10000",
+        "ff_diamond_1000", "ff_diamond_5000", "ff_diamond_1m", "ff_acc_1", "ff_acc_2", "ff_acc_3", "ff_acc_4",
         "ptg_heart_5k", "ptg_heart_10k", "ptg_heart_50k", "ptg_heart_100k", "ptg_heart_200k", "ptg_heart_500k", "ptg_heart_1m",
         "ptg_star_10k", "ptg_star_50k", "ptg_star_100k", "ptg_star_500k", "ptg_star_1m"
     ]);
@@ -1724,11 +1778,18 @@ input[type="url"]{
             document.getElementById("ptgServiceChoices").style.display="grid";
             document.querySelectorAll(".ptg-service-detail").forEach(el=>el.classList.remove("active"));
         }
+        if(game==="ff"){
+            document.getElementById("ffServiceChoices").style.display="grid";
+            document.querySelectorAll(".ff-service-detail").forEach(el=>el.classList.remove("active"));
+        }
     }
 
     function backToGameChoices(){
         document.querySelectorAll(".service-game-detail").forEach(el=>el.classList.remove("active"));
         document.querySelectorAll(".ptg-service-detail").forEach(el=>el.classList.remove("active"));
+        document.querySelectorAll(".ff-service-detail").forEach(el=>el.classList.remove("active"));
+        const ffChoices=document.getElementById("ffServiceChoices");
+        if(ffChoices) ffChoices.style.display="grid";
         const ptgChoices=document.getElementById("ptgServiceChoices");
         if(ptgChoices) ptgChoices.style.display="grid";
         const choices=document.getElementById("gameChoiceGrid");
@@ -1743,6 +1804,15 @@ input[type="url"]{
     function backToPtgServices(){
         document.querySelectorAll(".ptg-service-detail").forEach(el=>el.classList.remove("active"));
         document.getElementById("ptgServiceChoices").style.display="grid";
+    }
+    function openFfService(name){
+        document.getElementById("ffServiceChoices").style.display="none";
+        document.querySelectorAll(".ff-service-detail").forEach(el=>el.classList.remove("active"));
+        document.getElementById("ffDetail-"+name)?.classList.add("active");
+    }
+    function backToFfServices(){
+        document.querySelectorAll(".ff-service-detail").forEach(el=>el.classList.remove("active"));
+        document.getElementById("ffServiceChoices").style.display="grid";
     }
 
     function toggleSection(id){
@@ -1960,23 +2030,48 @@ input[type="url"]{
         }
     }
 
+    function updatePtgDiamondMode(){
+        const custom=document.getElementById("ptg-diamond-package").value==="custom";
+        document.getElementById("ptg-diamond-custom-wrap").style.display=custom?"block":"none";
+        document.getElementById("ptg-diamond-package-qty-wrap").style.display=custom?"none":"block";
+        updatePtgDiamondTotal();
+    }
     function updatePtgDiamondTotal(){
-        const qty=Math.max(0,Math.floor(Number(document.getElementById("ptg-diamond-qty").value)||0));
-        document.getElementById("ptg-diamond-total").textContent="Tổng: "+formatMoney(qty*15);
+        const product=document.getElementById("ptg-diamond-package").value;
+        let total=0;
+        if(product==="custom"){
+            const qty=Math.max(0,Math.floor(Number(document.getElementById("ptg-diamond-qty").value)||0));
+            total=qty*50;
+        }else{
+            const count=Math.max(0,Math.floor(Number(document.getElementById("ptg-diamond-pack-count").value)||0));
+            total=Number(SHOP_CONFIG.prices[product]||0)*count;
+        }
+        document.getElementById("ptg-diamond-total").textContent="Tổng: "+formatMoney(total);
+    }
+    function updatePtgGoldTotal(){
+        const product=document.getElementById("ptg-gold-package").value;
+        const count=Math.max(0,Math.floor(Number(document.getElementById("ptg-gold-qty").value)||0));
+        document.getElementById("ptg-gold-total").textContent="Tổng: "+formatMoney(Number(SHOP_CONFIG.prices[product]||0)*count);
+    }
+    function updateFfDiamondTotal(){
+        const product=document.getElementById("ff-diamond-package").value;
+        const count=Math.max(0,Math.floor(Number(document.getElementById("ff-diamond-qty").value)||0));
+        document.getElementById("ff-diamond-total").textContent="Tổng: "+formatMoney(Number(SHOP_CONFIG.prices[product]||0)*count);
     }
 
     async function buyGameTopup(kind, fixedProduct){
         if(!currentUser){openModal("loginOverlay");return;}
         const gameId=document.getElementById("ptg-game-id").value.trim();
         if(!gameId){alert("Vui lòng nhập UID Play Together.");return;}
-        const product=kind==="gold"?(fixedProduct||document.getElementById("ptg-gold-package")?.value):kind==="diamond"?"ptg_diamond":fixedProduct;
-        const quantity=kind==="diamond"?Math.floor(Number(document.getElementById("ptg-diamond-qty").value)||0):1;
-        if(!Number.isSafeInteger(quantity)||quantity<1||quantity>10000000){alert("Số lượng kim cương không hợp lệ.");return;}
+        const diamondChoice=kind==="diamond"?document.getElementById("ptg-diamond-package").value:null;
+        const product=kind==="gold"?(fixedProduct||document.getElementById("ptg-gold-package")?.value):kind==="diamond"?(diamondChoice==="custom"?"ptg_diamond":diamondChoice):fixedProduct;
+        const quantity=kind==="diamond"?(diamondChoice==="custom"?Math.floor(Number(document.getElementById("ptg-diamond-qty").value)||0):Math.floor(Number(document.getElementById("ptg-diamond-pack-count").value)||0)):kind==="gold"?Math.floor(Number(document.getElementById("ptg-gold-qty").value)||0):1;
+        if(!Number.isSafeInteger(quantity)||quantity<1||quantity>(kind==="diamond"&&diamondChoice==="custom"?10000000:100)){alert("Số lượng không hợp lệ.");return;}
         const price=Number(SHOP_CONFIG.prices[product]);
         if(!product||!Number.isFinite(price)||price<=0){alert("Gói dịch vụ không hợp lệ.");return;}
-        const labels={ptg_gold_54:"54 thỏi vàng",ptg_gold_132:"132 thỏi vàng",ptg_gold_164:"164 thỏi vàng",ptg_heart_5k:"5K tim",ptg_heart_10k:"10K tim",ptg_heart_50k:"50K tim",ptg_heart_100k:"100K tim",ptg_heart_200k:"200K tim",ptg_heart_500k:"500K tim",ptg_heart_1m:"1 triệu tim",ptg_star_10k:"10K sao",ptg_star_50k:"50K sao",ptg_star_100k:"100K sao",ptg_star_500k:"500K sao",ptg_star_1m:"1 triệu sao"};
-        const total=kind==="diamond"?quantity*price:price;
-        const label=kind==="diamond"?quantity.toLocaleString("vi-VN")+" kim cương":(labels[product]||SHOP_CONFIG.names[product]||product);
+        const labels={ptg_gold_54:"54 thỏi vàng",ptg_gold_132:"132 thỏi vàng",ptg_gold_164:"164 thỏi vàng",ptg_diamond_100:"100 kim cương",ptg_diamond_1000:"1.000 kim cương",ptg_diamond_10000:"10.000 kim cương",ff_diamond_1000:"1.000 kim cương Free Fire",ff_diamond_5000:"5.000 kim cương Free Fire",ff_diamond_1m:"1.000.000 kim cương Free Fire",ff_acc_1:"Acc Free Fire 1",ff_acc_2:"Acc Free Fire 2",ff_acc_3:"Acc Free Fire 3",ff_acc_4:"Acc Free Fire 4",ptg_heart_5k:"5K tim",ptg_heart_10k:"10K tim",ptg_heart_50k:"50K tim",ptg_heart_100k:"100K tim",ptg_heart_200k:"200K tim",ptg_heart_500k:"500K tim",ptg_heart_1m:"1 triệu tim",ptg_star_10k:"10K sao",ptg_star_50k:"50K sao",ptg_star_100k:"100K sao",ptg_star_500k:"500K sao",ptg_star_1m:"1 triệu sao"};
+        const total=kind==="diamond"&&diamondChoice==="custom"?quantity*price:price*quantity;
+        const label=kind==="diamond"&&diamondChoice==="custom"?quantity.toLocaleString("vi-VN")+" kim cương":(labels[product]||SHOP_CONFIG.names[product]||product)+(quantity>1?" × "+quantity:"");
         if(Number(currentUser.balance)<total){document.getElementById("balanceUID").textContent=currentUser.uid;document.getElementById("balanceCurrent").textContent=formatMoney(currentUser.balance);openModal("balanceOverlay");return;}
         if(!confirm("Xác nhận mua dịch vụ Play Together?\n\n"+label+"\nUID: "+gameId+"\nTổng: "+formatMoney(total)))return;
         try{
@@ -1991,6 +2086,42 @@ input[type="url"]{
             document.getElementById("successIntro").textContent="Đã ghi nhận đơn Play Together. Shop sẽ xử lý theo UID bạn cung cấp:";
             renderSuccessItems(lastItems,false,true);openModal("successOverlay");loadShop();updateAccountUI();
         }catch(error){console.error(error);alert("Không thể kết nối server.");}
+    }
+
+    async function buyFreeFireDiamond(){
+        if(!currentUser){openModal("loginOverlay");return;}
+        const gameId=document.getElementById("ff-player-id").value.trim();
+        if(!gameId){alert("Vui lòng nhập ID tài khoản Free Fire.");return;}
+        const product=document.getElementById("ff-diamond-package").value;
+        const quantity=Math.floor(Number(document.getElementById("ff-diamond-qty").value)||0);
+        const price=Number(SHOP_CONFIG.prices[product]);
+        if(!Number.isSafeInteger(quantity)||quantity<1||quantity>100||!Number.isFinite(price)){alert("Số lượng gói không hợp lệ.");return;}
+        const total=price*quantity;
+        const label=SHOP_CONFIG.names[product]+(quantity>1?" × "+quantity:"");
+        if(Number(currentUser.balance)<total){document.getElementById("balanceUID").textContent=currentUser.uid;document.getElementById("balanceCurrent").textContent=formatMoney(currentUser.balance);openModal("balanceOverlay");return;}
+        if(!confirm("Xác nhận nạp kim cương Free Fire?\n\n"+label+"\nID Free Fire: "+gameId+"\nTổng: "+formatMoney(total)))return;
+        try{
+            const response=await fetch("/api/buy",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({uid:currentUser.uid,product,price,quantity,gameId})});
+            const data=await response.json();
+            if(!data.success){if(data.code==="NOT_ENOUGH"){currentUser.balance=data.balance??currentUser.balance;document.getElementById("balanceUID").textContent=currentUser.uid;document.getElementById("balanceCurrent").textContent=formatMoney(currentUser.balance);openModal("balanceOverlay");return;}alert(data.message||"Không thể tạo đơn nạp Free Fire.");return;}
+            currentUser.balance=data.balance;lastItems=data.items||[];
+            document.getElementById("successProduct").textContent=label;document.getElementById("successQty").textContent=label;document.getElementById("successPrice").textContent=formatMoney(data.totalPrice||total);document.getElementById("successBalance").textContent=formatMoney(data.balance);document.getElementById("successIntro").textContent="Đã ghi nhận đơn nạp Free Fire. Shop sẽ xử lý theo ID bạn cung cấp:";
+            renderSuccessItems(lastItems,false,true);openModal("successOverlay");loadShop();updateAccountUI();
+        }catch(error){console.error(error);alert("Không thể kết nối tới server.");}
+    }
+    async function buyFfAccount(product){
+        if(!currentUser){openModal("loginOverlay");return;}
+        const price=Number(SHOP_CONFIG.prices[product]);
+        const label=SHOP_CONFIG.names[product]||product;
+        if(!Number.isFinite(price)||price<=0){alert("Sản phẩm chưa được cấu hình giá.");return;}
+        if(Number(currentUser.balance)<price){document.getElementById("balanceUID").textContent=currentUser.uid;document.getElementById("balanceCurrent").textContent=formatMoney(currentUser.balance);openModal("balanceOverlay");return;}
+        if(!confirm("Xác nhận đặt mua "+label+" với giá "+formatMoney(price)+"?\nShop sẽ liên hệ/giao tài khoản sau khi xác nhận đơn."))return;
+        try{
+            const response=await fetch("/api/buy",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({uid:currentUser.uid,product,price,quantity:1})});
+            const data=await response.json();
+            if(!data.success){if(data.code==="NOT_ENOUGH"){currentUser.balance=data.balance??currentUser.balance;document.getElementById("balanceUID").textContent=currentUser.uid;document.getElementById("balanceCurrent").textContent=formatMoney(currentUser.balance);openModal("balanceOverlay");return;}alert(data.message||"Không thể tạo đơn mua acc.");return;}
+            currentUser.balance=data.balance;lastItems=data.items||[];document.getElementById("successProduct").textContent=label;document.getElementById("successQty").textContent="1";document.getElementById("successPrice").textContent=formatMoney(data.totalPrice||price);document.getElementById("successBalance").textContent=formatMoney(data.balance);document.getElementById("successIntro").textContent="Đơn mua acc Free Fire đã được ghi nhận. Shop sẽ liên hệ để giao tài khoản.";renderSuccessItems(lastItems,false,true);openModal("successOverlay");loadShop();updateAccountUI();
+        }catch(error){console.error(error);alert("Không thể kết nối tới server.");}
     }
 
     function updateTiktokPrice() {
