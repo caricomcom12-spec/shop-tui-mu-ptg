@@ -206,7 +206,17 @@ const validPrices = {
     ptg_gold_54:40000,
     ptg_gold_132:60000,
     ptg_gold_164:80000,
-    ptg_diamond:15,
+    ptg_diamond:50,
+    ptg_diamond_100:5000,
+    ptg_diamond_1000:20000,
+    ptg_diamond_10000:50000,
+    ff_diamond_1000:50000,
+    ff_diamond_5000:150000,
+    ff_diamond_1m:300000,
+    ff_acc_1:300000,
+    ff_acc_2:250000,
+    ff_acc_3:670000,
+    ff_acc_4:1100000,
     ptg_heart_5k:10000, ptg_heart_10k:30000, ptg_heart_50k:55000, ptg_heart_100k:90000, ptg_heart_200k:200000, ptg_heart_500k:200000, ptg_heart_1m:300000,
     ptg_star_10k:30000, ptg_star_50k:60000, ptg_star_100k:80000, ptg_star_500k:250000, ptg_star_1m:450000
 };
@@ -224,7 +234,8 @@ const SERVICE_PRODUCTS = new Set([
     "tiktok_like_mr810_sv3", "tiktok_like_ad653", "tiktok_like_681sv91",
     "tiktok_like_782", "tiktok_like_796", "tiktok_like_6797",
     "tiktok_like_799", "tiktok_like_832",
-    "ptg_gold_54", "ptg_gold_132", "ptg_gold_164", "ptg_diamond",
+    "ptg_gold_54", "ptg_gold_132", "ptg_gold_164", "ptg_diamond", "ptg_diamond_100", "ptg_diamond_1000", "ptg_diamond_10000",
+    "ff_diamond_1000", "ff_diamond_5000", "ff_diamond_1m", "ff_acc_1", "ff_acc_2", "ff_acc_3", "ff_acc_4",
     "ptg_heart_5k", "ptg_heart_10k", "ptg_heart_50k", "ptg_heart_100k", "ptg_heart_200k", "ptg_heart_500k", "ptg_heart_1m",
     "ptg_star_10k", "ptg_star_50k", "ptg_star_100k", "ptg_star_500k", "ptg_star_1m"
 ]);
@@ -264,7 +275,17 @@ const productLabels = {
     ptg_gold_54: "Play Together - 54 thỏi vàng",
     ptg_gold_132: "Play Together - 132 thỏi vàng",
     ptg_gold_164: "Play Together - 164 thỏi vàng",
-    ptg_diamond: "Play Together - Kim cương",
+    ptg_diamond: "Play Together - Kim cương tự chọn",
+    ptg_diamond_100: "Play Together - 100 kim cương",
+    ptg_diamond_1000: "Play Together - 1.000 kim cương",
+    ptg_diamond_10000: "Play Together - 10.000 kim cương",
+    ff_diamond_1000: "Free Fire - 1.000 kim cương",
+    ff_diamond_5000: "Free Fire - 5.000 kim cương",
+    ff_diamond_1m: "Free Fire - 1.000.000 kim cương",
+    ff_acc_1: "Acc Free Fire 1",
+    ff_acc_2: "Acc Free Fire 2",
+    ff_acc_3: "Acc Free Fire 3",
+    ff_acc_4: "Acc Free Fire 4",
     ptg_heart_5k:"Play Together - Buff 5K tim", ptg_heart_10k:"Play Together - Buff 10K tim", ptg_heart_50k:"Play Together - Buff 50K tim", ptg_heart_100k:"Play Together - Buff 100K tim", ptg_heart_200k:"Play Together - Buff 200K tim", ptg_heart_500k:"Play Together - Buff 500K tim", ptg_heart_1m:"Play Together - Buff 1 triệu tim",
     ptg_star_10k:"Play Together - Buff 10K sao", ptg_star_50k:"Play Together - Buff 50K sao", ptg_star_100k:"Play Together - Buff 100K sao", ptg_star_500k:"Play Together - Buff 500K sao", ptg_star_1m:"Play Together - Buff 1 triệu sao"
 };
@@ -487,23 +508,26 @@ app.post("/api/buy", async (req, res) => {
 
     if (isService) {
         quantity = Math.floor(Number(req.body.quantity || 0));
-        const isGameTopup = product.startsWith("ptg_");
+        const isGameTopup = product.startsWith("ptg_") || product.startsWith("ff_diamond_");
         const isDiamond = product === "ptg_diamond";
-        const isGoldPack = ["ptg_gold_54", "ptg_gold_132", "ptg_gold_164"].includes(product);
+        const isFfAccount = product.startsWith("ff_acc_");
         const isLikeService = product.startsWith("tiktok_like_");
 
         if (isGameTopup) {
             gameId = String(req.body.gameId || "").trim();
+            const gameName = product.startsWith("ff_") ? "ID Free Fire" : "UID Play Together";
             if (!gameId || gameId.length > 80) {
-                return res.json({ success:false, message:"Vui lòng nhập UID Play Together hợp lệ." });
+                return res.json({ success:false, message:`Vui lòng nhập ${gameName} hợp lệ.` });
             }
-            if (!Number.isSafeInteger(quantity) || quantity < 1 || quantity > 10000000) {
+            if (!Number.isSafeInteger(quantity) || quantity < 1 || quantity > (isDiamond ? 10000000 : 100)) {
                 return res.json({ success:false, message:"Số lượng không hợp lệ." });
             }
-            if (isGoldPack && quantity !== 1) {
-                return res.json({ success:false, message:"Mỗi lần đặt chọn một gói thỏi vàng." });
+            totalPrice = isDiamond ? quantity * price : price * quantity;
+        } else if (isFfAccount) {
+            if (!Number.isSafeInteger(quantity) || quantity !== 1) {
+                return res.json({ success:false, message:"Mỗi đơn chỉ chọn một tài khoản Free Fire." });
             }
-            totalPrice = isDiamond ? quantity * price : price;
+            totalPrice = price;
         } else {
             link = String(req.body.link || "").trim();
             const invalidQuantity = isLikeService
