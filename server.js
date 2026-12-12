@@ -217,6 +217,8 @@ const validPrices = {
     ff_acc_2:250000,
     ff_acc_3:670000,
     ff_acc_4:1100000,
+    lq_quanhuy_50k:50000, lq_quanhuy_100k:100000, lq_quanhuy_200k:200000,
+    lq_quanhuy_500k:500000, lq_quanhuy_1m:1000000, lq_quanhuy_2m:2000000,
     ptg_heart_5k:10000, ptg_heart_10k:30000, ptg_heart_50k:55000, ptg_heart_100k:90000, ptg_heart_200k:200000, ptg_heart_500k:200000, ptg_heart_1m:300000,
     ptg_star_10k:30000, ptg_star_50k:60000, ptg_star_100k:80000, ptg_star_500k:250000, ptg_star_1m:450000
 };
@@ -236,6 +238,7 @@ const SERVICE_PRODUCTS = new Set([
     "tiktok_like_799", "tiktok_like_832",
     "ptg_gold_54", "ptg_gold_132", "ptg_gold_164", "ptg_diamond", "ptg_diamond_100", "ptg_diamond_1000", "ptg_diamond_10000",
     "ff_diamond_1000", "ff_diamond_5000", "ff_diamond_1m", "ff_acc_1", "ff_acc_2", "ff_acc_3", "ff_acc_4",
+    "lq_quanhuy_50k", "lq_quanhuy_100k", "lq_quanhuy_200k", "lq_quanhuy_500k", "lq_quanhuy_1m", "lq_quanhuy_2m",
     "ptg_heart_5k", "ptg_heart_10k", "ptg_heart_50k", "ptg_heart_100k", "ptg_heart_200k", "ptg_heart_500k", "ptg_heart_1m",
     "ptg_star_10k", "ptg_star_50k", "ptg_star_100k", "ptg_star_500k", "ptg_star_1m"
 ]);
@@ -286,6 +289,12 @@ const productLabels = {
     ff_acc_2: "Acc Free Fire 2",
     ff_acc_3: "Acc Free Fire 3",
     ff_acc_4: "Acc Free Fire 4",
+    lq_quanhuy_50k: "Liên Quân - 1.602 Quân Huy",
+    lq_quanhuy_100k: "Liên Quân - 2.804 Quân Huy",
+    lq_quanhuy_200k: "Liên Quân - 4.808 Quân Huy",
+    lq_quanhuy_500k: "Liên Quân - 10.020 Quân Huy",
+    lq_quanhuy_1m: "Liên Quân - 20.900 Quân Huy",
+    lq_quanhuy_2m: "Liên Quân - 41.800 Quân Huy",
     ptg_heart_5k:"Play Together - Buff 5K tim", ptg_heart_10k:"Play Together - Buff 10K tim", ptg_heart_50k:"Play Together - Buff 50K tim", ptg_heart_100k:"Play Together - Buff 100K tim", ptg_heart_200k:"Play Together - Buff 200K tim", ptg_heart_500k:"Play Together - Buff 500K tim", ptg_heart_1m:"Play Together - Buff 1 triệu tim",
     ptg_star_10k:"Play Together - Buff 10K sao", ptg_star_50k:"Play Together - Buff 50K sao", ptg_star_100k:"Play Together - Buff 100K sao", ptg_star_500k:"Play Together - Buff 500K sao", ptg_star_1m:"Play Together - Buff 1 triệu sao"
 };
@@ -508,14 +517,14 @@ app.post("/api/buy", async (req, res) => {
 
     if (isService) {
         quantity = Math.floor(Number(req.body.quantity || 0));
-        const isGameTopup = product.startsWith("ptg_") || product.startsWith("ff_diamond_");
+        const isGameTopup = product.startsWith("ptg_") || product.startsWith("ff_diamond_") || product.startsWith("lq_quanhuy_");
         const isDiamond = product === "ptg_diamond";
         const isFfAccount = product.startsWith("ff_acc_");
         const isLikeService = product.startsWith("tiktok_like_");
 
         if (isGameTopup) {
             gameId = String(req.body.gameId || "").trim();
-            const gameName = product.startsWith("ff_") ? "ID Free Fire" : "UID Play Together";
+            const gameName = product.startsWith("ff_") ? "ID Free Fire" : product.startsWith("lq_") ? "ID Liên Quân" : "UID Play Together";
             if (!gameId || gameId.length > 80) {
                 return res.json({ success:false, message:`Vui lòng nhập ${gameName} hợp lệ.` });
             }
