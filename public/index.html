@@ -864,6 +864,8 @@ footer{
 
 
 .ff-service-detail{display:none;margin-top:12px;}
+.lq-service-detail{display:none;margin-top:12px;}
+.lq-service-detail.active{display:block;}
 .ff-service-detail.active{display:block;}
 .ff-account-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
 .ff-account-card{background:#090611!important;border:1px solid #6734a0!important;color:#fff!important;box-shadow:0 0 14px rgba(133,63,222,.18)!important;}
@@ -1212,8 +1214,48 @@ input[type="url"]{
             <div class="ptg-service-detail" id="ptgDetail-star"><div class="service-panel-top"><h3>⭐ BUFF SAO</h3><button class="service-back-btn" onclick="backToPtgServices()">← Quay lại</button></div><div class="ptg-package-grid"><button class="ptg-package" onclick="buyGameTopup('fixed','ptg_star_10k')"><b>10K SAO</b><strong>30.000đ</strong></button><button class="ptg-package" onclick="buyGameTopup('fixed','ptg_star_50k')"><b>50K SAO</b><strong>60.000đ</strong></button><button class="ptg-package" onclick="buyGameTopup('fixed','ptg_star_100k')"><b>100K SAO</b><strong>80.000đ</strong></button><button class="ptg-package" onclick="buyGameTopup('fixed','ptg_star_500k')"><b>500K SAO</b><strong>250.000đ</strong></button><button class="ptg-package" onclick="buyGameTopup('fixed','ptg_star_1m')"><b>1 TRIỆU SAO</b><strong>450.000đ</strong></button></div></div>
         </div>
         <div class="service-game-detail" id="gameDetail-lq">
-            <div class="service-panel-top"><h3>⚔️ NẠP LIÊN QUÂN</h3><button class="service-back-btn" onclick="backToGameChoices()">← Chọn game khác</button></div>
-            <div class="service-empty-note">Danh mục Liên Quân đang chờ cấu hình gói nạp và giá bán. Chưa nhận thanh toán khi chưa có giá chính xác.</div>
+            <div class="service-panel-top"><h3>⚔️ DỊCH VỤ LIÊN QUÂN MOBILE</h3><button class="service-back-btn" onclick="backToGameChoices()">← Chọn game khác</button></div>
+            <div class="products-grid ptg-service-grid ff-category-grid" id="lqServiceChoices">
+                <div class="card service-category-card ptg-neon-card" onclick="openLqService('accounts')">
+                    <img src="https://cellphones.com.vn/sforum/wp-content/uploads/2022/12/skin-tet-lien-quan-2023.jpg" alt="Acc Liên Quân">
+                    <h4>🎮 ACC LIÊN QUÂN</h4><div class="desc">4 tài khoản đang chuẩn bị</div><button class="buy-btn" type="button">XEM 4 ACC</button>
+                </div>
+                <div class="card service-category-card ptg-neon-card" onclick="openLqService('topup')">
+                    <img src="https://cellphones.com.vn/sforum/wp-content/uploads/2022/12/skin-tet-lien-quan-2023.jpg" alt="Nạp Quân Huy">
+                    <h4>💎 NẠP QUÂN HUY</h4><div class="desc">6 gói nạp Quân Huy</div><button class="buy-btn" type="button">XEM GÓI NẠP</button>
+                </div>
+            </div>
+            <div class="lq-service-detail" id="lqDetail-accounts">
+                <div class="service-panel-top"><h3>🎮 4 ACC LIÊN QUÂN</h3><button class="service-back-btn" onclick="backToLqServices()">← Quay lại</button></div>
+                <div class="products-grid ff-account-grid">
+                    <div class="card ff-account-card"><img src="https://cellphones.com.vn/sforum/wp-content/uploads/2022/12/skin-tet-lien-quan-2023.jpg" alt="Ảnh minh họa acc Liên Quân 1"><h4>ACC LIÊN QUÂN 1</h4><div class="price">ĐANG CẬP NHẬT GIÁ</div><div class="desc">Chỗ ảnh và thông tin acc số 1</div><button class="buy-btn" type="button" disabled>CHỜ MỞ BÁN</button></div>
+                    <div class="card ff-account-card"><img src="https://cellphones.com.vn/sforum/wp-content/uploads/2022/12/skin-tet-lien-quan-2023.jpg" alt="Ảnh minh họa acc Liên Quân 2"><h4>ACC LIÊN QUÂN 2</h4><div class="price">ĐANG CẬP NHẬT GIÁ</div><div class="desc">Chỗ ảnh và thông tin acc số 2</div><button class="buy-btn" type="button" disabled>CHỜ MỞ BÁN</button></div>
+                    <div class="card ff-account-card"><img src="https://cellphones.com.vn/sforum/wp-content/uploads/2022/12/skin-tet-lien-quan-2023.jpg" alt="Ảnh minh họa acc Liên Quân 3"><h4>ACC LIÊN QUÂN 3</h4><div class="price">ĐANG CẬP NHẬT GIÁ</div><div class="desc">Chỗ ảnh và thông tin acc số 3</div><button class="buy-btn" type="button" disabled>CHỜ MỞ BÁN</button></div>
+                    <div class="card ff-account-card"><img src="https://cellphones.com.vn/sforum/wp-content/uploads/2022/12/skin-tet-lien-quan-2023.jpg" alt="Ảnh minh họa acc Liên Quân 4"><h4>ACC LIÊN QUÂN 4</h4><div class="price">ĐANG CẬP NHẬT GIÁ</div><div class="desc">Chỗ ảnh và thông tin acc số 4</div><button class="buy-btn" type="button" disabled>CHỜ MỞ BÁN</button></div>
+                </div>
+                <div class="service-status coming" style="white-space:normal;line-height:1.5;margin-top:10px;">Ảnh hiện là ảnh minh họa. Khi có ảnh thật, tên acc, thông tin và giá, thay vào đúng 4 vị trí này.</div>
+            </div>
+            <div class="lq-service-detail" id="lqDetail-topup">
+                <div class="service-panel-top"><h3>💎 NẠP QUÂN HUY LIÊN QUÂN</h3><button class="service-back-btn" onclick="backToLqServices()">← Quay lại</button></div>
+                <div class="key-item" style="align-items:stretch;margin-bottom:12px;">
+                    <img src="https://cellphones.com.vn/sforum/wp-content/uploads/2022/12/skin-tet-lien-quan-2023.jpg" alt="Minh họa nạp Quân Huy Liên Quân">
+                    <h4>💎 CHỌN GÓI QUÂN HUY</h4>
+                    <div class="tiktok-form">
+                        <input id="lq-player-id" type="text" placeholder="Nhập ID tài khoản Liên Quân" autocomplete="off">
+                        <select id="lq-quanhuy-package" onchange="updateLqTopupTotal()">
+                            <option value="lq_quanhuy_50k">1.602 Quân Huy - 50.000đ</option>
+                            <option value="lq_quanhuy_100k">2.804 Quân Huy - 100.000đ</option>
+                            <option value="lq_quanhuy_200k">4.808 Quân Huy - 200.000đ</option>
+                            <option value="lq_quanhuy_500k">10.020 Quân Huy - 500.000đ</option>
+                            <option value="lq_quanhuy_1m">20.900 Quân Huy - 1.000.000đ</option>
+                            <option value="lq_quanhuy_2m">41.800 Quân Huy - 2.000.000đ</option>
+                        </select>
+                        <div class="price-preview" id="lq-quanhuy-total">Tổng: 50.000đ</div>
+                        <button class="buy-btn" type="button" onclick="buyLqTopup()">💎 ĐẶT NẠP QUÂN HUY</button>
+                    </div>
+                </div>
+                <div class="service-empty-note">Đơn nạp được ghi nhận và trừ số dư shop; việc cộng Quân Huy trong game cần được xử lý bởi nhà cung cấp nạp hợp lệ.</div>
+            </div>
         </div>
     </section>
 
@@ -1557,6 +1599,12 @@ input[type="url"]{
             ff_diamond_5000:"Free Fire - 5.000 kim cương",
             ff_diamond_1m:"Free Fire - 1.000.000 kim cương",
             ff_acc_1:"Acc Free Fire 1", ff_acc_2:"Acc Free Fire 2", ff_acc_3:"Acc Free Fire 3", ff_acc_4:"Acc Free Fire 4",
+            lq_quanhuy_50k:"Liên Quân - 1.602 Quân Huy",
+            lq_quanhuy_100k:"Liên Quân - 2.804 Quân Huy",
+            lq_quanhuy_200k:"Liên Quân - 4.808 Quân Huy",
+            lq_quanhuy_500k:"Liên Quân - 10.020 Quân Huy",
+            lq_quanhuy_1m:"Liên Quân - 20.900 Quân Huy",
+            lq_quanhuy_2m:"Liên Quân - 41.800 Quân Huy",
             ptg_heart_5k:"Play Together - Buff 5K tim", ptg_heart_10k:"Play Together - Buff 10K tim", ptg_heart_50k:"Play Together - Buff 50K tim", ptg_heart_100k:"Play Together - Buff 100K tim", ptg_heart_200k:"Play Together - Buff 200K tim", ptg_heart_500k:"Play Together - Buff 500K tim", ptg_heart_1m:"Play Together - Buff 1 triệu tim",
             ptg_star_10k:"Play Together - Buff 10K sao", ptg_star_50k:"Play Together - Buff 50K sao", ptg_star_100k:"Play Together - Buff 100K sao", ptg_star_500k:"Play Together - Buff 500K sao", ptg_star_1m:"Play Together - Buff 1 triệu sao"
         },
@@ -1575,6 +1623,8 @@ input[type="url"]{
             ptg_diamond_100:5000, ptg_diamond_1000:20000, ptg_diamond_10000:50000,
             ff_diamond_1000:50000, ff_diamond_5000:150000, ff_diamond_1m:300000,
             ff_acc_1:300000, ff_acc_2:250000, ff_acc_3:670000, ff_acc_4:1100000,
+            lq_quanhuy_50k:50000, lq_quanhuy_100k:100000, lq_quanhuy_200k:200000,
+            lq_quanhuy_500k:500000, lq_quanhuy_1m:1000000, lq_quanhuy_2m:2000000,
             ptg_heart_5k:10000, ptg_heart_10k:30000, ptg_heart_50k:55000, ptg_heart_100k:90000, ptg_heart_200k:200000, ptg_heart_500k:200000, ptg_heart_1m:300000,
             ptg_star_10k:30000, ptg_star_50k:60000, ptg_star_100k:80000, ptg_star_500k:250000, ptg_star_1m:450000
         },
@@ -1782,12 +1832,19 @@ input[type="url"]{
             document.getElementById("ffServiceChoices").style.display="grid";
             document.querySelectorAll(".ff-service-detail").forEach(el=>el.classList.remove("active"));
         }
+        if(game==="lq"){
+            document.getElementById("lqServiceChoices").style.display="grid";
+            document.querySelectorAll(".lq-service-detail").forEach(el=>el.classList.remove("active"));
+        }
     }
 
     function backToGameChoices(){
         document.querySelectorAll(".service-game-detail").forEach(el=>el.classList.remove("active"));
         document.querySelectorAll(".ptg-service-detail").forEach(el=>el.classList.remove("active"));
         document.querySelectorAll(".ff-service-detail").forEach(el=>el.classList.remove("active"));
+        document.querySelectorAll(".lq-service-detail").forEach(el=>el.classList.remove("active"));
+        const lqChoices=document.getElementById("lqServiceChoices");
+        if(lqChoices) lqChoices.style.display="grid";
         const ffChoices=document.getElementById("ffServiceChoices");
         if(ffChoices) ffChoices.style.display="grid";
         const ptgChoices=document.getElementById("ptgServiceChoices");
@@ -1813,6 +1870,16 @@ input[type="url"]{
     function backToFfServices(){
         document.querySelectorAll(".ff-service-detail").forEach(el=>el.classList.remove("active"));
         document.getElementById("ffServiceChoices").style.display="grid";
+    }
+
+    function openLqService(name){
+        document.getElementById("lqServiceChoices").style.display="none";
+        document.querySelectorAll(".lq-service-detail").forEach(el=>el.classList.remove("active"));
+        document.getElementById("lqDetail-"+name)?.classList.add("active");
+    }
+    function backToLqServices(){
+        document.querySelectorAll(".lq-service-detail").forEach(el=>el.classList.remove("active"));
+        document.getElementById("lqServiceChoices").style.display="grid";
     }
 
     function toggleSection(id){
@@ -2121,6 +2188,40 @@ input[type="url"]{
             const data=await response.json();
             if(!data.success){if(data.code==="NOT_ENOUGH"){currentUser.balance=data.balance??currentUser.balance;document.getElementById("balanceUID").textContent=currentUser.uid;document.getElementById("balanceCurrent").textContent=formatMoney(currentUser.balance);openModal("balanceOverlay");return;}alert(data.message||"Không thể tạo đơn mua acc.");return;}
             currentUser.balance=data.balance;lastItems=data.items||[];document.getElementById("successProduct").textContent=label;document.getElementById("successQty").textContent="1";document.getElementById("successPrice").textContent=formatMoney(data.totalPrice||price);document.getElementById("successBalance").textContent=formatMoney(data.balance);document.getElementById("successIntro").textContent="Đơn mua acc Free Fire đã được ghi nhận. Shop sẽ liên hệ để giao tài khoản.";renderSuccessItems(lastItems,false,true);openModal("successOverlay");loadShop();updateAccountUI();
+        }catch(error){console.error(error);alert("Không thể kết nối tới server.");}
+    }
+
+    function updateLqTopupTotal(){
+        const product=document.getElementById("lq-quanhuy-package")?.value;
+        const price=Number(SHOP_CONFIG.prices[product]||0);
+        const preview=document.getElementById("lq-quanhuy-total");
+        if(preview) preview.textContent="Tổng: "+formatMoney(price);
+    }
+
+    async function buyLqTopup(){
+        if(!currentUser){openModal("loginOverlay");return;}
+        const gameId=document.getElementById("lq-player-id").value.trim();
+        const product=document.getElementById("lq-quanhuy-package").value;
+        const price=Number(SHOP_CONFIG.prices[product]);
+        const label=SHOP_CONFIG.names[product]||product;
+        if(!gameId){alert("Vui lòng nhập ID tài khoản Liên Quân.");return;}
+        if(!Number.isFinite(price)||price<=0){alert("Gói nạp không hợp lệ.");return;}
+        if(Number(currentUser.balance)<price){document.getElementById("balanceUID").textContent=currentUser.uid;document.getElementById("balanceCurrent").textContent=formatMoney(currentUser.balance);openModal("balanceOverlay");return;}
+        if(!confirm("Xác nhận đặt nạp Liên Quân?\\n\\n"+label+"\\nID: "+gameId+"\\nTổng: "+formatMoney(price)))return;
+        try{
+            const response=await fetch("/api/buy",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({uid:currentUser.uid,product,price,quantity:1,gameId})});
+            const data=await response.json();
+            if(!data.success){
+                if(data.code==="NOT_ENOUGH"){currentUser.balance=data.balance??currentUser.balance;document.getElementById("balanceUID").textContent=currentUser.uid;document.getElementById("balanceCurrent").textContent=formatMoney(currentUser.balance);openModal("balanceOverlay");return;}
+                alert(data.message||"Không thể tạo đơn nạp Quân Huy.");return;
+            }
+            currentUser.balance=data.balance;lastItems=data.items||[];
+            document.getElementById("successProduct").textContent=label;
+            document.getElementById("successQty").textContent="1";
+            document.getElementById("successPrice").textContent=formatMoney(data.totalPrice||price);
+            document.getElementById("successBalance").textContent=formatMoney(data.balance);
+            document.getElementById("successIntro").textContent="Đơn nạp Quân Huy đã được ghi nhận. Shop sẽ xử lý đơn sau khi xác nhận.";
+            renderSuccessItems(lastItems,false,true);openModal("successOverlay");loadShop();updateAccountUI();
         }catch(error){console.error(error);alert("Không thể kết nối tới server.");}
     }
 
