@@ -201,7 +201,7 @@ header{
     margin-bottom:30px;
     background-image:
         linear-gradient(to right, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.5)),
-        url('https://cdn2.fptshop.com.vn/unsafe/800x0/hinh_nen_itachi_2_ff7b9f2e6f.jpg');
+        url('https://i.pinimg.com/474x/ec/e7/8e/ece78e5a796bf183bfdb20c0ab4fb8a0.jpg');
     background-size:cover;
     background-position:center top;
     box-shadow: 0 0 40px rgba(255, 26, 60, 0.2), inset 0 0 60px rgba(255, 26, 60, 0.05);
@@ -1122,7 +1122,7 @@ input[type="url"]{
         <a href="/admin" class="admin-btn">👑 Admin</a>
         
         <button class="account-btn" onclick="openAccount()">
-            <img src="https://cdn2.fptshop.com.vn/unsafe/800x0/hinh_nen_itachi_2_ff7b9f2e6f.jpg" alt="Itachi" class="avatar-img" id="headerAvatarImg">
+            <img src="https://i.pinimg.com/474x/2b/c6/17/2bc617816b0642c9c08b1bb9d8e14d5e.jpg" alt="Itachi" class="avatar-img" id="headerAvatarImg">
             <div class="avatar" id="headerAvatar" style="display:none;">?</div>
             <span id="headerAccountText" style="font-size:13px; font-weight:bold; display:none;">Đăng nhập</span>
         </button>
@@ -1152,7 +1152,7 @@ input[type="url"]{
     <div class="products-grid service-category-grid" id="serviceHome">
         <div class="card service-category-card" onclick="openServicePanel('service-game')">
             <img src="https://cdn.vectorstock.com/i/1000v/34/60/gaming-company-logos-collection-vector-41553460.jpg" alt="Nạp game">
-            <h4>NẠP GAME</h4>
+            <h4>NẠP LẬU</h4>
             <div class="desc">Free Fire · Play Together · Liên Quân</div>
             <button class="buy-btn" type="button">CHỌN GAME</button>
         </div>
@@ -1578,7 +1578,7 @@ input[type="url"]{
 </div>
 
 <script>
-    const ZALOPAY_QR = "/zalopay-qr.png"; // đặt ảnh QR ZaloPay vào public/zalopay-qr.png
+    const ZALOPAY_QR = "https://cdn.phototourl.com/anon/2026-12-15-720d15d9-fa7d-4cf8-ade1-5f7e5f2ae87a.jpg"; // đặt ảnh QR ZaloPay vào public/zalopay-qr.png
     const SHOP_CONFIG = {
         logo:"WEB SHOP CD",
         title:"SHOP ACC CDANG",
@@ -2009,9 +2009,9 @@ input[type="url"]{
                 </div>
                 <ol class="topup-steps">
                     <li>Quét mã QR ZaloPay ở trên</li>
-                    <li>Nhập số tiền muốn nạp</li>
-                    <li>Dán <b>UID</b> vào ô nội dung rồi gửi</li>
-                    <li>Chờ admin cộng tiền (liên hệ Zalo: ${SHOP_CONFIG.zalo} nếu chưa thấy)</li>
+                    <li>Nhập bất kì số tiền( bank bao nhiêu cộng bấy nhiêu )</li>
+                    <li>Dán <b>UID</b> vào ô nội dung rồi gửi, hoặc chụp bill gửi zalo admin</li>
+                    <li>Shop tự cộng tiền sau khi bank</li>
                 </ol>
             </div>`;
         document.querySelectorAll(".topup-slot").forEach(el=>{ el.innerHTML = html; });
