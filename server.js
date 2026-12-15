@@ -1,13 +1,12 @@
 const express = require("express");
 const crypto = require("crypto");
-const path = require("path");
 const { Pool } = require("pg");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json({ limit: "1mb" }));
-app.use(express.static(path.join(__dirname, "public")));
+app.use(express.static("public"));
 
 const pool = new Pool({
     connectionString: process.env.DATABASE_URL,
@@ -824,11 +823,7 @@ app.get("/api/status", async (req, res) => {
             prices: validPrices,
             labels: productLabels,
             keyProducts: Array.from(KEY_PRODUCTS),
-            serviceProducts: Array.from(SERVICE_PRODUCTS),
-            payment: {
-                qrImageUrl: process.env.ZALOPAY_QR_IMAGE_URL || "",
-                supportPhone: process.env.ZALOPAY_SUPPORT_PHONE || "0907859891"
-            }
+            serviceProducts: Array.from(SERVICE_PRODUCTS)
         });
 
     } catch (error) {
@@ -1018,11 +1013,11 @@ app.get("/api/admin/history", checkAdmin, async (req, res) => {
 // ==================================================
 
 app.get("/admin", (req, res) => {
-    res.sendFile(path.join(__dirname, "public", "admin.html"));
+    res.sendFile(__dirname + "/public/admin.html");
 });
 
 app.get("/", (req, res) => {
-    res.sendFile(path.join(__dirname, "public", "index.html"));
+    res.sendFile(__dirname + "/public/index.html");
 });
 
 
