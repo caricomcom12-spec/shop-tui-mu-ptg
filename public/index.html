@@ -587,7 +587,6 @@ footer{
 }
 .mobile-nav i{ font-size:18px; }
 
-/* === TOPUP ZALOPAY (added; original game sections preserved) === */
 /* Nạp tiền ZaloPay */
 .topup-qr-wrap{
     display:flex;justify-content:center;align-items:center;
@@ -616,6 +615,12 @@ footer{
 .topup-note{font-size:12px;line-height:1.55;color:var(--white-muted);margin:12px 0}
 .topup-primary{width:100%;margin-top:10px}
 @media(max-width:480px){
+    .mobile-nav a{font-size:9px;padding:4px 3px;gap:3px;min-width:0;flex:1}
+    .mobile-nav a span{font-size:16px}
+    .topup-qr-wrap{min-height:190px;padding:8px}
+    .topup-qr-wrap img{max-width:100%;max-height:340px}
+}
+
 
 .overlay{
     display:none;
@@ -1527,12 +1532,12 @@ input[type="url"]{
 <div class="overlay" id="balanceOverlay">
     <div class="modal">
         <h2 style="color:var(--red);">⚠️ KHÔNG ĐỦ SỐ DƯ</h2>
-        <p style="font-size:13px;color:var(--white-soft);margin-bottom:15px;line-height:1.5;">Số dư tài khoản chưa đủ để thanh toán. Hãy nạp thêm tiền rồi quay lại mua hàng.</p>
+        <p style="font-size:13px;color:var(--white-soft);margin-bottom:15px;line-height:1.5;">
+            Số dư tài khoản chưa đủ để thanh toán. Hãy nạp thêm tiền rồi quay lại mua hàng.
+        </p>
         <div class="info-box">
-            <div><b>UID:</b> <span id="balanceUID" style="color:var(--white-soft);">---</span></div>
-            <div style="margin-top:5px;"><b>Số dư hiện tại:</b> <span id="balanceCurrent" class="text-gold">0đ</span></div>
-            <hr style="border-color:var(--border); margin:10px 0;">
-            <div><b>💰 Nạp tiền qua Zalo:</b> <br><strong id="zaloNumber" style="color:var(--red); font-size:16px; text-shadow: 0 0 10px var(--red-glow);"></strong></div>
+            <div><b>UID tài khoản:</b> <span id="balanceUID" style="color:var(--white-soft);">---</span></div>
+            <div style="margin-top:7px;"><b>Số dư hiện tại:</b> <span id="balanceCurrent" class="text-gold">0đ</span></div>
         </div>
         <button class="modal-btn primary" onclick="openTopup()">💳 ĐI ĐẾN MỤC NẠP TIỀN</button>
         <button class="modal-btn close" onclick="closeModal('balanceOverlay')">ĐÓNG</button>
@@ -1567,7 +1572,6 @@ input[type="url"]{
         <button class="modal-btn close" onclick="closeModal('topupOverlay')">ĐÓNG</button>
     </div>
 </div>
-
 
 <div class="overlay" id="successOverlay">
     <div class="modal">
@@ -1610,7 +1614,7 @@ input[type="url"]{
 
 ❤️ Cảm ơn bạn đã ủng hộ shop!`,
         zalo:"0907859891",
-        zaloPayQr:"", // DÁN LINK ẢNH QR ZALOPAY HTTPS CỦA SHOP VÀO ĐÂY
+        zaloPayQr:"", // Dán URL ảnh QR ZaloPay tại đây hoặc cấu hình ZALOPAY_QR_IMAGE_URL trên Render
         descriptions:{
             bag5k:"Random clone cần câu, cuốc, clone KC, reg.",
             tanbinh:"Random clone cần câu, cuốc, reg.",
@@ -2047,6 +2051,42 @@ input[type="url"]{
         document.getElementById("login-box").style.display = "none";
     }
 
+    async function login(){
+        const gmail = document.getElementById("gmailInput").value.trim();
+        if(!gmail){ alert("Vui lòng nhập Gmail."); return; }
+        try{
+            const response = await fetch("/api/login",{
+                method:"POST",
+                headers:{"Content-Type":"application/json"},
+                body:JSON.stringify({gmail:gmail})
+            });
+            const data = await response.json();
+            if(!data.success){ alert(data.message || "Đăng nhập thất bại."); return; }
+            currentUser = data.user;
+            document.getElementById("gmailInput").value="";
+            closeModal("loginOverlay");
+            updateAccountUI();
+            alert("Đăng nhập thành công!\n\nUID của bạn: "+currentUser.uid);
+        }catch(error){
+            console.error(error);
+            alert("Không thể kết nối server.");
+        }
+    }
+
+    function logout(){
+        currentUser=null;
+        lastItems=[];
+        
+        document.getElementById("headerAvatarImg").style.display = "block";
+        document.getElementById("headerAvatar").style.display = "none";
+        
+        const textEl = document.getElementById("headerAccountText");
+        textEl.textContent="Đăng nhập";
+        textEl.style.display="none";
+        document.getElementById("login-box").style.display = "block";
+        closeModal("accountOverlay");
+    }
+
     function openTopup(){
         if(!currentUser){
             closeModal("accountOverlay");
@@ -2098,42 +2138,6 @@ input[type="url"]{
         const phone = paymentConfig.supportPhone || SHOP_CONFIG.zalo;
         const url = "https://zalo.me/" + encodeURIComponent(phone);
         window.open(url, "_blank", "noopener");
-    }
-
-    async function login(){
-        const gmail = document.getElementById("gmailInput").value.trim();
-        if(!gmail){ alert("Vui lòng nhập Gmail."); return; }
-        try{
-            const response = await fetch("/api/login",{
-                method:"POST",
-                headers:{"Content-Type":"application/json"},
-                body:JSON.stringify({gmail:gmail})
-            });
-            const data = await response.json();
-            if(!data.success){ alert(data.message || "Đăng nhập thất bại."); return; }
-            currentUser = data.user;
-            document.getElementById("gmailInput").value="";
-            closeModal("loginOverlay");
-            updateAccountUI();
-            alert("Đăng nhập thành công!\n\nUID của bạn: "+currentUser.uid);
-        }catch(error){
-            console.error(error);
-            alert("Không thể kết nối server.");
-        }
-    }
-
-    function logout(){
-        currentUser=null;
-        lastItems=[];
-        
-        document.getElementById("headerAvatarImg").style.display = "block";
-        document.getElementById("headerAvatar").style.display = "none";
-        
-        const textEl = document.getElementById("headerAccountText");
-        textEl.textContent="Đăng nhập";
-        textEl.style.display="none";
-        document.getElementById("login-box").style.display = "block";
-        closeModal("accountOverlay");
     }
 
     async function copyUID(){
