@@ -1,12 +1,13 @@
 const express = require("express");
 const crypto = require("crypto");
+const path = require("path");
 const { Pool } = require("pg");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json({ limit: "1mb" }));
-app.use(express.static("public"));
+app.use(express.static(path.join(__dirname, "public")));
 
 const pool = new Pool({
     connectionString: process.env.DATABASE_URL,
@@ -1017,11 +1018,11 @@ app.get("/api/admin/history", checkAdmin, async (req, res) => {
 // ==================================================
 
 app.get("/admin", (req, res) => {
-    res.sendFile(__dirname + "/public/admin.html");
+    res.sendFile(path.join(__dirname, "public", "admin.html"));
 });
 
 app.get("/", (req, res) => {
-    res.sendFile(__dirname + "/public/index.html");
+    res.sendFile(path.join(__dirname, "public", "index.html"));
 });
 
 
