@@ -587,41 +587,6 @@ footer{
 }
 .mobile-nav i{ font-size:18px; }
 
-/* Nạp tiền ZaloPay */
-.topup-qr-wrap{
-    display:flex;justify-content:center;align-items:center;
-    width:100%;margin:14px auto;padding:12px;
-    background:#fff;border-radius:16px;max-width:380px;
-    min-height:220px;overflow:hidden;
-}
-.topup-qr-wrap img{
-    display:block;width:100%;max-width:340px;height:auto;
-    max-height:380px;object-fit:contain;border-radius:8px;
-}
-.topup-qr-empty{
-    color:#222;text-align:center;font-size:13px;line-height:1.5;
-    padding:24px 14px;font-weight:700;
-}
-.topup-copy-row{display:flex;gap:8px;align-items:stretch;margin-top:8px}
-.topup-copy-row code{
-    flex:1;min-width:0;overflow-wrap:anywhere;background:#090909;
-    border:1px solid var(--border-red);border-radius:9px;padding:12px;
-    color:#ffd166;font-weight:900;font-size:15px;text-align:center;
-}
-.topup-copy-row button{
-    border:0;border-radius:9px;padding:0 12px;background:var(--red);
-    color:#fff;font-weight:900;font-size:11px;
-}
-.topup-note{font-size:12px;line-height:1.55;color:var(--white-muted);margin:12px 0}
-.topup-primary{width:100%;margin-top:10px}
-@media(max-width:480px){
-    .mobile-nav a{font-size:9px;padding:4px 3px;gap:3px;min-width:0;flex:1}
-    .mobile-nav a span{font-size:16px}
-    .topup-qr-wrap{min-height:190px;padding:8px}
-    .topup-qr-wrap img{max-width:100%;max-height:340px}
-}
-
-
 .overlay{
     display:none;
     position:fixed;
@@ -1476,8 +1441,7 @@ input[type="url"]{
     <a href="/" class="active"><span>🏠</span>Trang Chủ</a>
     <a href="#san-pham"><span>🛒</span>Shop</a>
     <a href="#" onclick="showHistory()"><span>🕒</span>Lịch Sử</a>
-    <a href="#" onclick="openAccount();return false;"><span>👤</span>Tài Khoản</a>
-    <a href="#" onclick="openTopup();return false;"><span>💳</span>Nạp Tiền</a>
+    <a href="#" onclick="openAccount()"><span>👤</span>Tài Khoản</a>
     <a href="/admin"><span>👑</span>Admin</a>
 </nav>
 
@@ -1504,7 +1468,6 @@ input[type="url"]{
             </div>
             <div style="margin-top:8px;"><b>💰 Số dư:</b> <span id="accountBalance" class="text-gold">0đ</span></div>
         </div>
-        <button class="modal-btn primary" onclick="openTopup()">💳 NẠP TIỀN VÀO TÀI KHOẢN</button>
         <button class="modal-btn primary" onclick="showHistory()">📜 LỊCH SỬ MUA / BỐC</button>
         <button class="modal-btn danger" onclick="logout()">ĐĂNG XUẤT</button>
         <button class="modal-btn close" onclick="closeModal('accountOverlay')">ĐÓNG</button>
@@ -1532,44 +1495,14 @@ input[type="url"]{
 <div class="overlay" id="balanceOverlay">
     <div class="modal">
         <h2 style="color:var(--red);">⚠️ KHÔNG ĐỦ SỐ DƯ</h2>
-        <p style="font-size:13px;color:var(--white-soft);margin-bottom:15px;line-height:1.5;">
-            Số dư tài khoản chưa đủ để thanh toán. Hãy nạp thêm tiền rồi quay lại mua hàng.
-        </p>
+        <p style="font-size:13px; color:var(--white-soft); margin-bottom:15px;">Tài khoản của bạn không đủ tiền để mua sản phẩm này.</p>
         <div class="info-box">
-            <div><b>UID tài khoản:</b> <span id="balanceUID" style="color:var(--white-soft);">---</span></div>
-            <div style="margin-top:7px;"><b>Số dư hiện tại:</b> <span id="balanceCurrent" class="text-gold">0đ</span></div>
+            <div><b>UID:</b> <span id="balanceUID" style="color:var(--white-soft);">---</span></div>
+            <div style="margin-top:5px;"><b>Số dư hiện tại:</b> <span id="balanceCurrent" class="text-gold">0đ</span></div>
+            <hr style="border-color:var(--border); margin:10px 0;">
+            <div><b>💰 Nạp tiền qua Zalo:</b> <br><strong id="zaloNumber" style="color:var(--red); font-size:16px; text-shadow: 0 0 10px var(--red-glow);"></strong></div>
         </div>
-        <button class="modal-btn primary" onclick="openTopup()">💳 ĐI ĐẾN MỤC NẠP TIỀN</button>
         <button class="modal-btn close" onclick="closeModal('balanceOverlay')">ĐÓNG</button>
-    </div>
-</div>
-
-<div class="overlay" id="topupOverlay">
-    <div class="modal" style="max-width:460px;">
-        <h2>💳 NẠP TIỀN ZALOPAY</h2>
-        <p style="font-size:13px;color:var(--white-soft);line-height:1.5;">
-            Quét mã QR bên dưới để chuyển khoản. Nội dung chuyển khoản phải là UID tài khoản shop của bạn.
-        </p>
-        <div class="topup-qr-wrap">
-            <img id="zaloPayQrImage" alt="Mã QR ZaloPay nhận tiền" style="display:none;">
-            <div id="zaloPayQrEmpty" class="topup-qr-empty">
-                QR ZaloPay chưa được shop cấu hình.<br>
-                Vui lòng liên hệ Zalo hỗ trợ để nhận mã QR chính thức.
-            </div>
-        </div>
-        <div class="info-box">
-            <div><b>👤 Gmail:</b> <span id="topupGmail" style="color:var(--white-soft);">---</span></div>
-            <div style="margin-top:8px;"><b>🧾 Nội dung chuyển khoản (UID):</b></div>
-            <div class="topup-copy-row">
-                <code id="topupUID">---</code>
-                <button type="button" onclick="copyTopupUID()">SAO CHÉP</button>
-            </div>
-        </div>
-        <p class="topup-note">
-            Sau khi chuyển khoản, shop cần kiểm tra giao dịch và cộng tiền vào đúng UID. Số dư chỉ thay đổi sau khi shop xác nhận thành công.
-        </p>
-        <button class="modal-btn primary topup-primary" onclick="contactTopupSupport()">💬 LIÊN HỆ SHOP QUA ZALO</button>
-        <button class="modal-btn close" onclick="closeModal('topupOverlay')">ĐÓNG</button>
     </div>
 </div>
 
@@ -1614,7 +1547,6 @@ input[type="url"]{
 
 ❤️ Cảm ơn bạn đã ủng hộ shop!`,
         zalo:"0907859891",
-        zaloPayQr:"", // Dán URL ảnh QR ZaloPay tại đây hoặc cấu hình ZALOPAY_QR_IMAGE_URL trên Render
         descriptions:{
             bag5k:"Random clone cần câu, cuốc, clone KC, reg.",
             tanbinh:"Random clone cần câu, cuốc, reg.",
@@ -1736,7 +1668,6 @@ input[type="url"]{
     let currentUser=null;
     let lastItems=[];
     let stockCache = {};
-    let paymentConfig = { qrImageUrl: "", supportPhone: SHOP_CONFIG.zalo };
 
     function formatMoney(number){ return Number(number).toLocaleString("vi-VN")+"đ"; }
 
@@ -1959,13 +1890,6 @@ input[type="url"]{
         try{
             const response = await fetch("/api/status");
             const data = await response.json();
-            if(data.payment){
-                paymentConfig = {
-                    qrImageUrl: String(data.payment.qrImageUrl || ""),
-                    supportPhone: String(data.payment.supportPhone || SHOP_CONFIG.zalo)
-                };
-                updateTopupQr();
-            }
             const stock = data.stock || {};
             const sold = data.sold || data.demoSold || {};
             
@@ -2085,59 +2009,6 @@ input[type="url"]{
         textEl.style.display="none";
         document.getElementById("login-box").style.display = "block";
         closeModal("accountOverlay");
-    }
-
-    function openTopup(){
-        if(!currentUser){
-            closeModal("accountOverlay");
-            closeModal("balanceOverlay");
-            openModal("loginOverlay");
-            return;
-        }
-        document.getElementById("topupGmail").textContent = currentUser.gmail || "---";
-        document.getElementById("topupUID").textContent = currentUser.uid || "---";
-        updateTopupQr();
-        closeModal("accountOverlay");
-        closeModal("balanceOverlay");
-        openModal("topupOverlay");
-    }
-
-    function updateTopupQr(){
-        const image = document.getElementById("zaloPayQrImage");
-        const empty = document.getElementById("zaloPayQrEmpty");
-        if(!image || !empty) return;
-        const qrUrl = String(paymentConfig.qrImageUrl || SHOP_CONFIG.zaloPayQr || "").trim();
-        if(qrUrl.startsWith("https://")){
-            image.src = qrUrl;
-            image.style.display = "block";
-            empty.style.display = "none";
-            image.onerror = function(){
-                image.style.display = "none";
-                empty.style.display = "block";
-                empty.textContent = "Không tải được ảnh QR. Vui lòng liên hệ shop để nhận mã QR chính thức.";
-            };
-        }else{
-            image.removeAttribute("src");
-            image.style.display = "none";
-            empty.style.display = "block";
-            empty.innerHTML = "QR ZaloPay chưa được shop cấu hình.<br>Vui lòng liên hệ Zalo hỗ trợ để nhận mã QR chính thức.";
-        }
-    }
-
-    async function copyTopupUID(){
-        if(!currentUser) return;
-        try{
-            await navigator.clipboard.writeText(currentUser.uid);
-            alert("Đã sao chép UID. Hãy dán nguyên UID vào nội dung chuyển khoản.");
-        }catch(error){
-            alert("UID chuyển khoản của bạn: " + currentUser.uid);
-        }
-    }
-
-    function contactTopupSupport(){
-        const phone = paymentConfig.supportPhone || SHOP_CONFIG.zalo;
-        const url = "https://zalo.me/" + encodeURIComponent(phone);
-        window.open(url, "_blank", "noopener");
     }
 
     async function copyUID(){
