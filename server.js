@@ -63,22 +63,14 @@ function register(app, pool, checkAdmin) {
              FROM users u LEFT JOIN wheel_players p ON p.uid=u.uid WHERE u.uid=$1`, [uid]);
         return r.rows[0] ? { ...r.rows[0], balance: Number(r.rows[0].balance) } : null;
     }
-    // Ô acc đã hết kho thì không thể trúng
-    async function stockOf(db) {
-        const r = await db.query("SELECT product, COUNT(*)::int AS n FROM stock WHERE sold=FALSE AND product LIKE 'wheel_%' GROUP BY product");
-        return Object.fromEntries(r.rows.map(x => [x.product, x.n]));
-    }
-    const weights = (stock, luck) => SLOTS.map(s =>
-        s.loai === "acc" && !stock[s.kho] ? 0 : s.tyLe * (luck && (s.loai === "acc" || s.loai === "money") ? 3 : 2));
-    const view = stock => {
-        const w = weights(stock, false), total = w.reduce((a, b) => a + b, 0) || 1;
-        return SLOTS.map((s, i) => ({ name: s.ten, img: s.anh, percent: +(w[i] / total * 100).toFixed(2), out: s.loai === "acc" && !stock[s.kho] }));
-    };
+    const weights = luck => SLOTS.map(s =>
+        s.tyLe * (luck && (s.loai === "acc" || s.loai === "money") ? 3 : 2));
+    const view = () => SLOTS.map(s => ({ name: s.ten, img: s.anh }));
 
     app.get("/api/wheel", safe(async (req, res) => {
         const uid = String(req.query.uid || "");
         const history = await pool.query("SELECT prize, price, account, created_at FROM wheel_spins WHERE uid=$1 ORDER BY id DESC LIMIT 20", [uid]);
-        res.json({ success: true, price: PRICE, slots: view(await stockOf(pool)), me: await state(pool, uid), history: history.rows });
+        res.json({ success: true, price: PRICE, slots: view(), me: await state(pool, uid), history: history.rows });
     }));
 
     app.post("/api/wheel/spin", safe(async (req, res) => {
@@ -102,19 +94,15 @@ function register(app, pool, checkAdmin) {
             let money = paid ? -PRICE * count : 0, bonus = me.bonus - (!paid && !daily ? 1 : 0), luck = me.luck;
             const results = [];
             for (let n = 0; n < count; n++) {
-                const stock = await stockOf(client);
-                let i, s, account;
-                for (;;) {
-                    const w = weights(stock, luck), total = w.reduce((a, b) => a + b, 0);
-                    if (!total) throw new Error("Không còn ô nào trúng được");
-                    let r = crypto.randomInt(total);
-                    i = w.findIndex(x => (r -= x) < 0); s = SLOTS[i]; account = null;
-                    if (s.loai !== "acc") break;
+                const w = weights(luck);
+                let r = crypto.randomInt(w.reduce((a, b) => a + b, 0));
+                const i = w.findIndex(x => (r -= x) < 0), s = SLOTS[i];
+                let account = null;
+                if (s.loai === "acc") {
                     const got = await client.query(
                         `UPDATE stock SET sold=TRUE WHERE id = (SELECT id FROM stock WHERE product=$1 AND sold=FALSE ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED)
                          RETURNING username, password`, [s.kho]);
-                    if (got.rowCount) { account = got.rows[0]; break; }
-                    stock[s.kho] = 0; // vừa bị người khác lấy hết, quay lại
+                    account = got.rows[0] || null;
                 }
                 luck = s.loai === "luck";
                 if (s.loai === "spin") bonus++;
@@ -123,7 +111,7 @@ function register(app, pool, checkAdmin) {
                     [uid, s.kho, JSON.stringify({ quantity: 1, items: [account] })]);
                 await client.query(
                     `INSERT INTO wheel_spins (uid, day, slot, prize, free, price, account) VALUES ($1, ${TODAY}, $2, $3, $4, $5, $6)`,
-                    [uid, i, s.ten, daily, paid ? PRICE : 0, account && JSON.stringify(account)]);
+                    [uid, i, s.ten + (s.loai === "acc" && !account ? " (chờ shop giao)" : ""), daily, paid ? PRICE : 0, account && JSON.stringify(account)]);
                 results.push({ slot: i, name: s.ten, type: s.loai, account });
             }
             await client.query("UPDATE users SET balance = balance + $1 WHERE uid=$2", [money, uid]);
@@ -131,7 +119,7 @@ function register(app, pool, checkAdmin) {
                 `INSERT INTO wheel_players (uid, bonus, luck) VALUES ($1,$2,$3)
                  ON CONFLICT (uid) DO UPDATE SET bonus=$2, luck=$3`, [uid, bonus, luck]);
             await client.query("COMMIT");
-            res.json({ success: true, results, slots: view(await stockOf(pool)) });
+            res.json({ success: true, results, slots: view() });
         } catch (e) {
             await client.query("ROLLBACK").catch(() => {});
             throw e;
