@@ -200,10 +200,16 @@ async function spin(paid, count) {
         const d = await (await fetch("/api/wheel/spin", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ uid, paid, count }) })).json();
         if (!d.success) { $("#msg").textContent = d.message; return; }
         slots = d.slots; grid();
-        // Quay một vòng rồi hiện toàn bộ phần thưởng
+        // Quay từng lượt, xong hết mới hiện bảng phần thưởng
         const last = d.results.at(-1).slot;
-        $("#msg").textContent = "Đang quay " + d.results.length + " lượt…";
-        await animate(last, 5000);
+        for (let i = 0; i < d.results.length; i++) {
+            const r = d.results[i];
+            $("#msg").textContent = "Lượt " + (i + 1) + "/" + d.results.length + " đang quay… 👀";
+            await animate(r.slot, i ? 2200 : 9000);
+            draw(r.slot); grid(r.slot);
+            $("#msg").textContent = "🎉 Trúng số " + (r.slot + 1) + ": " + r.name;
+            await new Promise(ok => setTimeout(ok, i < d.results.length - 1 ? 500 : 900));
+        }
         await load(); draw(last); grid(last);
         $("#msg").textContent = "Đã quay xong " + d.results.length + " lượt!";
         notify(d.results);
