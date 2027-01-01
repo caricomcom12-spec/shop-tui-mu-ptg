@@ -85,7 +85,7 @@ function register(app, pool, checkAdmin) {
         const uid = String(req.body.uid || "").trim();
         const paid = req.body.paid === true;
         const count = paid ? Number(req.body.count) : 1;
-        if (![1, 3, 5].includes(count)) return fail(res, "Số lượt không hợp lệ.");
+        if (![1, 5, 10].includes(count)) return fail(res, "Số lượt không hợp lệ.");
 
         const client = await pool.connect();
         try {
