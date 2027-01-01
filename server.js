@@ -6,24 +6,24 @@ const wheel = (() => {
 // ten: tên quà | tyLe: số càng lớn càng dễ trúng (0 = không trúng)
 // anh: file trong public/anh/ hoặc link https://... | loai: acc, money, spin, luck, none
 const SLOTS = [
-    { ten: "Clone Zing TTT", tyLe: 100, anh: "/anh/1.jpg", loai: "acc", kho: "wheel_zing" }, // ô 1
-    { ten: "Clone Cơ Khí", tyLe: 100, anh: "/anh/2.jpg", loai: "acc", kho: "wheel_cokhi" }, // ô 2
-    { ten: "Acc nạp to", tyLe: 100, anh: "/anh/3.jpg", loai: "acc", kho: "wheel_napto" }, // ô 3
-    { ten: "Clone Zing TTT", tyLe: 100, anh: "/anh/4.jpg", loai: "acc", kho: "wheel_zing" }, // ô 4
-    { ten: "Clone Zing TTT", tyLe: 100, anh: "/anh/5.jpg", loai: "acc", kho: "wheel_zing" }, // ô 5
-    { ten: "Clone Cần Sấm Sét", tyLe: 100, anh: "/anh/6.jpg", loai: "acc", kho: "wheel_set" }, // ô 6
-    { ten: "+50% may mắn", tyLe: 100, anh: "/anh/7.jpg", loai: "luck" }, // ô 7
-    { ten: "Chúc may mắn lần sau", tyLe: 100, anh: "/anh/8.jpg", loai: "none" }, // ô 8
+    { ten: "Clone Zing TTT", tyLe: 70, anh: "/anh/1.jpg", loai: "acc", kho: "wheel_zing" }, // ô 1
+    { ten: "Clone Cơ Khí", tyLe: 10, anh: "/anh/2.jpg", loai: "acc", kho: "wheel_cokhi" }, // ô 2
+    { ten: "Acc nạp to", tyLe: 0, anh: "/anh/3.jpg", loai: "acc", kho: "wheel_napto" }, // ô 3
+    { ten: "Clone Zing TTT", tyLe: 97, anh: "/anh/4.jpg", loai: "acc", kho: "wheel_zing" }, // ô 4
+    { ten: "Clone Zing TTT", tyLe: 90, anh: "/anh/5.jpg", loai: "acc", kho: "wheel_zing" }, // ô 5
+    { ten: "Clone Cần Sấm Sét", tyLe: 10, anh: "/anh/6.jpg", loai: "acc", kho: "wheel_set" }, // ô 6
+    { ten: "+50% may mắn", tyLe: 99, anh: "/anh/7.jpg", loai: "luck" }, // ô 7
+    { ten: "Chúc may mắn lần sau", tyLe: 99, anh: "/anh/8.jpg", loai: "none" }, // ô 8
     { ten: "Clone xe Rolls Royce + 20.000 KC", tyLe: 1, anh: "/anh/9.jpg", loai: "acc", kho: "wheel_rolls" }, // ô 9
     { ten: "Chúc may mắn lần sau", tyLe: 100, anh: "/anh/10.jpg", loai: "none" }, // ô 10
     { ten: "Chúc may mắn lần sau", tyLe: 100, anh: "/anh/11.jpg", loai: "none" }, // ô 11
     { ten: "Chúc may mắn lần sau", tyLe: 100, anh: "/anh/12.jpg", loai: "none" }, // ô 12
-    { ten: "+50k vào ví", tyLe: 100, anh: "/anh/13.jpg", loai: "money", tien: 50000 }, // ô 13
+    { ten: "+50k vào ví", tyLe: 10, anh: "/anh/13.jpg", loai: "money", tien: 50000 }, // ô 13
     { ten: "Chúc may mắn lần sau", tyLe: 100, anh: "/anh/14.jpg", loai: "none" }, // ô 14
-    { ten: "+1 lượt quay", tyLe: 100, anh: "/anh/15.jpg", loai: "spin" }, // ô 15
+    { ten: "+1 lượt quay", tyLe: 70, anh: "/anh/15.jpg", loai: "spin" }, // ô 15
     { ten: "Chúc may mắn lần sau", tyLe: 100, anh: "/anh/16.jpg", loai: "none" }, // ô 16
-    { ten: "Clone Cần Sét", tyLe: 100, anh: "/anh/17.jpg", loai: "acc", kho: "wheel_set" }, // ô 17
-    { ten: "Clone Cơ Khí", tyLe: 100, anh: "/anh/18.jpg", loai: "acc", kho: "wheel_cokhi" }, // ô 18
+    { ten: "Clone Cần Sét", tyLe: 10, anh: "/anh/17.jpg", loai: "acc", kho: "wheel_set" }, // ô 17
+    { ten: "Clone Cơ Khí", tyLe: 60, anh: "/anh/18.jpg", loai: "acc", kho: "wheel_cokhi" }, // ô 18
 ];
 // Kho acc để vòng quay tự giao: ["mã kho", "tài khoản", "mật khẩu"]
 // Ví dụ: ["wheel_zing", "taikhoan01", "matkhau01"],
