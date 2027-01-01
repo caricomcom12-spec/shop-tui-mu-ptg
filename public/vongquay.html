@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vòng quay may mắn</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#10162f;background:#f6f7fb;min-height:100vh;padding:20px 14px;text-align:center}
+a{color:#2152e0;text-decoration:none;font-weight:600}
+h1{margin:10px 0 2px;font-size:clamp(28px,6vw,42px);letter-spacing:-.02em}
+h2{font-size:18px;text-align:left;margin:4px 0 12px}
+#me{font-weight:700;margin:10px 0 18px}
+#msg{font-weight:800;margin:16px 0;min-height:24px}
+main{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;align-items:flex-start;max-width:1120px;margin:auto}
+#left,#right{flex:1 1 340px;min-width:0;background:#fff;border-radius:24px;padding:20px;box-shadow:0 18px 50px rgba(16,22,47,.09)}
+#left{max-width:520px}
+#box{position:relative}
+canvas{width:100%;display:block;filter:drop-shadow(0 16px 22px rgba(16,22,47,.28))}
+#pin{position:absolute;top:-6px;left:50%;margin-left:-17px;border:17px solid transparent;border-top:44px solid #f4b400;border-bottom:0;transform-origin:50% 0;filter:drop-shadow(0 3px 3px #0006)}
+button{border:1px solid #d9deea;border-radius:12px;padding:13px 18px;margin:4px;font-weight:700;font-size:15px;cursor:pointer;color:#10162f;background:#fff}
+button:hover:not(:disabled){border-color:#10162f}
+button:focus-visible{outline:3px solid #2152e0}
+#free{width:100%;max-width:340px;background:#10162f;color:#fff;border-color:#10162f;font-size:17px}
+button:disabled{opacity:.4;cursor:default}
+input{padding:12px;border-radius:10px;border:1px solid #c8cede;width:min(260px,100%)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.card{border:1px solid #e6e9f2;border-radius:14px;padding:10px 6px;font-size:12.5px;overflow-wrap:anywhere}
+.card.win{border-color:#f4b400;background:#fff6d6;box-shadow:0 0 0 2px #f4b400}
+.pic{display:block;width:56px;height:56px;margin:6px auto;object-fit:contain;font-size:38px;line-height:56px}
+#hist{text-align:left;font-size:14px;max-height:220px;overflow:auto;color:#545c75}
+@media(max-width:420px){#left,#right{padding:14px}}
+</style></head><body>
+<a href="/">Về trang shop</a>
+<h1>Vòng quay may mắn</h1>
+<div id="login" hidden><input id="gmail" type="email" placeholder="Nhập Gmail của bạn"> <button id="in">Đăng nhập</button></div>
+<div id="me"></div>
+<main>
+<div id="left">
+  <div id="box"><canvas width="800" height="800"></canvas><div id="pin"></div></div>
+  <div id="msg" aria-live="polite"></div>
+  <button id="free">Quay miễn phí</button><br>
+  <button data-n="1">1 lượt (20k)</button><button data-n="3">3 lượt (60k)</button><button data-n="5">5 lượt (100k)</button>
+  <p><small>Tiền trừ vào số dư shop. Tỷ lệ trúng ghi trên từng phần thưởng.</small></p>
+</div>
+<div id="right"><h2>Phần thưởng</h2><div id="grid"></div><h2>Lịch sử của bạn</h2><ol id="hist"></ol></div>
+</main>
+<script>
+const $ = s => document.querySelector(s), cv = $("canvas"), g = cv.getContext("2d"), STEP = Math.PI * 2 / 18;
+let uid = localStorage.getItem("wh_uid") || "", slots = [], me = null, price = 20000, angle = 0, busy = false, audio;
+const money = n => Number(n).toLocaleString("vi-VN") + "đ";
+
+function pic(s) {
+    const el = document.createElement(s.img ? "img" : "span");
+    el.className = "pic";
+    if (s.img) { el.src = s.img; el.alt = ""; } else el.textContent = "🎁";
+    return el;
+}
+function grid(win = -1) {
+    $("#grid").replaceChildren(...slots.map((s, i) => {
+        const d = document.createElement("div");
+        d.className = "card" + (i === win ? " win" : "");
+        d.append("Số " + (i + 1), pic(s), s.name);
+        if (s.percent !== undefined) d.append(document.createElement("br"), s.percent + "%");
+        return d;
+    }));
+}
+function draw(win = -1) {
+    const colors = ["#10162f", "#ffffff", "#2152e0"];
+    const disc = (r, fill) => { g.beginPath(); g.arc(0, 0, r, 0, 7); g.fillStyle = fill; g.fill(); };
+    g.clearRect(0, 0, 800, 800); g.save(); g.translate(400, 400);
+    disc(398, "#10162f"); g.rotate(angle);
+    for (let i = 0; i < 18; i++) {
+        const a = i * STEP - Math.PI / 2, color = i === win ? "#f4b400" : colors[i % 3];
+        g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 362, a, a + STEP); g.closePath();
+        g.fillStyle = color; g.fill(); g.strokeStyle = "#f4b400"; g.lineWidth = 2; g.stroke();
+        g.save(); g.rotate(a + STEP / 2); g.textAlign = "center"; g.textBaseline = "middle";
+        g.font = "800 36px system-ui, sans-serif";
+        g.fillStyle = color === "#ffffff" || i === win ? "#10162f" : "#ffffff";
+        g.fillText(i + 1, 312, 0); g.restore();
+    }
+    for (let i = 0; i < 36; i++) {
+        g.save(); g.rotate(i * STEP / 2); g.translate(380, 0); disc(6, i % 2 ? "#ffffff" : "#f4b400"); g.restore();
+    }
+    disc(86, "#f4b400"); disc(72, "#ffffff"); disc(20, "#10162f");
+    g.restore();
+}
+function tick() {
+    $("#pin").animate([{ transform: "rotate(-28deg)" }, { transform: "rotate(0)" }], 120);
+    if (!audio) return;
+    const o = audio.createOscillator(), v = audio.createGain();
+    o.type = "square"; o.frequency.value = 900;
+    v.gain.setValueAtTime(.07, audio.currentTime); v.gain.exponentialRampToValueAtTime(.001, audio.currentTime + .04);
+    o.connect(v).connect(audio.destination); o.start(); o.stop(audio.currentTime + .05);
+}
+function animate(slot, run) {
+    const from = angle % (Math.PI * 2);
+    const end = Math.PI * 2 * 8 - (slot + .12 + Math.random() * .76) * STEP;
+    let start, last;
+    return new Promise(done => requestAnimationFrame(function frame(now) {
+        start ??= now;
+        const p = Math.min((now - start) / run, 1);
+        angle = from + (end - from) * (1 - (1 - p) ** 4);
+        const at = Math.floor(-angle / STEP);
+        if (at !== last) { last = at; tick(); }
+        draw();
+        if (p < 1) requestAnimationFrame(frame); else done();
+    }));
+}
+function buttons() {
+    const free = me ? (me.daily ? 1 : 0) + me.bonus : 1;
+    $("#free").textContent = "Quay miễn phí (" + free + " lượt)";
+    $("#free").disabled = busy || !slots[0]?.name || (me && !free);
+    document.querySelectorAll("[data-n]").forEach(b => b.disabled = busy || (me && me.balance < price * b.dataset.n));
+}
+async function load() {
+    const d = await (await fetch("/api/wheel?uid=" + encodeURIComponent(uid))).json();
+    if (!d.success) { $("#msg").textContent = d.message; return; }
+    me = d.me; price = d.price;
+    slots = d.slots || Array.from({ length: 18 }, () => ({ name: "" }));
+    $("#login").hidden = !!me;
+    $("#me").textContent = me ? "Số dư: " + money(me.balance) + (me.luck ? ". Lượt tới được +50% may mắn 🍀" : "") : "Đăng nhập để quay";
+    $("#hist").replaceChildren(...d.history.map(h => {
+        const li = document.createElement("li");
+        li.textContent = h.prize + " (" + new Date(h.created_at).toLocaleString("vi-VN") + ")";
+        return li;
+    }));
+    if (!d.slots) { $("#msg").textContent = "Vòng quay chưa mở."; slots = slots.map(() => ({ name: "" })); }
+    draw(); grid(); buttons();
+}
+async function spin(paid, count) {
+    if (!me) { $("#gmail").focus(); $("#msg").textContent = "Bạn đăng nhập trước nha."; return; }
+    if (paid && !confirm("Trừ " + money(price * count) + " để quay " + count + " lượt?")) return;
+    busy = true; buttons();
+    try { audio ??= new AudioContext(); audio.resume(); } catch {}
+    try {
+        const d = await (await fetch("/api/wheel/spin", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ uid, paid, count }) })).json();
+        if (!d.success) { $("#msg").textContent = d.message; return; }
+        slots = d.slots; grid();
+        const won = [];
+        for (let i = 0; i < d.results.length; i++) {
+            const r = d.results[i];
+            $("#msg").textContent = "Lượt " + (i + 1) + "/" + d.results.length + " đang quay… 👀";
+            // Lượt đầu kịch tính, các lượt sau nhanh hơn
+            await animate(r.slot, i ? 5000 : 11000);
+            draw(r.slot); grid(r.slot); won.push(r.name);
+            $("#msg").textContent = "🎉 Trúng số " + (r.slot + 1) + ": " + r.name;
+            await new Promise(ok => setTimeout(ok, 1200));
+        }
+        const summary = "🎉 Bạn nhận được: " + won.join(", ");
+        const last = d.results.at(-1).slot;
+        await load(); draw(last); grid(last);
+        $("#msg").textContent = summary;
+    } catch { $("#msg").textContent = "Mất kết nối. Tải lại trang để xem lịch sử trước khi quay tiếp."; }
+    finally { busy = false; buttons(); }
+}
+$("#free").onclick = () => spin(false, 1);
+document.querySelectorAll("[data-n]").forEach(b => b.onclick = () => spin(true, Number(b.dataset.n)));
+$("#in").onclick = async () => {
+    const d = await (await fetch("/api/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ gmail: $("#gmail").value }) })).json();
+    if (!d.success) { $("#msg").textContent = d.message; return; }
+    uid = d.user.uid; localStorage.setItem("wh_uid", uid); $("#msg").textContent = ""; load();
+};
+load().catch(() => $("#msg").textContent = "Không kết nối được server.");
+</script></body></html>
