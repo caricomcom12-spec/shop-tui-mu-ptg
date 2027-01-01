@@ -1064,8 +1064,8 @@ app.post("/api/admin/add-money", checkAdmin, async (req, res) => {
 
         if (
             !Number.isSafeInteger(amount) ||
-            amount <= 0 ||
-            amount > 100000000
+            amount === 0 ||
+            Math.abs(amount) > 100000000
         ) {
             return res.json({
                 success: false,
@@ -1076,7 +1076,7 @@ app.post("/api/admin/add-money", checkAdmin, async (req, res) => {
         const result = await pool.query(
             `UPDATE users
              SET balance = balance + $1
-             WHERE uid = $2
+             WHERE uid = $2 AND balance + $1 >= 0
              RETURNING balance`,
             [amount, uid]
         );
@@ -1084,7 +1084,7 @@ app.post("/api/admin/add-money", checkAdmin, async (req, res) => {
         if (result.rowCount === 0) {
             return res.json({
                 success: false,
-                message: "Không tìm thấy UID."
+                message: "Không tìm thấy UID, hoặc số dư không đủ để trừ."
             });
         }
 
