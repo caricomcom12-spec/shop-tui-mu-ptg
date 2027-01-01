@@ -2641,5 +2641,130 @@ input[type="url"]{
 
     loadShop();
 </script>
+<script>
+(() => {
+const css = document.createElement("style");
+css.textContent = `
+#wh-open{position:fixed;right:14px;bottom:90px;z-index:50;padding:12px 18px;border:2px solid #ffd45a;border-radius:99px;background:#8b0018;color:#fff;font-weight:800;cursor:pointer}
+#wh{border:1px solid #ff1a3c;border-radius:18px;background:#14060a;color:#fff;padding:16px;width:min(440px,94vw);max-height:94dvh;text-align:center}
+#wh::backdrop{background:rgba(0,0,0,.85)}
+#wh h2{margin:0 0 8px}
+#wh-box{position:relative}
+#wh canvas{width:100%;display:block}
+#wh-pin{position:absolute;top:-4px;left:50%;margin-left:-14px;border:14px solid transparent;border-top:34px solid #ffd45a;border-bottom:0;transform-origin:50% 0;filter:drop-shadow(0 2px 3px #000)}
+#wh-msg{min-height:48px;margin:10px 0;font-size:18px;font-weight:700;color:#ffd45a}
+#wh button{padding:12px 24px;border:0;border-radius:10px;font-weight:800;cursor:pointer;margin:3px;background:#ff1a3c;color:#fff}
+#wh button:disabled{background:#555;cursor:default}
+#wh #wh-close{background:transparent;border:1px solid #777}`;
+document.head.append(css);
+
+document.body.insertAdjacentHTML("beforeend", `
+<button id="wh-open" type="button">🎡 Quay miễn phí</button>
+<dialog id="wh">
+  <h2>Vòng quay may mắn</h2>
+  <div id="wh-box"><canvas width="800" height="800"></canvas><div id="wh-pin"></div></div>
+  <div id="wh-msg" aria-live="polite"></div>
+  <button id="wh-spin" type="button">QUAY MIỄN PHÍ</button>
+  <button id="wh-close" type="button">Đóng</button>
+</dialog>`);
+
+const $ = id => document.getElementById(id);
+const dlg = $("wh"), cv = dlg.querySelector("canvas"), g = cv.getContext("2d");
+const btn = $("wh-spin"), msg = $("wh-msg"), pin = $("wh-pin");
+const STEP = Math.PI * 2 / 18;
+let names = [], angle = 0, busy = false, audio, owner;
+const user = () => (typeof currentUser !== "undefined" ? currentUser : null);
+
+function draw(win = -1) {
+    g.clearRect(0, 0, 800, 800);
+    g.save(); g.translate(400, 400); g.rotate(angle);
+    names.forEach((name, i) => {
+        const a = i * STEP - Math.PI / 2;
+        g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 390, a, a + STEP); g.closePath();
+        g.fillStyle = i === win ? "#ffd45a" : ["#c40f2c", "#1d1014", "#6e0a1c"][i % 3];
+        g.fill(); g.strokeStyle = "#ffd45a"; g.lineWidth = 3; g.stroke();
+        g.save(); g.rotate(a + STEP / 2);
+        g.fillStyle = i === win ? "#000" : "#fff"; g.font = "bold 24px sans-serif";
+        g.textAlign = "right"; g.textBaseline = "middle";
+        g.fillText(name.length > 18 ? name.slice(0, 17) + "…" : name, 368, 0);
+        g.restore();
+    });
+    g.beginPath(); g.arc(0, 0, 62, 0, Math.PI * 2); g.fillStyle = "#ffd45a"; g.fill();
+    g.restore();
+}
+
+function tick() {
+    pin.animate([{ transform: "rotate(-28deg)" }, { transform: "rotate(0)" }], 120);
+    if (!audio) return;
+    const o = audio.createOscillator(), v = audio.createGain();
+    o.type = "square"; o.frequency.value = 900;
+    v.gain.setValueAtTime(.08, audio.currentTime);
+    v.gain.exponentialRampToValueAtTime(.001, audio.currentTime + .04);
+    o.connect(v).connect(audio.destination); o.start(); o.stop(audio.currentTime + .05);
+}
+
+// Lấy đà lùi một chút, vọt nhanh, rồi chậm dần trong khoảng 13 giây
+function animate(slot) {
+    const end = Math.PI * 2 * 9 - (slot + .12 + Math.random() * .76) * STEP;
+    const quick = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const back = quick ? 0 : 600, run = quick ? 1500 : 12500;
+    let start, last = 0;
+    return new Promise(done => requestAnimationFrame(function frame(now) {
+        start ??= now;
+        const t = now - start;
+        if (t < back) angle = -.35 * Math.sin(t / back * Math.PI / 2);
+        else {
+            const p = Math.min((t - back) / run, 1);
+            const from = back ? -.35 : 0;
+            angle = from + (end - from) * (1 - (1 - p) ** 4);
+        }
+        const now_slot = Math.floor(-angle / STEP);
+        if (now_slot !== last) { last = now_slot; tick(); }
+        draw();
+        if (t < back + run) requestAnimationFrame(frame); else done();
+    }));
+}
+
+async function open() {
+    if (!user()) { openModal("loginOverlay"); return; }
+    dlg.showModal();
+    if (busy) return;
+    owner = user().uid; btn.disabled = true; msg.textContent = "Đang tải…";
+    try {
+        const d = await (await fetch("/api/wheel?uid=" + encodeURIComponent(owner))).json();
+        if (!d.success) { msg.textContent = d.message; return; }
+        names = d.names;
+        angle = d.spin ? -(d.spin.slot + .5) * STEP : 0;
+        draw(d.spin ? d.spin.slot : -1);
+        btn.disabled = !!d.spin;
+        msg.textContent = d.spin ? "Hôm nay bạn đã quay: " + d.spin.prize : "Bạn có 1 lượt miễn phí hôm nay!";
+    } catch { msg.textContent = "Không kết nối được server."; }
+}
+
+btn.onclick = async () => {
+    busy = true; btn.disabled = true;
+    try {
+        audio ??= new (window.AudioContext || window.webkitAudioContext)();
+        audio.resume();
+    } catch {}
+    try {
+        msg.textContent = "Đang quay… nín thở nào 👀";
+        const d = await (await fetch("/api/wheel/spin", {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ uid: owner })
+        })).json();
+        if (!d.success) { msg.textContent = d.message; return; }
+        names = d.names;
+        await animate(d.slot);
+        draw(d.slot);
+        msg.textContent = "🎉 Kết quả: " + d.prize;
+    } catch {
+        msg.textContent = "Mất kết nối. Mở lại vòng quay để xem kết quả.";
+    } finally { busy = false; }
+};
+$("wh-close").onclick = () => dlg.close();
+$("wh-open").onclick = open;
+})();
+</script>
 </body>
 </html>
