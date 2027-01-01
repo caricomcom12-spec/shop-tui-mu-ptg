@@ -65,7 +65,7 @@ dialog::backdrop{background:#000d}
   <div id="msg" aria-live="polite"></div>
   <button id="free">Quay miễn phí</button><br>
   <button data-n="1">1 lượt (20k)</button><button data-n="5">5 lượt (100k)</button><button data-n="10">10 lượt (200k)</button>
-  <p><small>Tiền trừ vào số dư shop. Tỷ lệ trúng ghi trên từng phần thưởng.</small></p>
+  <p><small>Tiền trừ vào số dư shop.</small></p>
 </div>
 <div id="right"><h2>Phần thưởng</h2><div id="grid"></div><h2>Lịch sử của bạn</h2><ol id="hist"></ol></div>
 </main>
@@ -86,8 +86,7 @@ function grid(win = -1) {
         const d = document.createElement("div");
         d.className = "card" + (i === win ? " win" : "");
         d.append("Số " + (i + 1), pic(s), s.name);
-        if (s.percent !== undefined) d.append(document.createElement("br"), s.out ? "Hết hàng" : s.percent + "%");
-        return d;
+                return d;
     }));
 }
 function draw(win = -1) {
@@ -148,6 +147,7 @@ function notify(results) {
         if (r.account) for (const line of ["Tài khoản: " + r.account.username, "Mật khẩu: " + r.account.password]) {
             const b = document.createElement("b"); b.style.display = "block"; b.textContent = line; d.append(b);
         }
+        if (r.type === "acc" && !r.account) d.append(document.createElement("br"), "Shop sẽ giao tài khoản cho bạn, xem trong lịch sử.");
         return d;
     }));
     $("#pop").showModal();
@@ -179,27 +179,18 @@ async function load() {
 }
 async function spin(paid, count) {
     if (!me) { $("#gmail").focus(); $("#msg").textContent = "Bạn đăng nhập trước nha."; return; }
-    if (paid && !confirm("Trừ " + money(price * count) + " để quay " + count + " lượt?")) return;
     busy = true; buttons();
     try { audio ??= new AudioContext(); audio.resume(); } catch {}
     try {
         const d = await (await fetch("/api/wheel/spin", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ uid, paid, count }) })).json();
         if (!d.success) { $("#msg").textContent = d.message; return; }
         slots = d.slots; grid();
-        const won = [];
-        for (let i = 0; i < d.results.length; i++) {
-            const r = d.results[i];
-            $("#msg").textContent = "Lượt " + (i + 1) + "/" + d.results.length + " đang quay… 👀";
-            // Lượt đầu kịch tính, các lượt sau nhanh hơn
-            await animate(r.slot, i ? 2200 : 9000);
-            draw(r.slot); grid(r.slot); won.push(r.name);
-            $("#msg").textContent = "🎉 Trúng số " + (r.slot + 1) + ": " + r.name;
-            await new Promise(ok => setTimeout(ok, i < d.results.length - 1 ? 500 : 900));
-        }
-        const summary = "🎉 Bạn nhận được: " + won.join(", ");
+        // Quay một vòng rồi hiện toàn bộ phần thưởng
         const last = d.results.at(-1).slot;
+        $("#msg").textContent = "Đang quay " + d.results.length + " lượt…";
+        await animate(last, 5000);
         await load(); draw(last); grid(last);
-        $("#msg").textContent = summary;
+        $("#msg").textContent = "Đã quay xong " + d.results.length + " lượt!";
         notify(d.results);
     } catch { $("#msg").textContent = "Mất kết nối. Tải lại trang để xem lịch sử trước khi quay tiếp."; }
     finally { busy = false; buttons(); }
