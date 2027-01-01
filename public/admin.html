@@ -900,5 +900,73 @@ function logout(){
   window.scrollTo({top:0, behavior:"smooth"});
 }
 </script>
+<script>
+(() => {
+const panel = document.getElementById("adminPanel");
+panel.insertAdjacentHTML("beforeend", `
+<section id="wa" style="margin:24px auto;padding:16px;max-width:900px;background:#14060a;color:#fff;border:1px solid #ff1a3c;border-radius:14px">
+  <h2>🎡 Vòng quay may mắn</h2>
+  <p>Tỷ lệ = trọng số của ô / tổng trọng số. Trọng số 0 là không bao giờ trúng.</p>
+  <div id="wa-slots"></div>
+  <p><button type="button" id="wa-save">Lưu cấu hình</button> <button type="button" id="wa-reload">Tải lại</button> <b id="wa-msg"></b></p>
+  <h3>Lịch sử quay (200 lượt mới nhất)</h3>
+  <div style="overflow:auto;max-height:360px"><table style="width:100%;text-align:left"><thead><tr><th>Thời gian</th><th>Gmail</th><th>UID</th><th>Phần thưởng</th></tr></thead><tbody id="wa-history"></tbody></table></div>
+</section>`);
+const $ = id => document.getElementById(id);
+const box = $("wa-slots");
+for (let i = 1; i <= 18; i++) box.insertAdjacentHTML("beforeend",
+    `<div style="display:flex;gap:6px;margin:4px 0;align-items:center">
+     <span style="width:24px">${i}</span>
+     <input class="wa-name" maxlength="60" placeholder="Tên phần thưởng" style="flex:1;min-width:0;padding:6px">
+     <input class="wa-weight" type="number" min="0" step="1" value="1" style="width:80px;padding:6px">
+     <span class="wa-pct" style="width:64px;text-align:right"></span></div>`);
+const names = [...box.querySelectorAll(".wa-name")], weights = [...box.querySelectorAll(".wa-weight")];
+
+function percent() {
+    const total = weights.reduce((s, w) => s + Math.max(0, Number(w.value) || 0), 0);
+    box.querySelectorAll(".wa-pct").forEach((el, i) =>
+        el.textContent = total ? (Math.max(0, Number(weights[i].value) || 0) / total * 100).toFixed(2) + "%" : "0%");
+}
+const api = async options => (await fetch("/api/admin/wheel", {
+    ...options, headers: { "Content-Type": "application/json", "x-admin-token": adminToken }
+})).json();
+
+async function load(keepForm) {
+    try {
+        const d = await api();
+        if (!d.success) { $("wa-msg").textContent = d.message; return; }
+        if (!keepForm) {
+            d.slots?.forEach((s, i) => { names[i].value = s.name; weights[i].value = s.weight; });
+            $("wa-msg").textContent = d.slots ? "" : "Chưa có cấu hình: nhập 18 ô rồi bấm Lưu để mở vòng quay.";
+            percent();
+        }
+        $("wa-history").replaceChildren(...d.history.map(h => {
+            const tr = document.createElement("tr");
+            for (const text of [new Date(h.created_at).toLocaleString("vi-VN"), h.gmail, h.uid, h.prize])
+                tr.insertCell().textContent = text;
+            return tr;
+        }));
+    } catch { $("wa-msg").textContent = "Không kết nối được server."; }
+}
+box.oninput = percent;
+$("wa-reload").onclick = () => load(false);
+$("wa-save").onclick = async () => {
+    const slots = names.map((n, i) => ({ name: n.value, weight: weights[i].value === "" ? null : Number(weights[i].value) }));
+    if (slots.some(s => s.weight === null)) { $("wa-msg").textContent = "Còn ô chưa nhập trọng số."; return; }
+    try {
+        const d = await api({ method: "POST", body: JSON.stringify({ slots }) });
+        $("wa-msg").textContent = d.success ? "✅ Đã lưu lên server." : d.message;
+        if (d.success) load(true);
+    } catch { $("wa-msg").textContent = "Không lưu được, thử lại."; }
+};
+let wasOpen = false;
+new MutationObserver(() => {
+    const isOpen = panel.classList.contains("active");
+    if (isOpen && !wasOpen) load(false);
+    wasOpen = isOpen;
+}).observe(panel, { attributes: true, attributeFilter: ["class"] });
+percent();
+})();
+</script>
 </body>
 </html>
