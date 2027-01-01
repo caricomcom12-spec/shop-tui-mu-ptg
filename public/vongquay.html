@@ -27,6 +27,9 @@ input{padding:12px;border-radius:10px;border:1px solid #c8cede;width:min(260px,1
 .pic{display:block;width:56px;height:56px;margin:6px auto;object-fit:contain;font-size:38px;line-height:56px}
 #hist{text-align:left;font-size:14px;max-height:220px;overflow:auto;color:#545c75}
 @media(max-width:420px){#left,#right{padding:14px}}
+dialog{border:0;border-radius:22px;padding:24px;width:min(420px,92vw);max-height:90vh;color:#10162f;text-align:center;box-shadow:0 30px 80px #0006}
+dialog::backdrop{background:#10162fcc}
+.won{border:1px solid #e6e9f2;border-radius:14px;padding:12px;margin:10px 0;overflow-wrap:anywhere}
 </style></head><body>
 <a href="/">Về trang shop</a>
 <h1>Vòng quay may mắn</h1>
@@ -42,6 +45,7 @@ input{padding:12px;border-radius:10px;border:1px solid #c8cede;width:min(260px,1
 </div>
 <div id="right"><h2>Phần thưởng</h2><div id="grid"></div><h2>Lịch sử của bạn</h2><ol id="hist"></ol></div>
 </main>
+<dialog id="pop"><h3 id="pop-title"></h3><div id="pop-body"></div><button id="pop-ok">Đóng</button></dialog>
 <script>
 const $ = s => document.querySelector(s), cv = $("canvas"), g = cv.getContext("2d"), STEP = Math.PI * 2 / 18;
 let uid = localStorage.getItem("wh_uid") || "", slots = [], me = null, price = 20000, angle = 0, busy = false, audio;
@@ -50,7 +54,7 @@ const money = n => Number(n).toLocaleString("vi-VN") + "đ";
 function pic(s) {
     const el = document.createElement(s.img ? "img" : "span");
     el.className = "pic";
-    if (s.img) { el.src = s.img; el.alt = ""; } else el.textContent = "🎁";
+    if (s.img) { el.src = s.img; el.alt = ""; el.onerror = () => el.replaceWith(pic({})); } else el.textContent = "🎁";
     return el;
 }
 function grid(win = -1) {
@@ -58,7 +62,7 @@ function grid(win = -1) {
         const d = document.createElement("div");
         d.className = "card" + (i === win ? " win" : "");
         d.append("Số " + (i + 1), pic(s), s.name);
-        if (s.percent !== undefined) d.append(document.createElement("br"), s.percent + "%");
+        if (s.percent !== undefined) d.append(document.createElement("br"), s.out ? "Hết hàng" : s.percent + "%");
         return d;
     }));
 }
@@ -110,6 +114,22 @@ function buttons() {
     $("#free").disabled = busy || !slots[0]?.name || (me && !free);
     document.querySelectorAll("[data-n]").forEach(b => b.disabled = busy || (me && me.balance < price * b.dataset.n));
 }
+function notify(results) {
+    const text = r => ({ acc: "Bạn trúng acc " + r.name + "!", money: "Bạn trúng " + r.name + ", tiền đã cộng vào số dư.",
+        spin: "Bạn được thêm 1 lượt quay miễn phí.", luck: "Bạn được +50% may mắn cho lượt sau.", none: r.name + " 🍀" })[r.type];
+    $("#pop-title").textContent = results.some(r => r.type !== "none") ? "🎉 Chúc mừng!" : "Tiếc quá!";
+    $("#pop-body").replaceChildren(...results.map(r => {
+        const d = document.createElement("div");
+        d.className = "won"; d.append(pic(slots[r.slot]), text(r));
+        if (r.account) for (const line of ["Tài khoản: " + r.account.username, "Mật khẩu: " + r.account.password]) {
+            const b = document.createElement("b"); b.style.display = "block"; b.textContent = line; d.append(b);
+        }
+        return d;
+    }));
+    $("#pop").showModal();
+}
+$("#pop-ok").onclick = () => $("#pop").close();
+
 async function load() {
     const d = await (await fetch("/api/wheel?uid=" + encodeURIComponent(uid))).json();
     if (!d.success) { $("#msg").textContent = d.message; return; }
@@ -119,10 +139,9 @@ async function load() {
     $("#me").textContent = me ? "Số dư: " + money(me.balance) + (me.luck ? ". Lượt tới được +50% may mắn 🍀" : "") : "Đăng nhập để quay";
     $("#hist").replaceChildren(...d.history.map(h => {
         const li = document.createElement("li");
-        li.textContent = h.prize + " (" + new Date(h.created_at).toLocaleString("vi-VN") + ")";
+        li.textContent = h.prize + (h.account ? " | TK: " + h.account.username + " | MK: " + h.account.password : "") + " (" + new Date(h.created_at).toLocaleString("vi-VN") + ")";
         return li;
     }));
-    if (!d.slots) { $("#msg").textContent = "Vòng quay chưa mở."; slots = slots.map(() => ({ name: "" })); }
     draw(); grid(); buttons();
 }
 async function spin(paid, count) {
@@ -148,6 +167,7 @@ async function spin(paid, count) {
         const last = d.results.at(-1).slot;
         await load(); draw(last); grid(last);
         $("#msg").textContent = summary;
+        notify(d.results);
     } catch { $("#msg").textContent = "Mất kết nối. Tải lại trang để xem lịch sử trước khi quay tiếp."; }
     finally { busy = false; buttons(); }
 }
