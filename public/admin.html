@@ -827,11 +827,11 @@ async function addMoney(){
   const uid = document.getElementById("moneyUID").value.trim();
   const amount = Number(document.getElementById("moneyAmount").value);
   if(!uid){ showMessage("moneyResult","❌ Chưa nhập UID."); return; }
-  if(!Number.isSafeInteger(amount) || amount <= 0){
-    showMessage("moneyResult","❌ Số tiền phải là số nguyên lớn hơn 0.");
+  if(!Number.isSafeInteger(amount) || amount === 0){
+    showMessage("moneyResult","❌ Nhập số nguyên khác 0 (số âm để trừ tiền).");
     return;
   }
-  if(!confirm("Xác nhận cộng " + moneyFormat(amount) + " cho UID " + uid + "?")) return;
+  if(!confirm("Xác nhận " + (amount < 0 ? "TRỪ " : "cộng ") + moneyFormat(Math.abs(amount)) + " cho UID " + uid + "?")) return;
   showMessage("moneyResult","Đang xử lý giao dịch...");
   try{
     const response = await fetch("/api/admin/add-money", {
@@ -845,8 +845,8 @@ async function addMoney(){
       return;
     }
     document.getElementById("moneyResult").innerHTML =
-      "✅ Cộng tiền thành công!<br>UID: " + uid +
-      "<br>Số tiền cộng: " + moneyFormat(amount) +
+      "✅ " + (amount < 0 ? "Trừ" : "Cộng") + " tiền thành công!<br>UID: " + uid +
+      "<br>Số tiền thay đổi: " + moneyFormat(amount) +
       (data.balance !== undefined ? "<br>Số dư mới: " + moneyFormat(data.balance) : "");
     document.getElementById("moneyAmount").value = "";
   }catch(error){
@@ -899,104 +899,6 @@ function logout(){
   showMessage("loginResult","Đã đăng xuất Admin.");
   window.scrollTo({top:0, behavior:"smooth"});
 }
-</script>
-<script>
-(() => {
-const panel = document.getElementById("adminPanel");
-panel.insertAdjacentHTML("beforeend", `
-<section id="wa" style="margin:24px auto;padding:16px;max-width:900px;background:#14060a;color:#fff;border:1px solid #ff1a3c;border-radius:14px">
-  <h2>🎡 Vòng quay may mắn</h2>
-  <p>Tỷ lệ = trọng số của ô / tổng trọng số. Trọng số 0 là không bao giờ trúng.</p>
-  <div id="wa-slots"></div>
-  <p><button type="button" id="wa-save">Lưu cấu hình</button> <button type="button" id="wa-reload">Tải lại</button> <button type="button" id="wa-preset">Điền 18 ô mẫu</button> <b id="wa-msg"></b></p>
-  <h3>Lịch sử quay (200 lượt mới nhất)</h3>
-  <div style="overflow:auto;max-height:360px"><table style="width:100%;text-align:left"><thead><tr><th>Thời gian</th><th>Gmail</th><th>UID</th><th>Phần thưởng</th><th>Phí</th></tr></thead><tbody id="wa-history"></tbody></table></div>
-</section>`);
-const $ = id => document.getElementById(id);
-const box = $("wa-slots");
-for (let i = 1; i <= 18; i++) box.insertAdjacentHTML("beforeend",
-    `<div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:center">
-     <span style="width:24px">${i}</span>
-     <select class="wa-type" style="padding:6px"><option value="gift">Quà (trao tay)</option><option value="none">Trượt</option><option value="money">Cộng ví</option><option value="spin">+1 lượt</option><option value="luck">+50% may mắn</option></select>
-     <input class="wa-amount" type="number" min="0" placeholder="Số tiền" style="width:90px;padding:6px">
-     <input class="wa-name" maxlength="60" placeholder="Tên phần thưởng" style="flex:1;min-width:0;padding:6px">
-     <input class="wa-weight" type="number" min="0" step="1" value="1" style="width:80px;padding:6px">
-     <span class="wa-pct" style="width:64px;text-align:right"></span>
-     <img class="wa-img" alt="" style="width:36px;height:36px;object-fit:contain">
-     <label style="cursor:pointer" title="Chọn ảnh">🖼️<input class="wa-file" type="file" accept="image/*" hidden></label></div>`);
-const names = [...box.querySelectorAll(".wa-name")], weights = [...box.querySelectorAll(".wa-weight")];
-
-const pics = [...box.querySelectorAll(".wa-img")];
-const setPic = (i, src) => { if (src) pics[i].src = src; else pics[i].removeAttribute("src"); };
-// Thu ảnh về 96x96 trước khi lưu cho nhẹ
-box.querySelectorAll(".wa-file").forEach((input, i) => input.onchange = async () => {
-    try {
-        const bmp = await createImageBitmap(input.files[0]);
-        const c = document.createElement("canvas"); c.width = c.height = 96;
-        const k = 96 / Math.max(bmp.width, bmp.height), w = bmp.width * k, h = bmp.height * k;
-        c.getContext("2d").drawImage(bmp, (96 - w) / 2, (96 - h) / 2, w, h);
-        setPic(i, c.toDataURL("image/webp", .85));
-        $("wa-msg").textContent = "Đã chọn ảnh, nhớ bấm Lưu cấu hình.";
-    } catch { $("wa-msg").textContent = "Không đọc được ảnh, thử file JPG hoặc PNG."; }
-});
-
-const types = [...box.querySelectorAll(".wa-type")], amounts = [...box.querySelectorAll(".wa-amount")];
-$("wa-preset").onclick = () => {
-    const preset = { 1: ["Clone Zing TTT"], 2: ["Clone Cơ Khí"], 3: ["Acc nạp to"], 4: ["Clone Zing TTT"], 5: ["Clone Zing TTT"],
-        6: ["Clone Cần Sấm Sét"], 7: ["+50% may mắn", "luck"], 9: ["Clone xe Rolls Royce + 20.000 KC"], 13: ["+50k vào ví", "money", 50000],
-        15: ["+1 lượt quay", "spin"], 17: ["Clone Cần Sét"], 18: ["Clone Cơ Khí"] };
-    names.forEach((n, i) => {
-        const [name, type, amount] = preset[i + 1] || ["Chúc may mắn lần sau", "none"];
-        n.value = name; types[i].value = type || "gift"; amounts[i].value = amount || ""; weights[i].value = i === 8 ? 1 : 100;
-    });
-    percent(); $("wa-msg").textContent = "Đã điền mẫu, kiểm tra rồi bấm Lưu.";
-};
-
-function percent() {
-    const total = weights.reduce((s, w) => s + Math.max(0, Number(w.value) || 0), 0);
-    box.querySelectorAll(".wa-pct").forEach((el, i) =>
-        el.textContent = total ? (Math.max(0, Number(weights[i].value) || 0) / total * 100).toFixed(2) + "%" : "0%");
-}
-const api = async options => (await fetch("/api/admin/wheel", {
-    ...options, headers: { "Content-Type": "application/json", "x-admin-token": adminToken }
-})).json();
-
-async function load(keepForm) {
-    try {
-        const d = await api();
-        if (!d.success) { $("wa-msg").textContent = d.message; return; }
-        if (!keepForm) {
-            d.slots?.forEach((s, i) => { names[i].value = s.name; weights[i].value = s.weight; setPic(i, s.img); types[i].value = s.type || "gift"; amounts[i].value = s.amount || ""; });
-            $("wa-msg").textContent = d.slots ? "" : "Chưa có cấu hình: nhập 18 ô rồi bấm Lưu để mở vòng quay.";
-            percent();
-        }
-        $("wa-history").replaceChildren(...d.history.map(h => {
-            const tr = document.createElement("tr");
-            for (const text of [new Date(h.created_at).toLocaleString("vi-VN"), h.gmail, h.uid, h.prize, Number(h.price).toLocaleString("vi-VN") + "đ"])
-                tr.insertCell().textContent = text;
-            return tr;
-        }));
-    } catch { $("wa-msg").textContent = "Không kết nối được server."; }
-}
-box.oninput = percent;
-$("wa-reload").onclick = () => load(false);
-$("wa-save").onclick = async () => {
-    const slots = names.map((n, i) => ({ name: n.value, weight: weights[i].value === "" ? null : Number(weights[i].value), img: pics[i].getAttribute("src") || "", type: types[i].value, amount: Number(amounts[i].value) }));
-    if (slots.some(s => s.weight === null)) { $("wa-msg").textContent = "Còn ô chưa nhập trọng số."; return; }
-    try {
-        const d = await api({ method: "POST", body: JSON.stringify({ slots }) });
-        $("wa-msg").textContent = d.success ? "✅ Đã lưu lên server." : d.message;
-        if (d.success) load(true);
-    } catch { $("wa-msg").textContent = "Không lưu được, thử lại."; }
-};
-let wasOpen = false;
-new MutationObserver(() => {
-    const isOpen = panel.classList.contains("active");
-    if (isOpen && !wasOpen) load(false);
-    wasOpen = isOpen;
-}).observe(panel, { attributes: true, attributeFilter: ["class"] });
-percent();
-})();
 </script>
 </body>
 </html>
