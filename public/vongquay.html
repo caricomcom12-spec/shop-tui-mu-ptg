@@ -54,6 +54,11 @@ dialog::backdrop{background:#000d}
 @keyframes in{from{transform:translateY(30px) scale(.7);opacity:0}}
 .bit{position:fixed;top:-12px;width:9px;height:15px;pointer-events:none}
 @media(prefers-reduced-motion:reduce){dialog[open],.won{animation:none}}
+#hist{max-height:55vh;overflow:auto;margin-bottom:12px;padding:0}
+.his-item{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid #ffffff80;border-radius:10px;padding:10px;margin-bottom:10px;line-height:1.6;overflow-wrap:anywhere}
+.his-item>div{min-width:0}
+.his-item b,.his-item small{display:block}
+.his-item .pic{flex:none;margin:0}
 </style></head><body>
 <a href="/">Về trang shop</a>
 <h1>Vòng quay may mắn</h1>
@@ -65,11 +70,13 @@ dialog::backdrop{background:#000d}
   <div id="msg" aria-live="polite"></div>
   <button id="free">Quay miễn phí</button><br>
   <button data-n="1">1 lượt (20k)</button><button data-n="5">5 lượt (100k)</button><button data-n="10">10 lượt (200k)</button>
+  <br><button id="his-open">📜 Lịch sử quay trúng</button>
   <p><small>Tiền trừ vào số dư shop.</small></p>
 </div>
-<div id="right"><h2>Phần thưởng</h2><div id="grid"></div><h2>Lịch sử của bạn</h2><ol id="hist"></ol></div>
+<div id="right"><h2>Phần thưởng</h2><div id="grid"></div></div>
 </main>
 <dialog id="pop"><h3 id="pop-title"></h3><div id="pop-body"></div><button id="pop-ok">Đóng</button></dialog>
+<dialog id="his"><h3>📜 Lịch sử quay trúng</h3><div id="hist"></div><button id="his-close">Đóng</button></dialog>
 <script>
 const $ = s => document.querySelector(s), cv = $("canvas"), g = cv.getContext("2d"), STEP = Math.PI * 2 / 18;
 let uid = localStorage.getItem("wh_uid") || "", slots = [], me = null, price = 20000, angle = 0, busy = false, audio;
@@ -161,6 +168,8 @@ function notify(results) {
                 { duration: 1800 + Math.random() * 1800, delay: Math.random() * 500, fill: "forwards" }).onfinish = () => b.remove();
         }
 }
+$("#his-open").onclick = async () => { if (busy) return; await load(); $("#his").showModal(); };
+$("#his-close").onclick = () => $("#his").close();
 $("#pop-ok").onclick = () => $("#pop").close();
 
 async function load() {
@@ -170,11 +179,17 @@ async function load() {
     slots = d.slots || Array.from({ length: 18 }, () => ({ name: "" }));
     $("#login").hidden = !!me;
     $("#me").textContent = me ? "Số dư: " + money(me.balance) + (me.luck ? ". Lượt tới được +50% may mắn 🍀" : "") : "Đăng nhập để quay";
-    $("#hist").replaceChildren(...d.history.map(h => {
-        const li = document.createElement("li");
-        li.textContent = h.prize + (h.account ? " | TK: " + h.account.username + " | MK: " + h.account.password : "") + " (" + new Date(h.created_at).toLocaleString("vi-VN") + ")";
-        return li;
-    }));
+    const cards = d.history.map(h => {
+        const card = document.createElement("div"), info = document.createElement("div");
+        card.className = "his-item";
+        const add = (tag, text) => { const el = document.createElement(tag); el.textContent = text; info.append(el); };
+        add("b", h.prize);
+        add("small", new Date(h.created_at).toLocaleString("vi-VN") + " • " + (Number(h.price) ? money(h.price) : "Miễn phí"));
+        if (h.account) { add("div", "Tài khoản: " + h.account.username); add("div", "Mật khẩu: " + h.account.password); }
+        card.append(pic(slots.find(x => h.prize.startsWith(x.name)) || {}), info);
+        return card;
+    });
+    $("#hist").replaceChildren(...(cards.length ? cards : [me ? "Bạn chưa quay lượt nào." : "Đăng nhập để xem lịch sử."]));
     draw(); grid(); buttons();
 }
 async function spin(paid, count) {
