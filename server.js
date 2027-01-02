@@ -310,8 +310,8 @@ const validPrices = {
     legendary:100000,
     lucky:500000,
     acc1:40000,
-    acc2:13000,
-    acc3:4000,
+    acc2:15000,
+    acc3:5000,
     // Key Hack Play Together
     keyhack_1d:15000,
     keyhack_7d:80000,
