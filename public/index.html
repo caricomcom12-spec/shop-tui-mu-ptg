@@ -1103,6 +1103,15 @@ h1,h2,h3{text-shadow:none}
 button[class*=btn]:not(.close):not([class*=qty]),a[class*=buy],.modal-btn.primary,.modal-btn.success,.modal-btn.danger{color:#fff}
 /* viền đen cho ô acc, túi mù */
 .card,.item-card{border:2px solid #111 !important}
+/* Mục chọn gói: trắng, xanh, viền đen */
+.ptg-package-grid{grid-template-columns:1fr !important;gap:8px !important}
+.ptg-package{min-height:0 !important;flex-direction:row !important;justify-content:space-between !important;align-items:center !important;padding:15px 16px !important;background:#fff !important;border:1.5px solid #0b1220 !important;border-radius:10px !important;box-shadow:none !important}
+.ptg-package b,.ptg-package strong{color:#0b1220 !important;text-shadow:none !important;font-size:15px}
+.ptg-package:hover,.ptg-package:focus-visible{background:#0b3d91 !important}
+.ptg-package:hover b,.ptg-package:hover strong,.ptg-package:focus-visible b,.ptg-package:focus-visible strong{color:#fff !important}
+.ptg-uid-box,.ptg-package-box{background:#fff !important;border:1.5px solid #0b1220 !important;border-radius:10px !important}
+.ptg-service-detail{border-color:#0b1220 !important;background:#fff !important}
+.ptg-service-detail .service-back-btn{color:#0b1220 !important;background:#fff !important;border:1.5px solid #0b1220 !important}
 </style>
 </head>
 
@@ -1684,7 +1693,7 @@ button[class*=btn]:not(.close):not([class*=qty]),a[class*=buy],.modal-btn.primar
         prices:{
             bag5k:5000, tanbinh:20000, premium:50000,
             legendary:100000, lucky:500000, acc1:40000,
-            acc2:13000, acc3:4000,
+            acc2:15000, acc3:5000,
             keyhack_1d:15000, keyhack_7d:80000, keyhack_30d:150000, keyhack_1y:300000,
             mayao_1d:17000, mayao_7d:100000, mayao_30d:170000, mayao_1y:340000,
             tiktok_follow_tay:25000, tiktok_follow_viet:27000, tiktok_follow_trung:39000,
