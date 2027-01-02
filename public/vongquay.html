@@ -59,11 +59,15 @@ dialog::backdrop{background:#000d}
 .his-item>div{min-width:0}
 .his-item b,.his-item small{display:block}
 .his-item .pic{flex:none;margin:0}
+#login{max-width:420px;margin:0 auto 16px;border:2px solid #fff;border-radius:18px;padding:18px;background:#0b0b0f}
+#login[hidden]{display:none}
+.guest #free,.guest [data-n],.guest #his-open{display:none}
 </style></head><body>
 <a href="/">Về trang shop</a>
 <h1>Vòng quay may mắn</h1>
-<div id="login" hidden><input id="gmail" type="email" placeholder="Nhập Gmail của bạn"> <button id="in">Đăng nhập</button></div>
+<div id="login" hidden><h3>🔒 Đăng nhập để quay</h3><input id="gmail" type="email" placeholder="Nhập Gmail của bạn"> <button id="in">Đăng nhập</button></div>
 <div id="me"></div>
+<button id="out" hidden>Đăng xuất</button>
 <main>
 <div id="left">
   <div id="box"><canvas width="800" height="800"></canvas><div id="pin"></div></div>
@@ -79,7 +83,8 @@ dialog::backdrop{background:#000d}
 <dialog id="his"><h3>📜 Lịch sử quay trúng</h3><div id="hist"></div><button id="his-close">Đóng</button></dialog>
 <script>
 const $ = s => document.querySelector(s), cv = $("canvas"), g = cv.getContext("2d"), STEP = Math.PI * 2 / 18;
-let uid = localStorage.getItem("wh_uid") || "", slots = [], me = null, price = 20000, angle = 0, busy = false, audio;
+localStorage.removeItem("wh_uid");
+let uid = "", slots = [], me = null, price = 20000, angle = 0, busy = false, audio;
 const money = n => Number(n).toLocaleString("vi-VN") + "đ";
 
 function pic(s) {
@@ -93,6 +98,7 @@ function grid(win = -1) {
         const d = document.createElement("div");
         d.className = "card" + (i === win ? " win" : "");
         d.append("Số " + (i + 1), pic(s), s.name);
+        if (s.off) d.append(document.createElement("br"), "🔒 Chưa mở");
                 return d;
     }));
 }
@@ -178,7 +184,9 @@ async function load() {
     me = d.me; price = d.price;
     slots = d.slots || Array.from({ length: 18 }, () => ({ name: "" }));
     $("#login").hidden = !!me;
-    $("#me").textContent = me ? "Số dư: " + money(me.balance) + (me.luck ? ". Lượt tới được +50% may mắn 🍀" : "") : "Đăng nhập để quay";
+    $("#out").hidden = !me;
+    document.body.classList.toggle("guest", !me);
+    $("#me").textContent = me ? gmail + " • Số dư: " + money(me.balance) + (me.luck ? ". Lượt tới được +50% may mắn 🍀" : "") : "Đăng nhập để quay";
     const cards = d.history.map(h => {
         const card = document.createElement("div"), info = document.createElement("div");
         card.className = "his-item";
@@ -218,10 +226,14 @@ async function spin(paid, count) {
 }
 $("#free").onclick = () => spin(false, 1);
 document.querySelectorAll("[data-n]").forEach(b => b.onclick = () => spin(true, Number(b.dataset.n)));
+let gmail = "";
+$("#out").onclick = () => { if (!busy) location.reload(); };
+// Rời trang rồi quay lại là phải đăng nhập lại
+addEventListener("pageshow", e => { if (e.persisted) location.reload(); });
 $("#in").onclick = async () => {
     const d = await (await fetch("/api/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ gmail: $("#gmail").value }) })).json();
     if (!d.success) { $("#msg").textContent = d.message; return; }
-    uid = d.user.uid; localStorage.setItem("wh_uid", uid); $("#msg").textContent = ""; load();
+    uid = d.user.uid; gmail = d.user.gmail; $("#msg").textContent = ""; load();
 };
 // Vòng quay xoay nhẹ khi đang chờ
 (function idle() {
