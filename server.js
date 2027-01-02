@@ -6,24 +6,24 @@ const wheel = (() => {
 // ten: tên quà | tyLe: số càng lớn càng dễ trúng (0 = không trúng)
 // anh: file trong public/anh/ hoặc link https://... | loai: acc, money, spin, luck, none
 const SLOTS = [
-    { ten: "Clone Zing TTT", tyLe: 70, anh: "/anh/1.jpg", loai: "acc", kho: "wheel_zing" }, // ô 1
-    { ten: "Clone Cơ Khí", tyLe: 10, anh: "/anh/2.jpg", loai: "acc", kho: "wheel_cokhi" }, // ô 2
-    { ten: "Acc nạp to", tyLe: 0, anh: "/anh/3.jpg", loai: "acc", kho: "wheel_napto" }, // ô 3
-    { ten: "Clone Zing TTT", tyLe: 97, anh: "/anh/4.jpg", loai: "acc", kho: "wheel_zing" }, // ô 4
-    { ten: "Clone Zing TTT", tyLe: 90, anh: "/anh/5.jpg", loai: "acc", kho: "wheel_zing" }, // ô 5
-    { ten: "Clone Cần Sấm Sét", tyLe: 10, anh: "/anh/6.jpg", loai: "acc", kho: "wheel_set" }, // ô 6
-    { ten: "+50% may mắn", tyLe: 99, anh: "/anh/7.jpg", loai: "luck" }, // ô 7
-    { ten: "Chúc may mắn lần sau", tyLe: 99, anh: "/anh/8.jpg", loai: "none" }, // ô 8
-    { ten: "Clone xe Rolls Royce + 20.000 KC", tyLe: 1, anh: "/anh/9.jpg", loai: "acc", kho: "wheel_rolls" }, // ô 9
-    { ten: "Chúc may mắn lần sau", tyLe: 100, anh: "/anh/10.jpg", loai: "none" }, // ô 10
-    { ten: "Chúc may mắn lần sau", tyLe: 100, anh: "/anh/11.jpg", loai: "none" }, // ô 11
-    { ten: "Chúc may mắn lần sau", tyLe: 100, anh: "/anh/12.jpg", loai: "none" }, // ô 12
-    { ten: "+50k vào ví", tyLe: 10, anh: "/anh/13.jpg", loai: "money", tien: 50000 }, // ô 13
-    { ten: "Chúc may mắn lần sau", tyLe: 100, anh: "/anh/14.jpg", loai: "none" }, // ô 14
-    { ten: "+1 lượt quay", tyLe: 70, anh: "/anh/15.jpg", loai: "spin" }, // ô 15
-    { ten: "Chúc may mắn lần sau", tyLe: 100, anh: "/anh/16.jpg", loai: "none" }, // ô 16
-    { ten: "Clone Cần Sét", tyLe: 10, anh: "/anh/17.jpg", loai: "acc", kho: "wheel_set" }, // ô 17
-    { ten: "Clone Cơ Khí", tyLe: 60, anh: "/anh/18.jpg", loai: "acc", kho: "wheel_cokhi" }, // ô 18
+    { ten: "Clone Zing TTT", tyLe: 40, anh: "https://i.ytimg.com/vi/2ID2fJOK6X8/maxresdefault.jpg", loai: "acc", kho: "wheel_zing" }, // ô 1
+    { ten: "Clone Cơ Khí", tyLe: 30, anh: "https://i.ytimg.com/vi/XdnE8UrWTQk/maxresdefault.jpg", loai: "acc", kho: "wheel_cokhi" }, // ô 2
+    { ten: "Acc nạp to", tyLe: 0, anh: "https://cdn.phototourl.com/anon/2027-01-02-b39cc977-61de-4df2-9091-2577390bc08f.jpg", loai: "acc", kho: "wheel_napto" }, // ô 3
+    { ten: "Clone Zing TTT", tyLe: 40, anh: "https://i.ytimg.com/vi/2ID2fJOK6X8/maxresdefault.jpg", loai: "acc", kho: "wheel_zing" }, // ô 4
+    { ten: "Clone Zing TTT", tyLe: 40, anh: "https://i.ytimg.com/vi/2ID2fJOK6X8/maxresdefault.jpg", loai: "acc", kho: "wheel_zing" }, // ô 5
+    { ten: "Clone Cần Sấm Sét", tyLe: 72, anh: "https://shopcuabap.com/uploads/31-05-2026/items/22/8c1c0fc7-1ff8-450d-bc75-ed7aa97415aa.jpg", loai: "acc", kho: "wheel_set" }, // ô 6
+    { ten: "+50% may mắn", tyLe: 570, anh: "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20x%3D%226%22%20y%3D%2222%22%20width%3D%22108%22%20height%3D%2276%22%20rx%3D%2214%22%20fill%3D%22%23f4b400%22%20stroke%3D%22%23000%22%20stroke-width%3D%225%22/%3E%3Ctext%20x%3D%2260%22%20y%3D%2273%22%20font-family%3D%22Arial%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%20text-anchor%3D%22middle%22%20fill%3D%22%23000%22%3E%2B50%25%3C/text%3E%3C/svg%3E", loai: "luck" }, // ô 7
+    { ten: "Chúc may mắn lần sau", tyLe: 95, anh: "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20x%3D%226%22%20y%3D%2222%22%20width%3D%22108%22%20height%3D%2276%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23000%22%20stroke-width%3D%225%22/%3E%3Ctext%20x%3D%2260%22%20y%3D%2273%22%20font-family%3D%22Arial%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%20text-anchor%3D%22middle%22%20fill%3D%22%230b1220%22%3EH%E1%BB%A5t%3C/text%3E%3C/svg%3E", loai: "none" }, // ô 8
+    { ten: "Clone xe Rolls Royce + 20.000 KC", tyLe: 0, anh: "https://cdn.phototourl.com/anon/2027-01-02-334193fd-27d1-4444-8bcc-a8ee74b0578e.webp", loai: "acc", kho: "wheel_rolls" }, // ô 9
+    { ten: "Chúc may mắn lần sau", tyLe: 95, anh: "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20x%3D%226%22%20y%3D%2222%22%20width%3D%22108%22%20height%3D%2276%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23000%22%20stroke-width%3D%225%22/%3E%3Ctext%20x%3D%2260%22%20y%3D%2273%22%20font-family%3D%22Arial%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%20text-anchor%3D%22middle%22%20fill%3D%22%230b1220%22%3EH%E1%BB%A5t%3C/text%3E%3C/svg%3E", loai: "none" }, // ô 10
+    { ten: "Chúc may mắn lần sau", tyLe: 95, anh: "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20x%3D%226%22%20y%3D%2222%22%20width%3D%22108%22%20height%3D%2276%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23000%22%20stroke-width%3D%225%22/%3E%3Ctext%20x%3D%2260%22%20y%3D%2273%22%20font-family%3D%22Arial%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%20text-anchor%3D%22middle%22%20fill%3D%22%230b1220%22%3EH%E1%BB%A5t%3C/text%3E%3C/svg%3E", loai: "none" }, // ô 11
+    { ten: "Chúc may mắn lần sau", tyLe: 95, anh: "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20x%3D%226%22%20y%3D%2222%22%20width%3D%22108%22%20height%3D%2276%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23000%22%20stroke-width%3D%225%22/%3E%3Ctext%20x%3D%2260%22%20y%3D%2273%22%20font-family%3D%22Arial%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%20text-anchor%3D%22middle%22%20fill%3D%22%230b1220%22%3EH%E1%BB%A5t%3C/text%3E%3C/svg%3E", loai: "none" }, // ô 12
+    { ten: "+50k vào ví", tyLe: 90, anh: "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20x%3D%226%22%20y%3D%2222%22%20width%3D%22108%22%20height%3D%2276%22%20rx%3D%2214%22%20fill%3D%22%2316a34a%22%20stroke%3D%22%23000%22%20stroke-width%3D%225%22/%3E%3Ctext%20x%3D%2260%22%20y%3D%2273%22%20font-family%3D%22Arial%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3E50K%3C/text%3E%3C/svg%3E", loai: "money", tien: 50000 }, // ô 13
+    { ten: "Chúc may mắn lần sau", tyLe: 95, anh: "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20x%3D%226%22%20y%3D%2222%22%20width%3D%22108%22%20height%3D%2276%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23000%22%20stroke-width%3D%225%22/%3E%3Ctext%20x%3D%2260%22%20y%3D%2273%22%20font-family%3D%22Arial%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%20text-anchor%3D%22middle%22%20fill%3D%22%230b1220%22%3EH%E1%BB%A5t%3C/text%3E%3C/svg%3E", loai: "none" }, // ô 14
+    { ten: "+1 lượt quay", tyLe: 420, anh: "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20x%3D%226%22%20y%3D%2222%22%20width%3D%22108%22%20height%3D%2276%22%20rx%3D%2214%22%20fill%3D%22%230b3d91%22%20stroke%3D%22%23000%22%20stroke-width%3D%225%22/%3E%3Ctext%20x%3D%2260%22%20y%3D%2273%22%20font-family%3D%22Arial%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3E%2B1%3C/text%3E%3C/svg%3E", loai: "spin" }, // ô 15
+    { ten: "Chúc may mắn lần sau", tyLe: 95, anh: "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20x%3D%226%22%20y%3D%2222%22%20width%3D%22108%22%20height%3D%2276%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23000%22%20stroke-width%3D%225%22/%3E%3Ctext%20x%3D%2260%22%20y%3D%2273%22%20font-family%3D%22Arial%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%20text-anchor%3D%22middle%22%20fill%3D%22%230b1220%22%3EH%E1%BB%A5t%3C/text%3E%3C/svg%3E", loai: "none" }, // ô 16
+    { ten: "Clone Cần Sét", tyLe: 72, anh: "https://shopcuabap.com/uploads/31-05-2026/items/22/8c1c0fc7-1ff8-450d-bc75-ed7aa97415aa.jpg", loai: "acc", kho: "wheel_set" }, // ô 17
+    { ten: "Clone Cơ Khí", tyLe: 30, anh: "https://i.ytimg.com/vi/XdnE8UrWTQk/maxresdefault.jpg", loai: "acc", kho: "wheel_cokhi" }, // ô 18
 ];
 // Kho acc để vòng quay tự giao: ["mã kho", "tài khoản", "mật khẩu"]
 // Ví dụ: ["wheel_zing", "taikhoan01", "matkhau01"],
@@ -63,9 +63,9 @@ function register(app, pool, checkAdmin) {
              FROM users u LEFT JOIN wheel_players p ON p.uid=u.uid WHERE u.uid=$1`, [uid]);
         return r.rows[0] ? { ...r.rows[0], balance: Number(r.rows[0].balance) } : null;
     }
-    const weights = luck => SLOTS.map(s =>
-        s.tyLe * (luck && (s.loai === "acc" || s.loai === "money") ? 3 : 2));
-    const view = () => SLOTS.map(s => ({ name: s.ten, img: s.anh }));
+    const weights = (luck, free) => SLOTS.map(s =>
+        s.tyLe * (luck && (s.loai === "acc" || s.loai === "money") ? 3 : 2) * (free && s.loai !== "acc" ? 11 : 10));
+    const view = () => SLOTS.map(s => ({ name: s.ten, img: s.anh, off: s.tyLe === 0 }));
 
     app.get("/api/wheel", safe(async (req, res) => {
         const uid = String(req.query.uid || "");
@@ -94,7 +94,7 @@ function register(app, pool, checkAdmin) {
             let money = paid ? -PRICE * count : 0, bonus = me.bonus - (!paid && !daily ? 1 : 0), luck = me.luck;
             const results = [];
             for (let n = 0; n < count; n++) {
-                const w = weights(luck);
+                const w = weights(luck, !paid);
                 let r = crypto.randomInt(w.reduce((a, b) => a + b, 0));
                 const i = w.findIndex(x => (r -= x) < 0), s = SLOTS[i];
                 let account = null;
