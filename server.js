@@ -1,6 +1,20 @@
 const express = require("express");
 const crypto = require("crypto");
 const { Pool } = require("pg");
+// ===== BÁO ĐƠN QUA BOT ZALO (đặt ZALO_BOT_TOKEN, ZALO_CHAT_ID trên Render) =====
+function notifyAdmin(lines) {
+    const token = process.env.ZALO_BOT_TOKEN, chat_id = process.env.ZALO_CHAT_ID;
+    if (!token || !chat_id) return;
+    // Không chờ gửi xong: bot lỗi cũng không ảnh hưởng đơn của khách
+    fetch(`https://bot-api.zaloplatforms.com/bot${token}/sendMessage`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chat_id, text: lines.filter(Boolean).join("\n").slice(0, 2000) }),
+        signal: AbortSignal.timeout(8000)
+    }).then(r => r.json()).then(d => { if (!d.ok) console.error("ZALO:", d.description || d.error_code); })
+      .catch(e => console.error("ZALO:", e.name));
+}
+const vnd = n => Number(n).toLocaleString("vi-VN") + "đ";
+
 const wheel = (() => {
 // ============ SỬA VÒNG QUAY Ở ĐÂY ============
 // ten: tên quà | tyLe: số càng lớn càng dễ trúng (0 = không trúng)
@@ -120,6 +134,14 @@ function register(app, pool, checkAdmin) {
                  ON CONFLICT (uid) DO UPDATE SET bonus=$2, luck=$3`, [uid, bonus, luck]);
             await client.query("COMMIT");
             res.json({ success: true, results, slots: view() });
+
+            pool.query("SELECT gmail, balance FROM users WHERE uid=$1", [uid]).then(({ rows }) => notifyAdmin([
+                "🎡 VÒNG QUAY",
+                "Email: " + rows[0].gmail + " (" + uid + ")",
+                "Quay " + count + " lượt, " + (paid ? vnd(PRICE * count) : "miễn phí"),
+                ...results.map(r => "- " + r.name + (r.type !== "acc" ? "" : r.account ? " (đã giao: " + r.account.username + ")" : " (CHỜ SHOP GIAO)")),
+                "Số dư còn: " + vnd(rows[0].balance)
+            ])).catch(e => console.error("ZALO:", e.message));
         } catch (e) {
             await client.query("ROLLBACK").catch(() => {});
             throw e;
@@ -841,6 +863,17 @@ app.post("/api/buy", async (req, res) => {
         }
 
         res.json(response);
+
+        const delivered = items.map(x => x.username).filter(Boolean);
+        notifyAdmin([
+            "🛒 ĐƠN MỚI",
+            "Email: " + userResult.rows[0].gmail + " (" + uid + ")",
+            "Mua: " + (productLabels[product] || product) + " x" + quantity + ", " + vnd(totalPrice),
+            gameId && "ID game: " + gameId,
+            link && "Link: " + link,
+            delivered.length && "Acc đã giao: " + delivered.join(", "),
+            "Số dư còn: " + vnd(newBalance)
+        ]);
 
     } catch (error) {
         if (client) {
