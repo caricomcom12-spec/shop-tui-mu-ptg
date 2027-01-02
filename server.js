@@ -355,7 +355,7 @@ const validPrices = {
     ff_acc_4:1100000,
     lq_quanhuy_50k:50000, lq_quanhuy_100k:100000, lq_quanhuy_200k:200000,
     lq_quanhuy_500k:500000, lq_quanhuy_1m:1000000, lq_quanhuy_2m:2000000,
-    ptg_heart_5k:10000, ptg_heart_10k:30000, ptg_heart_50k:55000, ptg_heart_100k:90000, ptg_heart_200k:200000, ptg_heart_500k:200000, ptg_heart_1m:300000,
+    ptg_heart_5k:10000, ptg_heart_10k:30000, ptg_heart_50k:55000, ptg_heart_100k:90000, ptg_heart_200k:200000, ptg_heart_500k:300000, ptg_heart_1m:450000,
     ptg_star_10k:30000, ptg_star_50k:60000, ptg_star_100k:80000, ptg_star_500k:250000, ptg_star_1m:450000
 };
 
